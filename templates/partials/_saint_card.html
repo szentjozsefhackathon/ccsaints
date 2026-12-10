@@ -1,13 +1,8 @@
-{% from "partials/_status_badge.html" import status_badge %}
-{% macro saint_card(saint, first_render) %}
+{% macro saint_card(saint, first_render, rendered_count, total_count) %}
 {% set saint_href = ("saints/" ~ saint.id ~ "/") | url %}
 <a class="card saint-card" href="{{ saint_href }}">
-  {% if first_render %}
   <img src="{{ first_render.png_path | url }}" width="{{ first_render.width }}" height="{{ first_render.height }}" alt="{{ saint.name }}"{% if first_render.lazy %} loading="lazy"{% else %} loading="eager" fetchpriority="high"{% endif %}>
-  {% else %}
-  <div class="card__placeholder" aria-hidden="true">+</div>
-  {% endif %}
-  <h3>{{ saint.name }} {{ status_badge(saint.status) }}</h3>
-  <p>{{ saint.era_and_role }}</p>
+  <h3>{{ saint.name }}</h3>
+  <p class="card__render-count">{{ rendered_count }} of {{ total_count }} style{{ "s" if total_count != 1 else "" }} rendered</p>
 </a>
 {% endmacro %}

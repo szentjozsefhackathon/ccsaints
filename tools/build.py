@@ -147,6 +147,8 @@ def build_home_context(site, has_webp):
 
     saints_list = []
     for s in site.saints:
+        if not s["renders"]:
+            continue
         first_render = None
         for key in site.collections:
             if key in s["renders"]:
@@ -158,7 +160,14 @@ def build_home_context(site, has_webp):
                     "lazy": next_lazy(),
                 }
                 break
-        saints_list.append({"saint": s, "first_render": first_render})
+        saints_list.append(
+            {
+                "saint": s,
+                "first_render": first_render,
+                "rendered_count": len(s["renders"]),
+                "total_count": len(site.collections),
+            }
+        )
 
     return {"collections": collections_list, "saints": saints_list, "has_webp": has_webp}
 
@@ -174,12 +183,11 @@ def build_collection_context(site, key, has_webp):
             lazy = False
             eager_assigned = True
         cards.append({"saint": s, "render": render, "lazy": lazy})
-    other_collections = [c for k, c in site.collections.items() if k != key]
     has_missing_here = any(c["render"] is None for c in cards)
     return {
         "collection": col,
         "cards": cards,
-        "other_collections": other_collections,
+        "reference": site.reference_info(key),
         "has_webp": has_webp,
         "has_missing_here": has_missing_here,
         "saint_fields": pages.SAINT_FIELDS,
@@ -211,13 +219,13 @@ def build_saint_context(site, saint, has_webp):
                 "issue_url": issue_url,
                 "issue_url_prompt_omitted": omitted,
                 "reference": site.reference_info(key),
-                "more": site.more_in_collection(saint, key),
                 "lazy": lazy,
             }
         )
     return {
         "saint": saint,
         "sections": sections,
+        "rendered_count": len(saint["renders"]),
         "has_webp": has_webp,
         "breadcrumb_items": [("Home", pages.url("")), (saint["name"], pages.url(f"saints/{saint['id']}/"))],
     }

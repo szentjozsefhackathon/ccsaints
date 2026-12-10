@@ -1,45 +1,43 @@
 {% extends "base.html" %}
 {% from "partials/_breadcrumb.html" import breadcrumb %}
-{% from "partials/_status_badge.html" import status_badge %}
-{% from "partials/_card_render.html" import card_render %}
-{% from "partials/_card_missing.html" import card_missing %}
+{% from "partials/_saint_page_card.html" import saint_page_card %}
 {% from "partials/_dialog.html" import dialog %}
 {% block breadcrumb %}{{ breadcrumb(breadcrumb_items) }}{% endblock %}
 {% block content %}
-<h1>{{ saint.name }} {{ status_badge(saint.status) }}</h1>
-<p>Free CC0 portraits of {{ saint.name }}, {{ saint.era_and_role }}. Available in {{ sections | length }} collection{{ "s" if sections | length != 1 else "" }}.</p>
-{% if saint.features.attributes %}
-<ul class="attributes">
-  {% for a in saint.features.attributes %}<li>{{ a }}</li>{% endfor %}
-</ul>
-{% endif %}
+<h1>{{ saint.name }}</h1>
+<p>Free CC0 portraits of {{ saint.name }}, {{ saint.era_and_role }}. Available in {{ rendered_count }} collection{{ "s" if rendered_count != 1 else "" }}.</p>
 {% if saint.source %}
 <p class="source">Source: <a href="{{ saint.source }}">{{ saint.source }}</a></p>
 {% endif %}
 
+<div class="grid">
 {% for section in sections %}
-<section id="{{ section.collection.key }}">
-  <h2>{{ section.collection.short_title }}: free CC0 portrait of {{ saint.name }}</h2>
-  <div class="grid">
-  {% if section.render %}
-    {{ card_render(saint, section.collection, "dialog", section.lazy, has_webp) }}
-  {% else %}
-    {{ card_missing(saint, section.collection, "dialog") }}
-  {% endif %}
-  </div>
-  <details>
-    <summary>Prompt used</summary>
-    <pre>{{ section.prompt }}</pre>
-  </details>
-  {% if section.more %}
-  <p class="more-in-collection">More in this collection:
-    {% for other in section.more %}<a href="{{ ('saints/' ~ other.id ~ '/') | url }}#{{ section.collection.key }}">{{ other.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
-  </p>
-  {% endif %}
-</section>
+  {{ saint_page_card(saint, section, has_webp) }}
 {% endfor %}
+</div>
+
+<div class="saint-features">
+  <h2>Saint-specific details</h2>
+  <dl>
+    <dt>Age and build</dt><dd>{{ saint.features.age_and_build }}</dd>
+    <dt>Hair</dt><dd>{{ saint.features.hair }}</dd>
+    <dt>Facial hair</dt><dd>{{ saint.features.facial_hair }}</dd>
+    <dt>Expression</dt><dd>{{ saint.features.expression }}</dd>
+    <dt>Vestments</dt><dd>{{ saint.features.vestments }}</dd>
+    {% if saint.features.attributes %}
+    <dt>Attributes</dt>
+    <dd>
+      <ul>
+        {% for a in saint.features.attributes %}<li>{{ a }}</li>{% endfor %}
+      </ul>
+    </dd>
+    {% endif %}
+  </dl>
+</div>
 
 {% for section in sections %}
-{{ dialog(saint, section) }}
+  {% if not section.render %}
+  {{ dialog(saint, section) }}
+  {% endif %}
 {% endfor %}
 {% endblock %}

@@ -21,19 +21,12 @@
   <h2>Saints</h2>
   <div class="grid">
     {% for s in saints %}
-    {{ saint_card(s.saint, s.first_render) }}
+    {{ saint_card(s.saint, s.first_render, s.rendered_count, s.total_count) }}
     {% endfor %}
   </div>
 </section>
 
 <section id="contribute">
-  <h2>Contributing</h2>
-  <ol class="steps">
-    <li>Pick a missing portrait.</li>
-    <li>Copy the ready-to-paste prompt.</li>
-    <li>Generate it with the collection's required model.</li>
-    <li>Submit it on GitHub.</li>
-  </ol>
-  <p><a class="btn" href="{{ 'contribute/' | url }}">Full guide</a></p>
+  <p><a class="btn" href="{{ 'contribute/' | url }}">Help us add more portraits</a></p>
 </section>
 {% endblock %}

@@ -1,0 +1,23 @@
+{% from "partials/_picture.html" import picture %}
+{% macro saint_page_card(saint, section, has_webp) %}
+{% set collection = section.collection %}
+{% set collection_href = ("collections/" ~ collection.key ~ "/") | url %}
+{% if section.render %}
+{% set png_path = "images/" ~ collection.key ~ "/" ~ section.render.file %}
+{% set webp480 = png_path | replace(".png", "-480.webp") %}
+{% set webp960 = png_path | replace(".png", "-960.webp") %}
+<div class="card">
+  {{ picture(png_path | url, webp480 | url, webp960 | url, section.render.width, section.render.height, saint.name ~ ", " ~ collection.short_title ~ " portrait", section.lazy, has_webp) }}
+  <h3><a href="{{ collection_href }}">{{ collection.title }}</a></h3>
+  <div class="card__actions">
+    <a class="btn" href="{{ png_path | url }}" download>Download free PNG (CC0)</a>
+  </div>
+</div>
+{% else %}
+<div class="card card--missing">
+  <div class="card__placeholder" aria-hidden="true" data-open="dlg-{{ collection.key }}">+</div>
+  <h3><a href="{{ collection_href }}">{{ collection.title }}</a></h3>
+  <button type="button" class="btn" data-open="dlg-{{ collection.key }}">Help create this portrait</button>
+</div>
+{% endif %}
+{% endmacro %}

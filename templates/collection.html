@@ -6,30 +6,32 @@
 {% block breadcrumb %}{{ breadcrumb(breadcrumb_items) }}{% endblock %}
 {% block content %}
 <h1>{{ collection.title }}</h1>
-<p>A free Creative Commons (CC0) collection of {{ collection.total_count }} saint portraits in the {{ collection.title }} style, all made with {{ collection.model.name }}.</p>
-<div class="summary-box">
-  <p>{{ collection.description }}</p>
-  <p>Required model: <strong>{{ collection.model.name }}</strong> &middot; Aspect ratio {{ collection.model.aspect_ratio }}</p>
-  <p>{{ collection.rendered_count }} of {{ collection.total_count }} saints rendered</p>
-  <p>Every portrait in this collection is made with {{ collection.model.name }}.</p>
-</div>
+<p>A free Creative Commons (CC0) collection of {{ collection.total_count }} saint portraits in the {{ collection.title }} style, all made with {{ collection.model.name }}. {{ collection.rendered_count }} of {{ collection.total_count }} saints rendered.</p>
 
 <h2>All saints in this collection</h2>
 <div class="grid">
   {% for item in cards %}
     {% if item.render %}
-      {{ card_render(item.saint, collection, "link", item.lazy, has_webp) }}
+      {{ card_render(item.saint, collection, item.lazy, has_webp) }}
     {% else %}
-      {{ card_missing(item.saint, collection, "link") }}
+      {{ card_missing(item.saint, collection) }}
     {% endif %}
   {% endfor %}
 </div>
 
-{% if other_collections %}
-<p class="more-collections">More collections:
-  {% for oc in other_collections %}<a href="{{ ('collections/' ~ oc.key ~ '/') | url }}">{{ oc.short_title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
-</p>
-{% endif %}
+<div class="details-box">
+  <h2>Collection-specific details</h2>
+  <dl>
+    <dt>Opening</dt><dd>{{ collection.opening }}</dd>
+    <dt>Proportions</dt><dd>{{ collection.proportions }}</dd>
+    <dt>Style prompt</dt><dd>{{ collection.style_prompt }}</dd>
+    <dt>Negative prompt</dt><dd>{{ collection.negative }}</dd>
+    {% if reference %}
+    <dt>Reference</dt><dd><a href="{{ reference.download_url }}" download>{{ reference.name }}</a></dd>
+    {% endif %}
+    <dt>Model</dt><dd>{{ collection.model.name }} ({{ collection.model.provider }})</dd>
+  </dl>
+</div>
 
 {{ suggest_saint(false, has_missing_here, saint_fields) }}
 {% endblock %}

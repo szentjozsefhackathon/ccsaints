@@ -1,13 +1,9 @@
-{% macro card_missing(saint, collection, mode) %}
+{% macro card_missing(saint, collection) %}
 {% set saint_href = ("saints/" ~ saint.id ~ "/") | url %}
+{% set dialog_href = saint_href ~ "#dlg-" ~ collection.key %}
 <div class="card card--missing">
-  <div class="card__placeholder" aria-hidden="true">+</div>
+  <a class="card__placeholder" aria-hidden="true" href="{{ dialog_href }}">+</a>
   <h3><a href="{{ saint_href }}">{{ saint.name }}</a></h3>
-  <p>No {{ collection.short_title }} portrait yet</p>
-  {% if mode == "link" %}
-  <a class="btn" href="{{ saint_href }}#dlg-{{ collection.key }}">Add this portrait</a>
-  {% else %}
-  <button type="button" class="btn" data-open="dlg-{{ collection.key }}">Add this portrait</button>
-  {% endif %}
+  <a class="btn" href="{{ dialog_href }}">Help create this portrait</a>
 </div>
 {% endmacro %}

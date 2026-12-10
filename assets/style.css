@@ -123,6 +123,10 @@ h3 {
   border-radius: 6px;
 }
 
+.card__render-count {
+  margin-top: auto;
+}
+
 .card--missing {
   border-style: dashed;
   align-items: center;
@@ -139,6 +143,8 @@ h3 {
   justify-content: center;
   border: 2px dashed var(--border);
   border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .card__actions {
@@ -179,14 +185,6 @@ h3 {
   border-radius: 4px;
 }
 
-.summary-box {
-  background: #fffaf0;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1rem 1.5rem;
-  margin: 1rem 0;
-}
-
 table {
   border-collapse: collapse;
   width: 100%;
@@ -199,6 +197,35 @@ td {
   padding: 0.5rem 0.75rem;
   text-align: left;
   vertical-align: top;
+}
+
+.details-box {
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+.details-box h2 {
+  font-size: 1.1rem;
+}
+
+.details-box dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1rem;
+  margin: 0;
+}
+
+.details-box dt {
+  font-weight: bold;
+}
+
+.details-box dd {
+  margin: 0;
+}
+
+.details-box ul {
+  margin: 0;
+  padding-left: 1.2rem;
 }
 
 dialog {
