@@ -174,9 +174,13 @@ def build_home_context(site, has_webp):
 
 def build_collection_context(site, key, has_webp):
     col = site.collections[key]
+    # Rendered saints first, then missing ones; alphabetical by name within
+    # each group. `id` is the slugified name without its status word, so
+    # sorting by it already gives the right order with no extra lookup.
+    ordered_saints = sorted(site.saints, key=lambda s: (s["renders"].get(key) is None, s["id"]))
     eager_assigned = False
     cards = []
-    for s in site.saints:
+    for s in ordered_saints:
         render = s["renders"].get(key)
         lazy = True
         if render is not None and not eager_assigned:
