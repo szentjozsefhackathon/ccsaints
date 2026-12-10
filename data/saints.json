@@ -123,6 +123,25 @@
           "a small wooden crucifix entwined with roses pressed to her chest"
         ]
       }
+    },
+    {
+      "id": "boldizsar-marton-father-marcell",
+      "name": "Venerable Boldizsár Marton (Father Marcell)",
+      "status": "venerable",
+      "source": "https://www.mindszentyalapitvany.hu/en/canonization/hungarian-candidates/venerable-boldizsar-marton-father-marcell",
+      "era_and_role": "Hungarian Discalced Carmelite friar and confessor of Cardinal Mindszenty, Venerable, 1887–1966",
+      "features": {
+        "age_and_build": "elderly man in his seventies, short and slightly built, a gentle stoop to his posture",
+        "hair": "balding on top with a close fringe of white hair at the sides and back",
+        "facial_hair": "clean-shaven",
+        "expression": "warm, gentle smile with kind, crinkled eyes",
+        "vestments": "brown Discalced Carmelite habit with a wide draped collar, a cream scapular, and a leather cincture knotted at the waist",
+        "attributes": [
+          "wears small round wire-frame glasses",
+          "a small wooden crucifix tucked into the leather cincture",
+          "holds a rosary in both hands, fingers resting on the beads"
+        ]
+      }
     }
   ]
 }
