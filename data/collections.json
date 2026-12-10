@@ -1,7 +1,7 @@
 {
   "shared_rules": {
     "framing": "half-length portrait down to the waist",
-    "pose": "frontal upright posture, head turned slightly to the left",
+    "pose": "frontal upright posture, head turned slightly to the left; the face itself (hairline to chin, excluding any headwear) fills the head size already specified above in full, on every saint — a veil, hood, hat, crown or coif sits around the head without shrinking the face inside it",
     "background": "Plain solid pale cream background (#F5EEDB), no texture, no border, no frame, no text, nothing behind the figure.",
     "palette": ["ochre", "brick red", "deep blue", "olive green", "warm white", "dark umber"],
     "min_long_side": 1024,
@@ -22,8 +22,8 @@
       },
       "opening": "Authentic Eastern Orthodox Byzantine icon, Athonite school, painted in egg tempera",
       "proportions": "traditional Byzantine proportions with a compact head, elongated narrow face, tall torso and narrow sloping shoulders",
-      "style_prompt": "Sankir olive-brown underpaint for the face with layered lighter ochre highlights and thin white ozhivki lines on forehead, nose and cheekbones, deep-set large almond eyes, long thin nose, small closed mouth. Hair and beard as fine parallel strands. Drapery in deep saturated colours stepped from dark to light with sharp angular linear highlights. Long slender hands. Thin single-line circular halo. Hand-painted dark brown outlines of varying thickness, matte paint with visible brush texture.",
-      "negative": "vector illustration, cartoon, clipart, flat vector, cel shading, smooth gradients, digital art, 3d render, western religious painting, realistic photo, soft airbrushed face, glossy"
+      "style_prompt": "Sankir olive-brown underpaint for the face with layered lighter ochre highlights and thin white ozhivki lines on forehead, nose and cheekbones, deep-set large almond eyes, long thin nose, small closed mouth. Hair and beard as fine parallel strands. Drapery in deep saturated colours stepped from dark to light with sharp angular linear highlights. Long slender hands. Hand-painted dark brown outlines of varying thickness, matte paint with visible brush texture. Halo: a thin single continuous gold-outlined circle behind the head, identical on every saint, never a double ring, never a soft glow or blurred edge. Nothing ever overlaps, breaks or merges into the halo's own line: not a crown, not a cross, not any other attribute of the saint. If the saint wears a crown, it sits in front of the halo as its own separate shape with its own outline, leaving the halo's circular line complete and uninterrupted behind it.",
+      "negative": "vector illustration, cartoon, clipart, flat vector, cel shading, smooth gradients, digital art, 3d render, western religious painting, realistic photo, soft airbrushed face, glossy, halo broken or merged with a crown, cross or other attribute, double ring halo, glowing or blurred halo edge"
     },
     "cartoon": {
       "title": "Simple 2D Big-Head Cartoon",

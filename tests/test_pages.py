@@ -75,7 +75,8 @@ class TestSite(unittest.TestCase):
     def test_saints_with_render(self):
         rendered = self.site.saints_with_render("cartoon")
         self.assertEqual(
-            [s["id"] for s in rendered], ["laszlo-batthyany-strattmann", "therese-of-lisieux"]
+            [s["id"] for s in rendered],
+            ["laszlo-batthyany-strattmann", "therese-of-lisieux", "boldizsar-marton-father-marcell"],
         )
 
 
