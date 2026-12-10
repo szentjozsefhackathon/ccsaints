@@ -224,7 +224,7 @@ Every collection must have all fields. `palette_line` is optional: when present,
         "hair": "nearly bald with a high rounded forehead and thin short grey-brown hair at the sides above the ears",
         "facial_hair": "short neat moustache, clean-shaven chin and cheeks, no beard",
         "expression": "calm serious gaze with a gentle serene warmth in the eyes, a barely visible half-smile",
-        "vestments": "warm white physician's coat over a deep-blue Hungarian nobleman's coat with traditional braid fastenings",
+        "vestments": "warm white physician's coat over a dark suit with a tie",
         "attributes": [
           "stethoscope around his neck",
           "wooden rosary held in his folded hands in front of his chest"

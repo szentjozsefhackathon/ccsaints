@@ -18,6 +18,7 @@ def base_collections_doc():
             "background": "Plain cream background.",
             "palette": ["ochre"],
             "min_long_side": 100,
+            "aspect_ratio": "3:4",
         },
         "collections": {
             "testcol": {
@@ -29,7 +30,6 @@ def base_collections_doc():
                     "name": "Test Model",
                     "provider": "test",
                     "api_id": None,
-                    "aspect_ratio": "3:4",
                     "reference_saint": None,
                     "reference_note": "note",
                 },
@@ -57,9 +57,6 @@ def base_saints_doc():
                     "expression": "",
                     "vestments": "",
                     "attributes": [],
-                },
-                "renders": {
-                    "testcol": {"file": "test-saint.png", "prompt": None},
                 },
             }
         ]
@@ -97,17 +94,10 @@ class TestValidationFailures(FixtureTestCase):
         errors, _ = self.validate(doc, base_saints_doc())
         self.assertTrue(any("style_prompt" in e for e in errors))
 
-    def test_unknown_collection_key_in_renders(self):
-        saints = base_saints_doc()
-        saints["saints"][0]["renders"]["ghostcol"] = {"file": "test-saint.png", "prompt": None}
-        errors, _ = self.validate(base_collections_doc(), saints)
-        self.assertTrue(any("ghostcol" in e for e in errors))
-
-    def test_missing_image_file(self):
-        saints = base_saints_doc()
-        os.remove(os.path.join(self.root, "images", "testcol", "test-saint.png"))
-        errors, _ = self.validate(base_collections_doc(), saints)
-        self.assertTrue(any("does not exist" in e for e in errors))
+    def test_orphan_image_file_in_collection_folder(self):
+        write_png(os.path.join(self.root, "images", "testcol", "nobody-home.png"), 300, 400)
+        errors, _ = self.validate(base_collections_doc(), base_saints_doc())
+        self.assertTrue(any("nobody-home.png" in e for e in errors))
 
     def test_bad_reference_saint_missing(self):
         doc = base_collections_doc()
@@ -121,7 +111,6 @@ class TestValidationFailures(FixtureTestCase):
         saints = base_saints_doc()
         second = copy.deepcopy(saints["saints"][0])
         second["id"] = "second-saint"
-        second["renders"] = {}
         saints["saints"].append(second)
         errors, _ = self.validate(doc, saints)
         self.assertTrue(any("has no render in that collection" in e for e in errors))
@@ -144,18 +133,6 @@ class TestValidationFailures(FixtureTestCase):
         saints["saints"][0]["id"] = "Test_Saint"
         errors, _ = self.validate(base_collections_doc(), saints)
         self.assertTrue(any("not lowercase ASCII with hyphens" in e for e in errors))
-
-    def test_render_file_wrong_name(self):
-        saints = base_saints_doc()
-        saints["saints"][0]["renders"]["testcol"]["file"] = "wrong-name.png"
-        errors, _ = self.validate(base_collections_doc(), saints)
-        self.assertTrue(any("must be named" in e for e in errors))
-
-    def test_render_unknown_key(self):
-        saints = base_saints_doc()
-        saints["saints"][0]["renders"]["testcol"]["contributor"] = "@someone"
-        errors, _ = self.validate(base_collections_doc(), saints)
-        self.assertTrue(any("unknown key" in e for e in errors))
 
     def test_source_not_https(self):
         saints = base_saints_doc()

@@ -10,21 +10,11 @@
         "hair": "nearly bald with a high rounded forehead and thin short grey-brown hair at the sides above the ears",
         "facial_hair": "short neat moustache, clean-shaven chin and cheeks, no beard",
         "expression": "calm serious gaze with a gentle serene warmth in the eyes, a barely visible half-smile",
-        "vestments": "warm white physician's coat over a deep-blue Hungarian nobleman's coat with traditional braid fastenings",
+        "vestments": "warm white physician's coat over a dark suit with a tie",
         "attributes": [
           "stethoscope around his neck",
           "wooden rosary held in his folded hands in front of his chest"
         ]
-      },
-      "renders": {
-        "byzantine": {
-          "file": "laszlo-batthyany-strattmann.png",
-          "prompt": null
-        },
-        "cartoon": {
-          "file": "laszlo-batthyany-strattmann.png",
-          "prompt": null
-        }
       }
     },
     {
@@ -42,12 +32,6 @@
           "holds up the edge of her mantle",
           "red roses and a loaf of bread in the mantle"
         ]
-      },
-      "renders": {
-        "byzantine": {
-          "file": "elizabeth-of-hungary.png",
-          "prompt": null
-        }
       }
     },
     {
@@ -66,12 +50,6 @@
           "plain rosary hanging from the waist",
           "hands held gently together in front of her"
         ]
-      },
-      "renders": {
-        "byzantine": {
-          "file": "teresa-of-calcutta.png",
-          "prompt": null
-        }
       }
     },
     {
@@ -90,8 +68,7 @@
           "the Christ Child held in her arms",
           "a small gold star on each shoulder and one on her forehead, signifying her perpetual virginity"
         ]
-      },
-      "renders": {}
+      }
     },
     {
       "id": "basil-the-great",
@@ -109,8 +86,7 @@
           "holds a Gospel book in one hand",
           "raises the other hand in blessing"
         ]
-      },
-      "renders": {}
+      }
     },
     {
       "id": "gregory-nazianzen",
@@ -128,8 +104,25 @@
           "holds a Gospel book or scroll in one hand",
           "a bishop's staff (crosier) in the other hand"
         ]
-      },
-      "renders": {}
+      }
+    },
+    {
+      "id": "therese-of-lisieux",
+      "name": "Saint Thérèse of Lisieux",
+      "status": "saint",
+      "source": "https://www.vaticannews.va/en/saints/10/01/st--therese-of-the-child-jesus--carmelite---virgin-doctor-of-the.html",
+      "era_and_role": "French Carmelite nun and Doctor of the Church, known as \"The Little Flower\", 1873–1897",
+      "features": {
+        "age_and_build": "petite, youthful young woman in her early twenties, small gentle build with soft round cheeks",
+        "hair": "head fully covered by a white veil, no hair visible",
+        "facial_hair": "none",
+        "expression": "warm, joyful, wide-eyed smile with a sweet, childlike, endearing warmth",
+        "vestments": "simple brown Carmelite habit with a white veil and a black outer veil, a thin leather cincture at the waist",
+        "attributes": [
+          "holds a bouquet of pink roses",
+          "a small wooden crucifix entwined with roses pressed to her chest"
+        ]
+      }
     }
   ]
 }

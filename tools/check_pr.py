@@ -19,7 +19,6 @@ import add_saint  # noqa: E402
 import sitedata  # noqa: E402
 
 PRIVILEGED_ASSOCIATIONS = {"OWNER", "MEMBER", "COLLABORATOR"}
-ALLOWED_RENDER_KEYS = {"file", "prompt"}
 REQUIRED_FEATURE_FIELDS = ["age_and_build", "hair", "facial_hair", "expression", "vestments", "attributes"]
 VALID_STATUSES = ("saint", "blessed", "venerable")
 
@@ -33,13 +32,19 @@ def git_diff_changed_paths(base_ref, repo_root):
 
 
 def git_show(base_ref, path, repo_root):
-    """Returns the file's content at base_ref, or None if it did not exist there."""
+    """Returns the file's text content at base_ref, or None if it did not exist there."""
     result = subprocess.run(
         ["git", "show", f"{base_ref}:{path}"], cwd=repo_root, capture_output=True, text=True,
     )
     if result.returncode != 0:
         return None
     return result.stdout
+
+
+def git_path_exists_at_ref(ref, path, repo_root):
+    """Checks whether path existed at ref, without decoding its (possibly binary) content."""
+    result = subprocess.run(["git", "cat-file", "-e", f"{ref}:{path}"], cwd=repo_root, capture_output=True)
+    return result.returncode == 0
 
 
 def _saints_by_id(doc_text):
@@ -76,43 +81,36 @@ def _check_new_saint(saint):
     return failures
 
 
-def _check_new_render(sid, col_key, render, collections, min_long_side, repo_root):
-    failures = []
-    if not isinstance(render, dict):
-        return [("data/saints.json", f"saint '{sid}' render '{col_key}' is not an object")]
+def _collection_for_path(path, collections):
+    for col_key, col in collections.items():
+        folder = col.get("folder", "")
+        if folder and path.startswith(folder):
+            return col_key, col
+    return None, None
 
-    extra_keys = set(render.keys()) - ALLOWED_RENDER_KEYS
-    if extra_keys:
-        failures.append(
-            ("data/saints.json", f"saint '{sid}' render '{col_key}' has unknown key(s) {sorted(extra_keys)}")
-        )
 
-    filename = render.get("file")
-    expected_filename = f"{sid}.png"
-    if filename != expected_filename:
-        failures.append(
-            ("data/saints.json", f"saint '{sid}' render '{col_key}' file must be named '{expected_filename}'")
-        )
-        return failures
+def _check_new_image(path, collections, known_ids, min_long_side, aspect_ratio, repo_root):
+    col_key, collection = _collection_for_path(path, collections)
+    if collection is None:
+        return [(path, "image file is not inside a known collection folder")]
 
-    collection = collections.get(col_key)
-    if not collection:
-        return failures + [("data/saints.json", f"saint '{sid}' render references unknown collection '{col_key}'")]
+    filename = os.path.basename(path)
+    sid = filename[: -len(".png")] if filename.endswith(".png") else None
+    if sid is None or filename != f"{sid}.png":
+        return [(path, "image file must be named '<saint id>.png'")]
+    if sid not in known_ids:
+        return [(path, f"image file name '{filename}' does not match any saint id in data/saints.json")]
 
-    folder = collection.get("folder", "")
-    rel_path = os.path.join(folder, filename)
-    full_path = os.path.join(repo_root, folder, filename)
+    full_path = os.path.join(repo_root, path)
     if not os.path.isfile(full_path):
-        return failures + [(rel_path, "image file does not exist")]
+        return [(path, "image file does not exist")]
 
-    aspect_ratio = collection.get("model", {}).get("aspect_ratio")
     try:
         warnings = sitedata.check_render_image(full_path, min_long_side, aspect_ratio) if aspect_ratio else []
     except ValueError as exc:
-        return failures + [(rel_path, str(exc))]
+        return [(path, str(exc))]
 
-    failures.extend((rel_path, warning) for warning in warnings)
-    return failures
+    return [(path, warning) for warning in warnings]
 
 
 def check_pr(base_ref, author_association, repo_root):
@@ -134,18 +132,9 @@ def check_pr(base_ref, author_association, repo_root):
     with open(os.path.join(repo_root, "data", "collections.json"), encoding="utf-8") as f:
         collections_doc = json.load(f)
     collections = collections_doc.get("collections", {})
-    min_long_side = collections_doc.get("shared_rules", {}).get("min_long_side", 1024)
-
-    old_render_paths = set()
-    for old_saint in old_saints.values():
-        old_renders = old_saint.get("renders", {}) if isinstance(old_saint.get("renders"), dict) else {}
-        for col_key, render in old_renders.items():
-            folder = collections.get(col_key, {}).get("folder", "")
-            if isinstance(render, dict) and render.get("file"):
-                old_render_paths.add(os.path.join(folder, render["file"]))
-    for path in changed_paths:
-        if path in old_render_paths:
-            failures.append((path, "an existing render image may not be modified or replaced by an outside contributor"))
+    shared_rules = collections_doc.get("shared_rules", {})
+    min_long_side = shared_rules.get("min_long_side", 1024)
+    aspect_ratio = shared_rules.get("aspect_ratio")
 
     for sid, old_saint in old_saints.items():
         if sid not in new_saints:
@@ -153,28 +142,22 @@ def check_pr(base_ref, author_association, repo_root):
 
     for sid, new_saint in new_saints.items():
         old_saint = old_saints.get(sid)
-        new_renders = new_saint.get("renders", {}) if isinstance(new_saint.get("renders"), dict) else {}
-
         if old_saint is None:
             failures.extend(_check_new_saint(new_saint))
-            old_renders = {}
-        else:
-            non_render_old = {k: v for k, v in old_saint.items() if k != "renders"}
-            non_render_new = {k: v for k, v in new_saint.items() if k != "renders"}
-            if non_render_old != non_render_new:
-                failures.append(("data/saints.json", f"existing saint '{sid}' data was changed"))
-            old_renders = old_saint.get("renders", {}) if isinstance(old_saint.get("renders"), dict) else {}
-            for col_key, old_render in old_renders.items():
-                new_render = new_renders.get(col_key)
-                if new_render is None:
-                    failures.append(("data/saints.json", f"saint '{sid}' render '{col_key}' was removed"))
-                elif new_render != old_render:
-                    failures.append(("data/saints.json", f"saint '{sid}' render '{col_key}' was modified"))
+        elif old_saint != new_saint:
+            failures.append(("data/saints.json", f"existing saint '{sid}' data was changed"))
 
-        for col_key, render in new_renders.items():
-            if col_key in old_renders:
-                continue
-            failures.extend(_check_new_render(sid, col_key, render, collections, min_long_side, repo_root))
+    known_ids = set(new_saints.keys())
+    for path in changed_paths:
+        if not path.startswith("images/"):
+            continue
+        existed_before = git_path_exists_at_ref(base_ref, path, repo_root)
+        if existed_before:
+            failures.append(
+                (path, "an existing render image may not be modified, replaced or removed by an outside contributor")
+            )
+            continue
+        failures.extend(_check_new_image(path, collections, known_ids, min_long_side, aspect_ratio, repo_root))
 
     return failures
 

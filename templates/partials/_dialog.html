@@ -1,4 +1,4 @@
-{% macro dialog(saint, section) %}
+{% macro dialog(saint, section, aspect_ratio) %}
 {% set collection = section.collection %}
 {% set mode = "add" if not section.render else "prompt" %}
 <dialog id="dlg-{{ collection.key }}" aria-labelledby="dlg-{{ collection.key }}-title">
@@ -7,7 +7,7 @@
     <h2 id="dlg-{{ collection.key }}-title">{{ "Add" if mode == "add" else "Prompt" }}: {{ saint.name }} &ndash; {{ collection.title }}</h2>
 
     <h3>Step 1 &middot; Use this model</h3>
-    <p><strong>{{ collection.model.name }}</strong>, aspect ratio {{ collection.model.aspect_ratio }}.</p>
+    <p><strong>{{ collection.model.name }}</strong>, aspect ratio {{ aspect_ratio }}.</p>
     <p>{{ collection.model.reference_note }}</p>
     {% if section.reference and section.reference.saint_id != saint.id %}
     <p><a href="{{ section.reference.download_url }}" download>Download the {{ section.reference.name }} reference image</a></p>

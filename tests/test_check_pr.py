@@ -25,6 +25,7 @@ def base_collections_doc():
             "background": "Plain cream background.",
             "palette": ["ochre"],
             "min_long_side": 1000,
+            "aspect_ratio": "3:4",
         },
         "collections": {
             "testcol": {
@@ -36,7 +37,6 @@ def base_collections_doc():
                     "name": "Test Model",
                     "provider": "test",
                     "api_id": None,
-                    "aspect_ratio": "3:4",
                     "reference_saint": None,
                     "reference_note": "note",
                 },
@@ -63,13 +63,10 @@ def existing_saint():
             "vestments": "plain robe",
             "attributes": ["a staff"],
         },
-        "renders": {
-            "testcol": {"file": "existing-saint.png", "prompt": None},
-        },
     }
 
 
-def new_saint(sid="new", name="Saint New", renders=None):
+def new_saint(sid="new", name="Saint New"):
     return {
         "id": sid,
         "name": name,
@@ -84,7 +81,6 @@ def new_saint(sid="new", name="Saint New", renders=None):
             "vestments": "simple tunic",
             "attributes": ["a book"],
         },
-        "renders": renders or {},
     }
 
 
@@ -140,9 +136,7 @@ class AllowedAdditionTest(CheckPrTestCase):
 
     def test_adding_a_valid_new_render_passes(self):
         write_png(os.path.join(self.root, "images", "testcol", "new.png"), 1200, 1600)
-        self.write_saints(
-            [existing_saint(), new_saint(renders={"testcol": {"file": "new.png", "prompt": None}})]
-        )
+        self.write_saints([existing_saint(), new_saint()])
         self.commit_pr()
         self.assertEqual(self.check(), [])
 
@@ -169,21 +163,23 @@ class ReplacedImageTest(CheckPrTestCase):
         failures = self.check()
         self.assertTrue(any("existing-saint.png" in path for path, _ in failures))
 
-    def test_removing_an_existing_render_entry_fails(self):
-        saint = existing_saint()
-        saint["renders"] = {}
-        self.write_saints([saint])
+    def test_removing_an_existing_render_image_fails(self):
+        os.remove(os.path.join(self.root, "images", "testcol", "existing-saint.png"))
         self.commit_pr()
         failures = self.check()
         self.assertTrue(any("removed" in reason for _, reason in failures))
 
 
 class WrongNameTest(CheckPrTestCase):
-    def test_new_render_with_wrong_filename_fails(self):
-        write_png(os.path.join(self.root, "images", "testcol", "wrong-name.png"), 1200, 1600)
-        self.write_saints(
-            [existing_saint(), new_saint(renders={"testcol": {"file": "wrong-name.png", "prompt": None}})]
-        )
+    def test_new_image_with_unknown_saint_id_fails(self):
+        write_png(os.path.join(self.root, "images", "testcol", "nobody.png"), 1200, 1600)
+        self.commit_pr()
+        failures = self.check()
+        self.assertTrue(any("does not match any saint id" in reason for _, reason in failures))
+
+    def test_new_non_png_file_in_collection_folder_fails(self):
+        with open(os.path.join(self.root, "images", "testcol", "notes.txt"), "w") as f:
+            f.write("not an image")
         self.commit_pr()
         failures = self.check()
         self.assertTrue(any("must be named" in reason for _, reason in failures))
@@ -192,26 +188,10 @@ class WrongNameTest(CheckPrTestCase):
 class TooSmallImageTest(CheckPrTestCase):
     def test_new_render_below_min_long_side_fails(self):
         write_png(os.path.join(self.root, "images", "testcol", "new.png"), 400, 533)
-        self.write_saints(
-            [existing_saint(), new_saint(renders={"testcol": {"file": "new.png", "prompt": None}})]
-        )
+        self.write_saints([existing_saint(), new_saint()])
         self.commit_pr()
         failures = self.check()
         self.assertTrue(any("below the minimum" in reason for _, reason in failures))
-
-
-class ExtraKeyTest(CheckPrTestCase):
-    def test_contributor_key_in_render_fails(self):
-        write_png(os.path.join(self.root, "images", "testcol", "new.png"), 1200, 1600)
-        self.write_saints(
-            [
-                existing_saint(),
-                new_saint(renders={"testcol": {"file": "new.png", "prompt": None, "contributor": "me"}}),
-            ]
-        )
-        self.commit_pr()
-        failures = self.check()
-        self.assertTrue(any("unknown key" in reason for _, reason in failures))
 
 
 class NewSaintValidationTest(CheckPrTestCase):

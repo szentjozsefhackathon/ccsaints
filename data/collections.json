@@ -16,7 +16,7 @@
       "model": {
         "name": "Nano Banana 3 (Gemini)",
         "provider": "gemini",
-        "api_id": null,
+        "api_id": "gemini-nano-banana-3",
         "reference_saint": "elizabeth-of-hungary",
         "reference_note": "Attach the reference render as a STYLE reference only, so the new image matches the collection."
       },
@@ -33,7 +33,7 @@
       "model": {
         "name": "Nano Banana 3 (Gemini)",
         "provider": "gemini",
-        "api_id": null,
+        "api_id": "gemini-nano-banana-3",
         "reference_saint": "laszlo-batthyany-strattmann",
         "reference_note": "Attach the reference render as a STYLE reference only, so the new image matches the collection."
       },
@@ -50,14 +50,14 @@
       "model": {
         "name": "Nano Banana 3 (Gemini)",
         "provider": "gemini",
-        "api_id": null,
+        "api_id": "gemini-nano-banana-3",
         "reference_saint": null,
         "reference_note": "Attach the reference render as a STYLE reference only, so the new image matches the collection."
       },
       "opening": "Leaded stained-glass church window illustration",
       "proportions": "elongated stylized proportions with a tall slender body, a long straight nose and large almond-shaped eyes, flattened and simplified like a window figure rather than a natural body",
-      "style_prompt": "Heavy black leadline outlines of uneven hand-cut width dividing the image into flat panes of saturated jewel-toned glass, each pane a single flat colour with no shading or gradient. Fine black paint-line details for facial features, hands and drapery folds inside the panes. A radiating sunburst or geometric rose-window halo behind the head, built from the same leaded glass panes. Faint light-through-glass glow in the brightest panes.",
-      "negative": "photorealistic, painterly, oil painting, 3d render, soft gradients, smooth airbrushed shading, cartoon, flat vector cel-shading, realistic skin texture, muted or dull colours, metal frame border, visible window tracery border, text",
+      "style_prompt": "The whole rectangular image is one continuous leaded stained-glass window: heavy black leadline outlines of uneven hand-cut width divide it into flat panes of saturated jewel-toned glass, including plain or lightly tinted background panes that continue behind and around the figure all the way to the edges of the image, the same way on every portrait, never a flat cutout of the figure alone. Each pane is a single flat colour with no shading or gradient. Only a few fine black paint-traced lines for facial features, hands and the main drapery folds, far fewer fold lines than a painting would use: most of the clothing stays large, unbroken colour panes. A plain circular halo behind the head, built from a small number of same-sized, straight-edged glass panes radiating from the centre like simple sun rays. Faint light-through-glass glow in the brightest panes.",
+      "negative": "photorealistic, painterly, oil painting, 3d render, soft gradients, smooth airbrushed shading, cartoon, flat vector cel-shading, realistic skin texture, muted or dull colours, metal frame border, visible window tracery border, text, flower-shaped halo, rosette halo, scalloped petal shapes, ornate floral patterns, empty flat background with no leading, dense fabric wrinkles, heavily detailed fold shading",
       "palette_line": "Rich jewel-toned stained-glass colours: ruby red, sapphire blue, emerald green, golden yellow and violet, bordered in black lead."
     },
     "engraving": {
@@ -68,7 +68,7 @@
       "model": {
         "name": "Nano Banana 3 (Gemini)",
         "provider": "gemini",
-        "api_id": null,
+        "api_id": "gemini-nano-banana-3",
         "reference_saint": null,
         "reference_note": "Attach the reference render as a STYLE reference only, so the new image matches the collection."
       },

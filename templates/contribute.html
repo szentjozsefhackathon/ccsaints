@@ -33,11 +33,12 @@
 <p>Image generation through the API is paid by the key's owner (a few US cents per image at the time of writing &mdash; check the provider's current price list). The API's free tier did not include image generation when this was written. Set a budget alert. Never paste a key into an issue, a file or a pull request &mdash; the key stays in your own repository secret.</p>
 
 <h2>Rules</h2>
+<p>Every portrait, in every collection, is aspect ratio {{ aspect_ratio }} and at least {{ min_long_side }}px on the longer side.</p>
 <table class="model-table">
-  <thead><tr><th>Collection</th><th>Model</th><th>Aspect ratio</th><th>Minimum size</th></tr></thead>
+  <thead><tr><th>Collection</th><th>Model</th></tr></thead>
   <tbody>
     {% for m in models %}
-    <tr><td>{{ m.title }}</td><td>{{ m.model_name }}</td><td>{{ m.aspect_ratio }}</td><td>{{ m.min_long_side }}px longer side</td></tr>
+    <tr><td>{{ m.title }}</td><td>{{ m.model_name }}</td></tr>
     {% endfor %}
   </tbody>
 </table>

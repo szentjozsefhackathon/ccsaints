@@ -388,7 +388,10 @@
     "date": "2027-10-01",
     "name": "A Gyermek Jézusról nevezett (Lisieux-i) Szent Teréz szűz és egyháztanító",
     "celebrationType": "emléknap",
-    "comunia": "szüzek, egyháztanítók nő"
+    "comunia": "szüzek, egyháztanítók nő",
+    "saints_json_ids": [
+      "therese-of-lisieux"
+    ]
   },
   {
     "date": "2027-10-02",

@@ -11,14 +11,13 @@ REQUIRED_COLLECTION_FIELDS = [
     "title", "short_title", "description", "folder", "model",
     "opening", "proportions", "style_prompt", "negative",
 ]
-REQUIRED_MODEL_FIELDS = ["name", "provider", "api_id", "aspect_ratio", "reference_saint", "reference_note"]
+REQUIRED_MODEL_FIELDS = ["name", "provider", "api_id", "reference_saint", "reference_note"]
+REQUIRED_SHARED_RULE_FIELDS = ["min_long_side", "aspect_ratio"]
 SAINT_ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-RENDER_ALLOWED_KEYS = {"file", "prompt"}
 VALID_STATUSES = {"saint", "blessed", "venerable"}
 
-SAINT_KEY_ORDER = ["id", "name", "status", "source", "era_and_role", "features", "renders"]
+SAINT_KEY_ORDER = ["id", "name", "status", "source", "era_and_role", "features"]
 FEATURE_KEY_ORDER = ["age_and_build", "hair", "facial_hair", "expression", "vestments", "attributes"]
-RENDER_KEY_ORDER = ["file", "prompt"]
 
 
 class BuildError(Exception):
@@ -85,7 +84,12 @@ def validate(collections_doc, saints_doc, repo_root, issue_form_path):
         errors.append("collections.json: missing or empty 'collections'")
         collections = {}
 
+    for field in REQUIRED_SHARED_RULE_FIELDS:
+        if field not in shared_rules:
+            errors.append(f"collections.json: shared_rules is missing field '{field}'")
+
     min_long_side = shared_rules.get("min_long_side", 1024)
+    aspect_ratio = shared_rules.get("aspect_ratio")
 
     for key, col in collections.items():
         if not isinstance(col, dict):
@@ -118,7 +122,6 @@ def validate(collections_doc, saints_doc, repo_root, issue_form_path):
         saints = []
 
     seen_ids = set()
-    renders_by_collection = {key: {} for key in collections}
 
     for saint in saints:
         sid = saint.get("id")
@@ -141,43 +144,27 @@ def validate(collections_doc, saints_doc, repo_root, issue_form_path):
         if not isinstance(attributes, list):
             errors.append(f"saints.json: saint '{sid}' features.attributes is not a list")
 
-        renders = saint.get("renders", {})
-        if not isinstance(renders, dict):
-            errors.append(f"saints.json: saint '{sid}' renders is not an object")
-            renders = {}
+    # Render existence lives on disk, not in saints.json: every PNG inside a
+    # collection's folder must be named after a known saint id (section 21:
+    # the image file is the single source of truth for "is it rendered").
+    renders_by_collection = {key: set() for key in collections}
+    for key, col in collections.items():
+        if not isinstance(col, dict):
+            continue
+        folder = col.get("folder", "")
+        folder_path = os.path.join(repo_root, folder)
+        if not os.path.isdir(folder_path):
+            continue
+        for filename in sorted(os.listdir(folder_path)):
+            if not filename.endswith(".png"):
+                continue
+            sid = filename[: -len(".png")]
+            if sid not in seen_ids:
+                errors.append(f"images/{key}: '{filename}' does not match any saint id in saints.json")
+                continue
+            renders_by_collection[key].add(sid)
 
-        for col_key, render in renders.items():
-            if col_key not in collections:
-                errors.append(f"saints.json: saint '{sid}' renders references unknown collection '{col_key}'")
-                continue
-            if not isinstance(render, dict):
-                errors.append(f"saints.json: saint '{sid}' render for '{col_key}' is not an object")
-                continue
-            extra_keys = set(render.keys()) - RENDER_ALLOWED_KEYS
-            if extra_keys:
-                errors.append(
-                    f"saints.json: saint '{sid}' render for '{col_key}' has unknown key(s) {sorted(extra_keys)}"
-                )
-            filename = render.get("file")
-            if not filename:
-                errors.append(f"saints.json: saint '{sid}' render for '{col_key}' is missing 'file'")
-                continue
-            if not filename.endswith(".png") or filename != f"{sid}.png":
-                errors.append(
-                    f"saints.json: saint '{sid}' render file '{filename}' must be named '{sid}.png'"
-                )
-                continue
-
-            renders_by_collection.setdefault(col_key, {})[sid] = render
-
-            folder = collections.get(col_key, {}).get("folder", "")
-            full_path = os.path.join(repo_root, folder, filename)
-            if not os.path.isfile(full_path):
-                errors.append(f"saints.json: render file '{full_path}' does not exist")
-                continue
-
-            col = collections.get(col_key, {})
-            aspect_ratio = col.get("model", {}).get("aspect_ratio")
+            full_path = os.path.join(folder_path, filename)
             if aspect_ratio:
                 try:
                     warnings.extend(check_render_image(full_path, min_long_side, aspect_ratio))
@@ -192,7 +179,7 @@ def validate(collections_doc, saints_doc, repo_root, issue_form_path):
             continue
         if reference_saint not in seen_ids:
             errors.append(f"collections.json: collection '{key}' reference_saint '{reference_saint}' does not exist")
-        elif reference_saint not in renders_by_collection.get(key, {}):
+        elif reference_saint not in renders_by_collection.get(key, set()):
             errors.append(
                 f"collections.json: collection '{key}' reference_saint '{reference_saint}' has no render in that collection"
             )
@@ -279,15 +266,6 @@ def canonical_saint(saint):
                 if fkey in features:
                     ordered_features[fkey] = features[fkey]
             ordered["features"] = ordered_features
-        elif key == "renders":
-            ordered_renders = OrderedDict()
-            for col_key, render in saint.get("renders", {}).items():
-                ordered_render = OrderedDict()
-                for rkey in RENDER_KEY_ORDER:
-                    if rkey in render:
-                        ordered_render[rkey] = render[rkey]
-                ordered_renders[col_key] = ordered_render
-            ordered["renders"] = ordered_renders
         elif key in saint:
             ordered[key] = saint[key]
     return ordered

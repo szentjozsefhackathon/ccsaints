@@ -100,7 +100,6 @@ def build_saint(name, status, source, era_and_role, age_and_build, hair,
             "vestments": vestments.strip(),
             "attributes": attributes,
         },
-        "renders": {},
     }
 
 

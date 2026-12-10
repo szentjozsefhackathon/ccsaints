@@ -33,8 +33,6 @@ except ImportError:
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(REPO_ROOT, "data")
-SAINTS_PATH = os.path.join(DATA_DIR, "saints.json")
-SAINTS_PATH_REL = os.path.join("data", "saints.json")
 STATE_PATH = os.path.join(DATA_DIR, "generation-state.json")
 REJECTED_DIR = os.path.join(REPO_ROOT, "_rejected")
 ISSUE_FORM_PATH = os.path.join(REPO_ROOT, ".github", "ISSUE_TEMPLATE", "submit-render.yml")
@@ -378,7 +376,8 @@ def select_pairs(collections_doc, saints_doc, state, args):
         for saint in saints_doc["saints"]:
             if args.saint and saint["id"] != args.saint:
                 continue
-            if col_key in saint.get("renders", {}):
+            render_path = os.path.join(REPO_ROOT, col["folder"], f"{saint['id']}.png")
+            if os.path.isfile(render_path) and not args.overwrite:
                 continue
             failures = state.get(f"{saint['id']}:{col_key}", {}).get("failures", 0)
             if failures >= MAX_FAILURES_BEFORE_SKIP and not args.retry_failed:
@@ -402,10 +401,7 @@ def load_reference_bytes(col_key, collection, saints_by_id):
     ref_saint = saints_by_id.get(reference_saint_id)
     if not ref_saint:
         return None
-    render = ref_saint.get("renders", {}).get(col_key)
-    if not render:
-        return None
-    path = os.path.join(REPO_ROOT, collection["folder"], render["file"])
+    path = os.path.join(REPO_ROOT, collection["folder"], f"{reference_saint_id}.png")
     if not os.path.isfile(path):
         return None
     with open(path, "rb") as f:
@@ -437,7 +433,7 @@ def build_prompt_text(saint, collection, shared_rules, reference_bytes):
 def generate_one_pair(col_key, collection, saint, shared_rules, api_key, reference_bytes):
     model = collection["model"]
     api_id = model["api_id"]
-    aspect_ratio = model["aspect_ratio"]
+    aspect_ratio = shared_rules["aspect_ratio"]
 
     text, attach_reference = build_prompt_text(saint, collection, shared_rules, reference_bytes)
 
@@ -500,10 +496,6 @@ def generate_one_pair(col_key, collection, saint, shared_rules, api_key, referen
         return PairResult(False, f"unexpected response (status {status})")
 
 
-def add_render_entry(saint, col_key):
-    saint.setdefault("renders", {})[col_key] = {"file": f"{saint['id']}.png", "prompt": None}
-
-
 # ---------------------------------------------------------------------------
 # --pr flow (section 19.3): validate, branch, commit, push, open a PR
 # ---------------------------------------------------------------------------
@@ -530,7 +522,7 @@ def run_pr_flow(generated, collections_doc):
         print("generate.py: nothing generated, skipping pull request.")
         return
 
-    expected = {SAINTS_PATH_REL.replace(os.sep, "/")}
+    expected = set()
     for col_key, saint_id in generated:
         folder = collections_doc["collections"][col_key]["folder"]
         expected.add(os.path.join(folder, f"{saint_id}.png").replace(os.sep, "/"))
@@ -595,6 +587,27 @@ def run_pr_flow(generated, collections_doc):
 # CLI
 # ---------------------------------------------------------------------------
 
+def load_dotenv_file(path=None):
+    """Load KEY=VALUE lines from a local, git-ignored .env file into the
+    environment, without overriding a value already set. The key is still
+    only ever read from the environment (section 19.1); this just offers a
+    local way to put it there without typing it on the command line."""
+    if path is None:
+        path = os.path.join(REPO_ROOT, ".env")
+    if not os.path.isfile(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _, value = line.partition("=")
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key:
+                os.environ.setdefault(key, value)
+
+
 def build_arg_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=None)
@@ -603,6 +616,11 @@ def build_arg_parser():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--delay", type=float, default=3.0)
     parser.add_argument("--retry-failed", action="store_true")
+    parser.add_argument(
+        "--overwrite", action="store_true",
+        help="Regenerate one existing render in place (requires --collection and --saint). "
+             "The old file stays on disk until the new one is validated, then is replaced atomically.",
+    )
     parser.add_argument("--check-models", action="store_true")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--yes", action="store_true")
@@ -691,6 +709,7 @@ def print_summary(summary, as_json):
 
 
 def main(argv=None):
+    load_dotenv_file()
     parser = build_arg_parser()
     args = parser.parse_args(argv)
 
@@ -703,6 +722,12 @@ def main(argv=None):
     if args.limit is not None and args.limit > MAX_LIMIT_WITHOUT_YES and not args.yes:
         print(
             f"generate.py: --limit {args.limit} is above {MAX_LIMIT_WITHOUT_YES}; pass --yes to confirm",
+            file=sys.stderr,
+        )
+        return 2
+    if args.overwrite and not (args.collection and args.saint):
+        print(
+            "generate.py: --overwrite requires both --collection and --saint, to name exactly one pair",
             file=sys.stderr,
         )
         return 2
@@ -799,8 +824,6 @@ def main(argv=None):
             generated.append((col_key, saint["id"]))
             consecutive_failures = 0
             record_success(state, saint["id"], col_key)
-            add_render_entry(saint, col_key)
-            sitedata.write_saints_json(SAINTS_PATH, saints_doc["saints"])
         else:
             failed.append((col_key, saint["id"], result.reason))
             consecutive_failures += 1

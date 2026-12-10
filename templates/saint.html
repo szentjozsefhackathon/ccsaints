@@ -16,7 +16,7 @@
 {% endfor %}
 </div>
 
-<div class="saint-features">
+<div class="details-box">
   <h2>Saint-specific details</h2>
   <dl>
     <dt>Age and build</dt><dd>{{ saint.features.age_and_build }}</dd>
@@ -37,7 +37,7 @@
 
 {% for section in sections %}
   {% if not section.render %}
-  {{ dialog(saint, section) }}
+  {{ dialog(saint, section, aspect_ratio) }}
   {% endif %}
 {% endfor %}
 {% endblock %}

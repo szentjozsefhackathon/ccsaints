@@ -27,6 +27,7 @@ def make_fixture_site(tmp_root):
             "background": "Plain cream background.",
             "palette": ["ochre"],
             "min_long_side": 100,
+            "aspect_ratio": "3:4",
         },
         "collections": {
             "byzantine": {
@@ -38,7 +39,6 @@ def make_fixture_site(tmp_root):
                     "name": "Test Model",
                     "provider": "test",
                     "api_id": None,
-                    "aspect_ratio": "3:4",
                     "reference_saint": None,
                     "reference_note": "note",
                 },
@@ -56,7 +56,6 @@ def make_fixture_site(tmp_root):
                     "name": "Test Model",
                     "provider": "test",
                     "api_id": None,
-                    "aspect_ratio": "3:4",
                     "reference_saint": None,
                     "reference_note": "note",
                 },
@@ -83,7 +82,6 @@ def make_fixture_site(tmp_root):
                     "vestments": "",
                     "attributes": [],
                 },
-                "renders": {"byzantine": {"file": "xss-saint.png", "prompt": None}},
             },
             {
                 "id": "normal-saint",
@@ -98,7 +96,6 @@ def make_fixture_site(tmp_root):
                     "vestments": "",
                     "attributes": [],
                 },
-                "renders": {"byzantine": {"file": "normal-saint.png", "prompt": None}},
             },
         ]
     }

@@ -226,6 +226,7 @@ def build_saint_context(site, saint, has_webp):
         "saint": saint,
         "sections": sections,
         "rendered_count": len(saint["renders"]),
+        "aspect_ratio": site.shared_rules["aspect_ratio"],
         "has_webp": has_webp,
         "breadcrumb_items": [("Home", pages.url("")), (saint["name"], pages.url(f"saints/{saint['id']}/"))],
     }
@@ -236,8 +237,6 @@ def build_contribute_context(site):
         {
             "title": col["title"],
             "model_name": col["model"]["name"],
-            "aspect_ratio": col["model"]["aspect_ratio"],
-            "min_long_side": site.shared_rules["min_long_side"],
         }
         for col in site.collections.values()
     ]
@@ -265,11 +264,12 @@ def build_contribute_context(site):
             "vestments": "",
             "attributes": [],
         },
-        "renders": {},
     }
     return {
         "models": models,
         "missing": missing,
+        "aspect_ratio": site.shared_rules["aspect_ratio"],
+        "min_long_side": site.shared_rules["min_long_side"],
         "saint_fields": pages.SAINT_FIELDS,
         "saint_skeleton_json": json.dumps(skeleton, indent=2),
     }

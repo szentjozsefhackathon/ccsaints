@@ -75,6 +75,7 @@ def base_collections_doc(api_id="fake-model-a", reference_saint=None):
             "background": "Plain cream background.",
             "palette": ["ochre"],
             "min_long_side": 1000,
+            "aspect_ratio": "3:4",
         },
         "collections": {
             "cola": {
@@ -86,7 +87,6 @@ def base_collections_doc(api_id="fake-model-a", reference_saint=None):
                     "name": "Fake Model A",
                     "provider": "gemini",
                     "api_id": api_id,
-                    "aspect_ratio": "3:4",
                     "reference_saint": reference_saint,
                     "reference_note": "note",
                 },
@@ -99,7 +99,7 @@ def base_collections_doc(api_id="fake-model-a", reference_saint=None):
     }
 
 
-def saint_obj(sid, renders=None):
+def saint_obj(sid):
     return {
         "id": sid,
         "name": f"Saint {sid.title()}",
@@ -113,7 +113,6 @@ def saint_obj(sid, renders=None):
             "vestments": "plain robe",
             "attributes": ["a wooden staff"],
         },
-        "renders": renders or {},
     }
 
 
@@ -129,14 +128,12 @@ class GenerateTestCase(unittest.TestCase):
         self._orig = {
             "REPO_ROOT": generate.REPO_ROOT,
             "DATA_DIR": generate.DATA_DIR,
-            "SAINTS_PATH": generate.SAINTS_PATH,
             "STATE_PATH": generate.STATE_PATH,
             "ISSUE_FORM_PATH": generate.ISSUE_FORM_PATH,
             "REJECTED_DIR": generate.REJECTED_DIR,
         }
         generate.REPO_ROOT = self.root
         generate.DATA_DIR = os.path.join(self.root, "data")
-        generate.SAINTS_PATH = os.path.join(self.root, "data", "saints.json")
         generate.STATE_PATH = os.path.join(self.root, "data", "generation-state.json")
         generate.ISSUE_FORM_PATH = os.path.join(self.root, ".github", "ISSUE_TEMPLATE", "submit-render.yml")
         generate.REJECTED_DIR = os.path.join(self.root, "_rejected")
@@ -194,7 +191,7 @@ class SelectionTest(GenerateTestCase):
         cola["collections"]["colb"] = colb
         saints = {
             "saints": [
-                saint_obj("already-rendered", renders={"cola": {"file": "already-rendered.png", "prompt": None}}),
+                saint_obj("already-rendered"),
                 saint_obj("missing-one"),
             ]
         }
@@ -278,8 +275,10 @@ class DryRunTest(GenerateTestCase):
 # ---------------------------------------------------------------------------
 
 class SuccessPathTest(GenerateTestCase):
-    def test_success_writes_png_and_render_entry_atomically(self):
+    def test_success_writes_png_without_touching_saints_json(self):
         self.write_fixture(base_collections_doc(), {"saints": [saint_obj("new-saint")]})
+        with open(os.path.join(self.root, "data", "saints.json"), "rb") as f:
+            saints_json_before = f.read()
         png = make_png_bytes(1024, 1365)
         fake = FakeHttp()
         fake.add("GET", "fake-model-a", 200, preflight_ok_response())
@@ -288,15 +287,15 @@ class SuccessPathTest(GenerateTestCase):
         self.assertEqual(code, 0)
         dest = os.path.join(self.root, "images", "cola", "new-saint.png")
         self.assertTrue(os.path.isfile(dest))
-        with open(os.path.join(self.root, "data", "saints.json"), encoding="utf-8") as f:
-            saints = json.load(f)["saints"]
-        self.assertEqual(saints[0]["renders"]["cola"], {"file": "new-saint.png", "prompt": None})
+        with open(os.path.join(self.root, "data", "saints.json"), "rb") as f:
+            saints_json_after = f.read()
+        self.assertEqual(saints_json_before, saints_json_after)
 
     def test_reference_image_attached_only_for_other_saints(self):
         collections_doc = base_collections_doc(reference_saint="ref-saint")
         saints = {
             "saints": [
-                saint_obj("ref-saint", renders={"cola": {"file": "ref-saint.png", "prompt": None}}),
+                saint_obj("ref-saint"),
                 saint_obj("other-saint"),
             ]
         }
@@ -638,12 +637,13 @@ class AtomicWriteTest(GenerateTestCase):
         collections_doc = base_collections_doc()
         saints = {"saints": [saint_obj("a")]}
         self.write_fixture(collections_doc, saints)
-        with open(generate.SAINTS_PATH, "rb") as f:
+        saints_path = os.path.join(self.root, "data", "saints.json")
+        with open(saints_path, "rb") as f:
             before = f.read()
         with patch("os.replace", side_effect=OSError("disk full")):
             with self.assertRaises(OSError):
-                sitedata.write_saints_json(generate.SAINTS_PATH, saints["saints"])
-        with open(generate.SAINTS_PATH, "rb") as f:
+                sitedata.write_saints_json(saints_path, saints["saints"])
+        with open(saints_path, "rb") as f:
             after = f.read()
         self.assertEqual(before, after)
 

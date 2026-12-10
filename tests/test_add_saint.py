@@ -103,7 +103,6 @@ class BuildSaintTest(unittest.TestCase):
     def test_valid_saint(self):
         saint = add_saint.build_saint(**self.valid_kwargs())
         self.assertEqual(saint["id"], "francis-of-assisi")
-        self.assertEqual(saint["renders"], {})
 
     def test_rejects_invalid_status(self):
         kwargs = self.valid_kwargs()
@@ -177,7 +176,6 @@ class AppendSaintTest(unittest.TestCase):
                         "vestments": "x",
                         "attributes": ["x"],
                     },
-                    "renders": {},
                 }
             ]
         }

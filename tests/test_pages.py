@@ -63,7 +63,7 @@ class TestSite(unittest.TestCase):
         others = self.site.more_in_collection(batthyany, "byzantine")
         other_ids = [s["id"] for s in others]
         self.assertNotIn("laszlo-batthyany-strattmann", other_ids)
-        self.assertEqual(set(other_ids), {"elizabeth-of-hungary", "teresa-of-calcutta"})
+        self.assertEqual(set(other_ids), {"elizabeth-of-hungary", "teresa-of-calcutta", "mary-mother-of-god"})
 
     def test_more_in_collection_differs_per_saint(self):
         elizabeth = self.site.saint_by_id("elizabeth-of-hungary")
@@ -74,7 +74,9 @@ class TestSite(unittest.TestCase):
 
     def test_saints_with_render(self):
         rendered = self.site.saints_with_render("cartoon")
-        self.assertEqual([s["id"] for s in rendered], ["laszlo-batthyany-strattmann"])
+        self.assertEqual(
+            [s["id"] for s in rendered], ["laszlo-batthyany-strattmann", "therese-of-lisieux"]
+        )
 
 
 class TestSubmitIssueUrl(unittest.TestCase):

@@ -122,16 +122,13 @@ class Site:
                 "features": saint["features"],
                 "renders": {},
             }
-            for col_key, render in saint.get("renders", {}).items():
-                col = self.collections[col_key]
-                full_path = os.path.join(repo_root, col["folder"], render["file"])
+            filename = f"{saint['id']}.png"
+            for col_key, col in self.collections.items():
+                full_path = os.path.join(repo_root, col["folder"], filename)
+                if not os.path.isfile(full_path):
+                    continue
                 width, height = sitedata.read_png_size(full_path)
-                enriched["renders"][col_key] = {
-                    "file": render["file"],
-                    "width": width,
-                    "height": height,
-                    "prompt_override": render.get("prompt"),
-                }
+                enriched["renders"][col_key] = {"file": filename, "width": width, "height": height}
             self.saints.append(enriched)
 
         for key, col in self.collections.items():
@@ -150,9 +147,6 @@ class Site:
         return [s for s in self.saints if collection_key in s["renders"]]
 
     def prompt_for(self, saint, collection_key):
-        render = saint["renders"].get(collection_key)
-        if render and render.get("prompt_override"):
-            return render["prompt_override"]
         return promptlib.build_prompt(saint, self.collections[collection_key], self.shared_rules)
 
     def negative_for(self, collection_key):

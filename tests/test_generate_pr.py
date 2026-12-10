@@ -1,5 +1,4 @@
 import io
-import json
 import os
 import subprocess
 import sys
@@ -67,13 +66,6 @@ class PrFlowTestCase(GenerateTestCase):
         os.makedirs(dest_dir, exist_ok=True)
         with open(os.path.join(dest_dir, f"{sid}.png"), "wb") as f:
             f.write(make_png_bytes(1024, 1365))
-        with open(generate.SAINTS_PATH, encoding="utf-8") as f:
-            saints_doc = json.load(f)
-        for saint in saints_doc["saints"]:
-            if saint["id"] == sid:
-                saint.setdefault("renders", {})[col_key] = {"file": f"{sid}.png", "prompt": None}
-        with open(generate.SAINTS_PATH, "w", encoding="utf-8") as f:
-            json.dump(saints_doc, f)
 
     def make_fake_gh(self, succeed=True, log_path=None):
         fakebin = tempfile.mkdtemp()
