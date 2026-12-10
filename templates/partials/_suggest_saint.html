@@ -1,0 +1,30 @@
+{% macro suggest_saint(full, has_missing_here, fields, saint_skeleton_json="") %}
+<section class="suggest-saint">
+  {% if not full %}
+  <h2>Want a saint that is not in CCSaints yet?</h2>
+  {% endif %}
+  {% if has_missing_here %}
+  <p>Is the saint already listed but missing this portrait? Use "Add this portrait" on the missing card above, or generate it with your own API key &mdash; see <a href="{{ 'contribute/' | url }}">Contribute</a>.</p>
+  {% endif %}
+  <p>We need a short description first. Please send these details:</p>
+  {% if full %}
+  <table class="field-table">
+    <thead><tr><th>Field</th><th>What to write</th><th>Example</th><th>Rule</th></tr></thead>
+    <tbody>
+      {% for f in fields %}
+      <tr><td><code>{{ f.id }}</code></td><td>{{ f.label }}</td><td>{{ f.example }}</td><td>{{ f.rule }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p>Describe <strong>appearance only</strong>, never an art style (the style belongs to the collection); write in English, in your own words; only persons recognised by the Church as saint, blessed or venerable, none living; incomplete suggestions are welcome but take longer to process.</p>
+  <pre class="saint-skeleton">{{ saint_skeleton_json }}</pre>
+  <p>The <code>id</code> is the name without the status word, in lowercase ASCII with hyphens (for example <code>teresa-of-calcutta</code>).</p>
+  {% else %}
+  <p>Fields: {% for f in fields %}<code>{{ f.id }}</code>{% if not loop.last %}, {% endif %}{% endfor %} &mdash; <a href="{{ 'contribute/#new-saint' | url }}">see the full guide</a>.</p>
+  {% endif %}
+  <div class="suggest-saint__actions">
+    <a class="btn" href="https://github.com/szentjozsefhackathon/ccsaints/issues/new?template=propose-saint.yml">Suggest a new saint</a>
+    <a class="btn btn--secondary" href="{{ 'contribute/#new-saint' | url }}">Add it yourself in a pull request</a>
+  </div>
+</section>
+{% endmacro %}

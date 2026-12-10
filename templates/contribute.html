@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "partials/_suggest_saint.html" import suggest_saint %}
+{% block content %}
+<h1>Contribute free CC0 saint portraits</h1>
+<p>Portraits are free Creative Commons CC0, one collection is one style with one model, nobody sends money or keys to the project, contributors use their own tools and accounts.</p>
+
+<h2>Option A: by hand</h2>
+<p>Any account that can use the collection's model: find a missing card, open Add, copy the prompt, generate it, submit the GitHub form.</p>
+
+<h2>Option B: your own API key, browser only</h2>
+<ol>
+  <li>Fork the repository.</li>
+  <li>Settings &rarr; Secrets and variables &rarr; Actions &rarr; add the secret <code>GEMINI_API_KEY</code>.</li>
+  <li>Actions &rarr; "Generate portraits" &rarr; Run workflow (choose the number of images, optionally a collection or saint).</li>
+  <li>When the run ends, its job summary shows the new images and a one-click link "Open pull request to CCSaints".</li>
+</ol>
+
+<h2>Option C: Codespaces</h2>
+<ol>
+  <li>Open the fork in a Codespace.</li>
+  <li>Add <code>GEMINI_API_KEY</code> as a Codespaces secret.</li>
+  <li>Run <code>python3 tools/generate.py --limit 5 --pr</code>.</li>
+</ol>
+
+<h2>Option D: local computer</h2>
+<ol>
+  <li><code>export GEMINI_API_KEY=...</code> (never commit it).</li>
+  <li><code>python3 tools/generate.py --dry-run --limit 5</code>, then <code>python3 tools/generate.py --limit 5</code>.</li>
+  <li>Run <code>python3 tools/build.py</code>, commit, open a pull request.</li>
+</ol>
+
+<h2>Costs and safety</h2>
+<p>Image generation through the API is paid by the key's owner (a few US cents per image at the time of writing &mdash; check the provider's current price list). The API's free tier did not include image generation when this was written. Set a budget alert. Never paste a key into an issue, a file or a pull request &mdash; the key stays in your own repository secret.</p>
+
+<h2>Rules</h2>
+<table class="model-table">
+  <thead><tr><th>Collection</th><th>Model</th><th>Aspect ratio</th><th>Minimum size</th></tr></thead>
+  <tbody>
+    {% for m in models %}
+    <tr><td>{{ m.title }}</td><td>{{ m.model_name }}</td><td>{{ m.aspect_ratio }}</td><td>{{ m.min_long_side }}px longer side</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p>All portraits are released as CC0. No living persons. Names carry the correct status word ("Saint", "Blessed" or "Venerable"). In review, a maintainer checks the model, framing and the saint's data before merging.</p>
+
+<h2>Missing portraits</h2>
+{% if missing %}
+<table class="missing-table">
+  <thead><tr><th>Saint</th><th>Collection</th><th></th></tr></thead>
+  <tbody>
+    {% for m in missing %}
+    <tr><td>{{ m.saint_name }}</td><td>{{ m.collection_title }}</td><td><a href="{{ m.dialog_url }}">Add this portrait</a></td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Every saint has a portrait in every collection right now.</p>
+{% endif %}
+
+<h2 id="new-saint">Your saint is not here yet?</h2>
+{{ suggest_saint(true, false, saint_fields, saint_skeleton_json) }}
+{% endblock %}

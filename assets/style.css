@@ -1,0 +1,269 @@
+:root {
+  --cream: #f5eedb;
+  --dark-brown: #3a2a1a;
+  --brick-red: #8a3b22;
+  --gold: #c9a24b;
+  --border: #d8cba8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--dark-brown);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--brick-red);
+}
+
+a:focus-visible,
+button:focus-visible,
+[data-open]:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--brick-red);
+  outline-offset: 2px;
+}
+
+.site-header,
+.site-footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--dark-brown);
+}
+
+.site-nav a {
+  margin-left: 1rem;
+  text-decoration: none;
+  color: var(--dark-brown);
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--dark-brown);
+}
+
+.intro {
+  max-width: 65ch;
+}
+
+.badge-license a {
+  display: inline-block;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  text-decoration: none;
+  background: #fffaf0;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  vertical-align: middle;
+  background: var(--gold);
+  color: var(--dark-brown);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.card {
+  background: #fffaf0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card img,
+.card picture img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background: var(--cream);
+  border-radius: 6px;
+}
+
+.card--missing {
+  border-style: dashed;
+  align-items: center;
+  text-align: center;
+}
+
+.card__placeholder {
+  font-size: 3rem;
+  color: var(--border);
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--border);
+  border-radius: 6px;
+}
+
+.card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.btn {
+  display: inline-block;
+  text-align: center;
+  background: var(--brick-red);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--brick-red);
+  border: 1px solid var(--brick-red);
+}
+
+.collection-card__thumbs {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.collection-card__thumbs img {
+  width: 25%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.summary-box {
+  background: #fffaf0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  margin: 1rem 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+dialog {
+  border: none;
+  border-radius: 10px;
+  padding: 0;
+  max-width: 560px;
+  width: 92vw;
+}
+
+dialog::backdrop {
+  background: rgba(58, 42, 26, 0.55);
+}
+
+.dialog__panel {
+  padding: 1.5rem;
+  position: relative;
+}
+
+.dialog__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--dark-brown);
+}
+
+.dialog__prompt,
+.dialog__negative {
+  width: 100%;
+  min-height: 6rem;
+  font-family: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+
+.breadcrumb ol {
+  list-style: none;
+  display: flex;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.breadcrumb li + li::before {
+  content: "\203A";
+  margin-right: 0.4rem;
+  color: var(--border);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 400px) {
+  .site-header,
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

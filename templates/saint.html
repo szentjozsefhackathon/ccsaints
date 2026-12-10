@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "partials/_breadcrumb.html" import breadcrumb %}
+{% from "partials/_status_badge.html" import status_badge %}
+{% from "partials/_card_render.html" import card_render %}
+{% from "partials/_card_missing.html" import card_missing %}
+{% from "partials/_dialog.html" import dialog %}
+{% block breadcrumb %}{{ breadcrumb(breadcrumb_items) }}{% endblock %}
+{% block content %}
+<h1>{{ saint.name }} {{ status_badge(saint.status) }}</h1>
+<p>Free CC0 portraits of {{ saint.name }}, {{ saint.era_and_role }}. Available in {{ sections | length }} collection{{ "s" if sections | length != 1 else "" }}.</p>
+{% if saint.features.attributes %}
+<ul class="attributes">
+  {% for a in saint.features.attributes %}<li>{{ a }}</li>{% endfor %}
+</ul>
+{% endif %}
+{% if saint.source %}
+<p class="source">Source: <a href="{{ saint.source }}">{{ saint.source }}</a></p>
+{% endif %}
+
+{% for section in sections %}
+<section id="{{ section.collection.key }}">
+  <h2>{{ section.collection.short_title }}: free CC0 portrait of {{ saint.name }}</h2>
+  <div class="grid">
+  {% if section.render %}
+    {{ card_render(saint, section.collection, "dialog", section.lazy, has_webp) }}
+  {% else %}
+    {{ card_missing(saint, section.collection, "dialog") }}
+  {% endif %}
+  </div>
+  <details>
+    <summary>Prompt used</summary>
+    <pre>{{ section.prompt }}</pre>
+  </details>
+  {% if section.more %}
+  <p class="more-in-collection">More in this collection:
+    {% for other in section.more %}<a href="{{ ('saints/' ~ other.id ~ '/') | url }}#{{ section.collection.key }}">{{ other.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+  </p>
+  {% endif %}
+</section>
+{% endfor %}
+
+{% for section in sections %}
+{{ dialog(saint, section) }}
+{% endfor %}
+{% endblock %}

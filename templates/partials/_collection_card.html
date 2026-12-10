@@ -1,0 +1,13 @@
+{% macro collection_card(collection, thumbnails) %}
+{% set href = ("collections/" ~ collection.key ~ "/") | url %}
+<a class="card collection-card" href="{{ href }}">
+  <div class="collection-card__thumbs">
+    {% for t in thumbnails %}
+    <img src="{{ t.png_path | url }}" width="{{ t.width }}" height="{{ t.height }}" alt=""{% if t.lazy %} loading="lazy"{% else %} loading="eager" fetchpriority="high"{% endif %}>
+    {% endfor %}
+  </div>
+  <h3>{{ collection.title }}</h3>
+  <p>{{ collection.description }}</p>
+  <p class="collection-card__count">{{ collection.rendered_count }} of {{ collection.total_count }} saints rendered</p>
+</a>
+{% endmacro %}

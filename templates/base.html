@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include "partials/_head.html" %}
+<body>
+<header class="site-header">
+  <a class="site-logo" href="{{ '' | url }}">{{ site.name }}</a>
+  <nav class="site-nav" aria-label="Primary">
+    {% for c in site.nav_collections %}
+    <a href="{{ c.url }}">{{ c.short_title }}</a>
+    {% endfor %}
+    <a href="{{ 'contribute/' | url }}">Contribute</a>
+    <a href="{{ site.repo_url }}">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+{% block breadcrumb %}{% endblock %}
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <p><a href="{{ site.license_url }}">{{ site.license_sentence }}</a></p>
+  <p><a href="{{ site.repo_url }}">Repository on GitHub</a> &middot; <a href="{{ '' | url }}#contribute">Add a missing portrait</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% macro breadcrumb(items) %}
+<nav aria-label="Breadcrumb" class="breadcrumb">
+  <ol>
+    {% for name, href in items %}
+    <li>{% if not loop.last %}<a href="{{ href }}">{{ name }}</a>{% else %}<span aria-current="page">{{ name }}</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</nav>
+{% endmacro %}

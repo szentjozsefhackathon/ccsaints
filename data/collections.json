@@ -1,0 +1,47 @@
+{
+  "shared_rules": {
+    "framing": "half-length portrait down to the waist",
+    "pose": "frontal upright posture, head turned slightly to the left",
+    "background": "Plain solid pale cream background (#F5EEDB), no texture, no border, no frame, no text, nothing behind the figure.",
+    "palette": ["ochre", "brick red", "deep blue", "olive green", "warm white", "dark umber"],
+    "min_long_side": 1024
+  },
+  "collections": {
+    "byzantine": {
+      "title": "Athonite Byzantine Icon",
+      "short_title": "Byzantine icons",
+      "description": "Saints painted in the manner of Athonite Byzantine icons: egg tempera look, layered face modelling and a thin single-line halo.",
+      "folder": "images/byzantine/",
+      "model": {
+        "name": "Nano Banana 3 (Gemini)",
+        "provider": "gemini",
+        "api_id": null,
+        "aspect_ratio": "3:4",
+        "reference_saint": "elizabeth-of-hungary",
+        "reference_note": "Attach the reference render as a STYLE reference only, so the new image matches the collection."
+      },
+      "opening": "Authentic Eastern Orthodox Byzantine icon, Athonite school, painted in egg tempera",
+      "proportions": "traditional Byzantine proportions with a compact head, elongated narrow face, tall torso and narrow sloping shoulders",
+      "style_prompt": "Sankir olive-brown underpaint for the face with layered lighter ochre highlights and thin white ozhivki lines on forehead, nose and cheekbones, deep-set large almond eyes, long thin nose, small closed mouth. Hair and beard as fine parallel strands. Drapery in deep saturated colours stepped from dark to light with sharp angular linear highlights. Long slender hands. Thin single-line circular halo. Hand-painted dark brown outlines of varying thickness, matte paint with visible brush texture.",
+      "negative": "vector illustration, cartoon, clipart, flat vector, cel shading, smooth gradients, digital art, 3d render, western religious painting, realistic photo, soft airbrushed face, glossy"
+    },
+    "cartoon": {
+      "title": "Simple 2D Big-Head Cartoon",
+      "short_title": "Cartoon portraits",
+      "description": "Friendly flat storybook portraits of saints with an oversized head, clean outlines and a simple gold halo.",
+      "folder": "images/cartoon/",
+      "model": {
+        "name": "Nano Banana 3 (Gemini)",
+        "provider": "gemini",
+        "api_id": null,
+        "aspect_ratio": "3:4",
+        "reference_saint": "laszlo-batthyany-strattmann",
+        "reference_note": "Attach the reference render as a STYLE reference only, so the new image matches the collection."
+      },
+      "opening": "Simple 2D flat vector-style cartoon illustration",
+      "proportions": "cute stylized proportions with an oversized big head (1:2 head-to-body ratio), small compact shoulders and torso, simple rounded hands",
+      "style_prompt": "Clean uniform dark brown outlines, flat solid colour fills with minimal soft cel-shading, large expressive friendly eyes, simple minimal nose and gentle smile, solid flat gold-yellow circular halo behind the head, clean approachable storybook aesthetic.",
+      "negative": "photorealistic, painterly, oil painting, 3d render, gradient background, texture, border, text, realistic proportions"
+    }
+  }
+}

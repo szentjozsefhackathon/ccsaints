@@ -1,0 +1,147 @@
+name: Auto-generate portraits (owner repo)
+
+on:
+  schedule:
+    - cron: "17 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  auto-generate:
+    if: github.repository == 'szentjozsefhackathon/ccsaints' && vars.AUTO_GENERATE == 'true'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Skip if an auto-generated pull request is still open
+        id: open_pr
+        run: |
+          count=$(gh pr list --label auto-generated --state open --json number --jq 'length')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
+      - name: Restore generation state from the auto-state branch
+        if: steps.open_pr.outputs.count == '0'
+        run: |
+          mkdir -p data
+          git show origin/auto-state:data/generation-state.json > data/generation-state.json 2>/dev/null \
+            || echo '{}' > data/generation-state.json
+
+      - run: python3 -m unittest discover -s tests
+        if: steps.open_pr.outputs.count == '0'
+
+      - name: Generate
+        id: generate
+        if: steps.open_pr.outputs.count == '0'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LIMIT: ${{ vars.AUTO_GENERATE_LIMIT || 2 }}
+        run: |
+          python3 tools/generate.py --limit "$LIMIT" --json | tee generate-summary.json
+          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Save generation state back to the auto-state branch
+        if: steps.open_pr.outputs.count == '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin auto-state 2>/dev/null || true
+          git checkout --orphan auto-state-tmp
+          git reset --hard
+          mkdir -p data
+          cp "$GITHUB_WORKSPACE/data/generation-state.json" data/generation-state.json 2>/dev/null || echo '{}' > data/generation-state.json
+          git add data/generation-state.json
+          git commit -m "Update generation state" --allow-empty
+          git push origin auto-state-tmp:auto-state --force
+          git checkout -
+
+      - run: python3 tools/build.py
+        if: steps.open_pr.outputs.count == '0'
+
+      - name: Open a pull request with the new images
+        if: steps.open_pr.outputs.count == '0'
+        run: |
+          if [ -n "$(git status --porcelain -- images data/saints.json)" ]; then
+            branch="auto/generate-$(date -u +%F)"
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git checkout -b "$branch"
+            git add images data/saints.json
+            git commit -m "Auto-generate portraits"
+            git push origin "$branch"
+            python3 - <<'PY' > pr-body.md
+          import json
+          with open("generate-summary.json", encoding="utf-8") as f:
+              summary = json.load(f)
+          lines = ["Auto-generated portraits.", ""]
+          for item in summary.get("generated", []):
+              lines.append(f"- {item['saint']} / {item['collection']}")
+          if summary.get("failed"):
+              lines.append("")
+              lines.append("Failed:")
+              for item in summary["failed"]:
+                  lines.append(f"- {item['saint']} / {item['collection']}: {item['reason']}")
+          lines += [
+              "",
+              "Maintainer checklist (section 14):",
+              "- [ ] Required model used",
+              "- [ ] 3:4 portrait, waist-up, frontal, pale cream background, no text",
+              "- [ ] Matches the saint's data and the collection style",
+              "- [ ] Not a living person",
+              "- [ ] Correct status word in the name",
+          ]
+          print("\n".join(lines))
+          PY
+            gh pr create --title "Auto-generate portraits ($(date -u +%F))" \
+              --body-file pr-body.md --label auto-generated
+          fi
+
+      - name: Handle exit codes
+        if: steps.open_pr.outputs.count == '0'
+        env:
+          EXIT_CODE: ${{ steps.generate.outputs.exit_code }}
+          LIMIT: ${{ vars.AUTO_GENERATE_LIMIT || 2 }}
+        run: |
+          case "$EXIT_CODE" in
+            3)
+              title="Auto-generation paused: API quota or billing limit"
+              if [ "$(gh issue list --search "in:title \"$title\"" --state open --json number --jq 'length')" = "0" ]; then
+                gh issue create --title "$title" --label auto-generation \
+                  --body "The Gemini API reported a quota or billing limit. Check the API key's billing plan, then close this issue; auto-generation resumes the next scheduled run."
+              fi
+              ;;
+            4)
+              title="Auto-generation paused: a model is unavailable"
+              if [ "$(gh issue list --search "in:title \"$title\"" --state open --json number --jq 'length')" = "0" ]; then
+                gh issue create --title "$title" --label auto-generation \
+                  --body "A collection's model.api_id is no longer available (see the run log). Update data/collections.json per section 19.6 (same model with a new id, or a new collection for a different model), then close this issue."
+              fi
+              ;;
+            2)
+              title="Auto-generation paused: API key rejected"
+              if [ "$(gh issue list --search "in:title \"$title\"" --state open --json number --jq 'length')" = "0" ]; then
+                gh issue create --title "$title" --label auto-generation \
+                  --body "The GEMINI_API_KEY secret was rejected by the API. Replace it, then close this issue."
+              fi
+              ;;
+            5)
+              echo "::error::Invalid local data (exit code 5); failing the run."
+              exit 1
+              ;;
+            0|1)
+              ;;
+            *)
+              echo "::error::Unexpected exit code $EXIT_CODE from tools/generate.py"
+              exit 1
+              ;;
+          esac

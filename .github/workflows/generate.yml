@@ -1,0 +1,128 @@
+name: Generate portraits (fork)
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Maximum number of images to generate"
+        default: "3"
+      collection:
+        description: "Restrict to one collection (optional)"
+        required: false
+      saint:
+        description: "Restrict to one saint (optional)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    if: github.repository != 'szentjozsefhackathon/ccsaints'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Check for GEMINI_API_KEY
+        id: check_key
+        env:
+          HAS_KEY: ${{ secrets.GEMINI_API_KEY != '' }}
+        run: |
+          if [ "$HAS_KEY" != "true" ]; then
+            {
+              echo "No \`GEMINI_API_KEY\` secret is set."
+              echo "Add one: Settings -> Secrets and variables -> Actions -> New repository secret."
+              echo "Name it \`GEMINI_API_KEY\` and paste your Gemini API key as the value."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "has_key=$HAS_KEY" >> "$GITHUB_OUTPUT"
+
+      - run: python3 -m unittest discover -s tests
+        if: steps.check_key.outputs.has_key == 'true'
+
+      - name: Generate
+        id: generate
+        if: steps.check_key.outputs.has_key == 'true'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INPUT_LIMIT: ${{ inputs.limit }}
+          INPUT_COLLECTION: ${{ inputs.collection }}
+          INPUT_SAINT: ${{ inputs.saint }}
+        run: |
+          args=(--limit "${INPUT_LIMIT:-3}" --json)
+          [ -n "$INPUT_COLLECTION" ] && args+=(--collection "$INPUT_COLLECTION")
+          [ -n "$INPUT_SAINT" ] && args+=(--saint "$INPUT_SAINT")
+          python3 tools/generate.py "${args[@]}" | tee generate-summary.json
+          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - run: python3 tools/build.py
+        if: steps.check_key.outputs.has_key == 'true'
+
+      - name: Commit and push a branch with the new images
+        id: commit
+        if: steps.check_key.outputs.has_key == 'true'
+        run: |
+          branch="generate/${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain -- images data/saints.json)" ]; then
+            git checkout -b "$branch"
+            git add images data/saints.json
+            git commit -m "Add generated portraits"
+            git push origin "$branch"
+            echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Job summary
+        if: steps.check_key.outputs.has_key == 'true'
+        env:
+          EXIT_CODE: ${{ steps.generate.outputs.exit_code }}
+          BRANCH: ${{ steps.commit.outputs.branch }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          with open("generate-summary.json", encoding="utf-8") as f:
+              summary = json.load(f)
+
+          lines = []
+          generated = summary.get("generated", [])
+          lines.append(f"### Generated {len(generated)} portrait(s)")
+          for item in generated:
+              sid, col = item["saint"], item["collection"]
+              lines.append(f"- **{sid}** / {col}: `images/{col}/{sid}.png`")
+          failed = summary.get("failed", [])
+          if failed:
+              lines.append("")
+              lines.append("### Failed")
+              for item in failed:
+                  lines.append(f"- {item['saint']} / {item['collection']}: {item['reason']}")
+
+          exit_code = os.environ.get("EXIT_CODE", "0")
+          if exit_code == "3":
+              lines.append("")
+              lines.append(f"Quota or billing limit reached after {len(generated)} image(s).")
+          elif exit_code == "4":
+              cols = ", ".join(summary.get("unavailable_collections", []))
+              lines.append("")
+              lines.append(f"Model unavailable for: {cols}. A maintainer needs to update model.api_id.")
+
+          branch = os.environ.get("BRANCH", "")
+          owner = os.environ.get("OWNER", "")
+          if branch and owner:
+              url = f"https://github.com/szentjozsefhackathon/ccsaints/compare/main...{owner}:{branch}?expand=1"
+              lines.append("")
+              lines.append(f"[Open pull request to CCSaints]({url})")
+
+          text = "\n".join(lines) + "\n"
+          print(text)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(text)
+          PY

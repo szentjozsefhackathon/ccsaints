@@ -1,0 +1,7 @@
+_site/
+_rejected/
+__pycache__/
+*.pyc
+data/generation-state.json
+.env
+.venv/

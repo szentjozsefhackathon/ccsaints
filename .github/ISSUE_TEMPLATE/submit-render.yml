@@ -1,0 +1,63 @@
+name: Submit a render
+description: Submit a saint portrait you generated with a collection's required model
+title: "[Render] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Thanks for contributing a portrait! The image must be made with the
+        collection's required model (shown on the site) and released as CC0 1.0.
+        Portraits are published without attribution — everything here is public domain.
+  - type: input
+    id: saint
+    attributes:
+      label: Saint
+      description: Include "Saint" or "Blessed" in the name.
+      placeholder: Saint Teresa of Calcutta
+    validations:
+      required: true
+  - type: dropdown
+    id: collection
+    attributes:
+      label: Collection
+      description: Which collection is this render for?
+      options:
+        - byzantine
+        - cartoon
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details (only needed for a new saint)
+      description: Era and role, appearance, vestments, attributes.
+    validations:
+      required: false
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt
+      description: The exact prompt you used.
+    validations:
+      required: true
+  - type: textarea
+    id: image
+    attributes:
+      label: Image
+      description: >
+        Drag and drop the PNG or JPG here (3:4 portrait, at least 1024 px on the
+        longer side, pale cream background).
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmations
+      options:
+        - label: I made this image with the model named on the website for this collection.
+          required: true
+        - label: I release it under CC0 1.0 and I may do so under the model's terms of use.
+          required: true
+        - label: It does not depict a living person.
+          required: true

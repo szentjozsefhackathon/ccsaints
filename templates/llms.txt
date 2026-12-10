@@ -1,0 +1,11 @@
+# CCSaints
+
+Free Creative Commons CC0 portraits of Catholic saints, grouped in collections of one consistent art style.
+
+Licence: CC0 1.0 Universal (public domain) - {{ license_url }}
+
+URL patterns:
+- {{ site_url }}/ - home
+- {{ site_url }}/collections/{key}/ - one collection ({{ collection_keys }})
+- {{ site_url }}/saints/{id}/ - one saint
+- {{ site_url }}/contribute/ - how to contribute a portrait

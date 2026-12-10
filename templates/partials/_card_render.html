@@ -1,0 +1,20 @@
+{% from "partials/_picture.html" import picture %}
+{% macro card_render(saint, collection, mode, lazy, has_webp) %}
+{% set render = saint.renders[collection.key] %}
+{% set png_path = "images/" ~ collection.key ~ "/" ~ render.file %}
+{% set webp480 = png_path | replace(".png", "-480.webp") %}
+{% set webp960 = png_path | replace(".png", "-960.webp") %}
+{% set saint_href = ("saints/" ~ saint.id ~ "/") | url %}
+<div class="card">
+  {{ picture(png_path | url, webp480 | url, webp960 | url, render.width, render.height, saint.name ~ ", " ~ collection.short_title ~ " portrait", lazy, has_webp) }}
+  <h3><a href="{{ saint_href }}">{{ saint.name }}</a></h3>
+  <div class="card__actions">
+    <a class="btn" href="{{ png_path | url }}" download>Download free PNG (CC0)</a>
+    {% if mode == "link" %}
+    <a class="btn btn--secondary" href="{{ saint_href }}#dlg-{{ collection.key }}">View prompt</a>
+    {% else %}
+    <button type="button" class="btn btn--secondary" data-open="dlg-{{ collection.key }}">View prompt</button>
+    {% endif %}
+  </div>
+</div>
+{% endmacro %}

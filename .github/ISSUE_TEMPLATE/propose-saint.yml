@@ -1,0 +1,104 @@
+name: Propose a new saint
+description: Suggest a saint, blessed or venerable who is not yet in CCSaints
+title: "[New saint] "
+labels: ["new-saint"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        A portrait can only be generated once the site knows what the saint looks
+        like, because every prompt is built from this description. See the field
+        help on the Contribute page (/contribute/#new-saint) for examples and
+        rules. Portraits are published without attribution — everything here is
+        public domain.
+  - type: input
+    id: name
+    attributes:
+      label: Full name with the correct status word
+      description: "Saint", "Blessed" or "Venerable" must match the Church's recognition.
+      placeholder: Saint Teresa of Calcutta
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: saint, blessed or venerable
+      options:
+        - saint
+        - blessed
+        - venerable
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: One link that supports the name and status
+      description: One https:// link (Vatican, diocesan or a reputable biography page).
+    validations:
+      required: true
+  - type: input
+    id: era_and_role
+    attributes:
+      label: Origin, role and years
+      description: One short line.
+      placeholder: Albanian-born founder of the Missionaries of Charity in Calcutta, 1910–1997
+    validations:
+      required: true
+  - type: textarea
+    id: age_and_build
+    attributes:
+      label: How old and how built the portrait should show the saint
+      description: Appearance only.
+    validations:
+      required: true
+  - type: input
+    id: hair
+    attributes:
+      label: Hair or head covering
+    validations:
+      required: true
+  - type: input
+    id: facial_hair
+    attributes:
+      label: Beard or moustache
+      description: Write "none" when there is none.
+      placeholder: none
+    validations:
+      required: true
+  - type: input
+    id: expression
+    attributes:
+      label: Typical expression
+    validations:
+      required: true
+  - type: textarea
+    id: vestments
+    attributes:
+      label: Clothing as in the best-known portraits
+    validations:
+      required: true
+  - type: textarea
+    id: attributes
+    attributes:
+      label: 2-4 items held, worn or traditionally shown, one per line
+      description: Each line a short noun phrase.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Links to historical portraits or photographs that show the real appearance, so the maintainers can check. Links only; never upload images you do not own.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmations
+      options:
+        - label: This person is recognised by the Catholic Church as saint, blessed or venerable and is not living.
+          required: true
+        - label: The description is in my own words or plain facts, and I release it under CC0 1.0.
+          required: true
+        - label: The source link supports the name and status.
+          required: true

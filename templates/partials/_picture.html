@@ -1,0 +1,10 @@
+{% macro picture(png_url, webp480_url, webp960_url, width, height, alt, lazy, has_webp) %}
+{% if has_webp %}
+<picture>
+  <source type="image/webp" srcset="{{ webp480_url }} 480w, {{ webp960_url }} 960w" sizes="(max-width: 480px) 480px, 960px">
+  <img src="{{ png_url }}" width="{{ width }}" height="{{ height }}" alt="{{ alt }}"{% if lazy %} loading="lazy"{% else %} loading="eager" fetchpriority="high"{% endif %}>
+</picture>
+{% else %}
+<img src="{{ png_url }}" width="{{ width }}" height="{{ height }}" alt="{{ alt }}"{% if lazy %} loading="lazy"{% else %} loading="eager" fetchpriority="high"{% endif %}>
+{% endif %}
+{% endmacro %}
