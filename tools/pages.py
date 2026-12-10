@@ -138,6 +138,7 @@ class Site:
             rendered = self.saints_with_render(key)
             col["rendered_count"] = len(rendered)
             col["total_count"] = len(self.saints)
+            col["palette_display"] = promptlib.build_palette_sentence(col, self.shared_rules)
 
     def saint_by_id(self, saint_id):
         for s in self.saints:

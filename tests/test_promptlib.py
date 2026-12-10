@@ -81,6 +81,16 @@ class TestPromptlib(unittest.TestCase):
         text = promptlib.build_feature_text(features)
         self.assertNotIn("..", text)
 
+    def test_palette_line_overrides_shared_palette(self):
+        collection = dict(BYZANTINE, palette_line="Strictly black and white: pure black ink on white paper.")
+        prompt = promptlib.build_prompt(TERESA, collection, SHARED_RULES)
+        self.assertIn("Strictly black and white: pure black ink on white paper.", prompt)
+        self.assertNotIn("Muted earth palette", prompt)
+
+    def test_palette_sentence_defaults_to_shared_palette(self):
+        sentence = promptlib.build_palette_sentence(BYZANTINE, SHARED_RULES)
+        self.assertEqual(sentence, "Muted earth palette: ochre, brick red, deep blue, olive green, warm white, dark umber.")
+
     def test_attributes_only(self):
         features = {
             "age_and_build": "",

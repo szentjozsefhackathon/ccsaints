@@ -203,7 +203,7 @@ Image file name is `<saint-id>.png` in the folder of its collection. Saint ids a
 }
 ```
 
-Every collection must have all fields. `model.name` is the **single required model** for that collection (include the exact product or version name). `model.provider` and `model.api_id` are the machine identifiers used only by the API generator (section 19): `api_id` is the exact API model id; `null` means "manual only". `name` and `api_id` must describe the same model. The website never shows `api_id` to visitors except in the README. `reference_saint` is the saint id whose render in this collection is the style reference, or `null`.
+Every collection must have all fields. `palette_line` is optional: when present, it replaces step 6 of the prompt (section 6) verbatim instead of the shared earth palette sentence, for a collection whose colours cannot be the shared muted earth palette (e.g. a monochrome or a vividly coloured style). It is also shown on the collection page as "Colour palette", via `tools/pages.py`'s `palette_display` (computed by `promptlib.build_palette_sentence`, never in the template). `model.name` is the **single required model** for that collection (include the exact product or version name). `model.provider` and `model.api_id` are the machine identifiers used only by the API generator (section 19): `api_id` is the exact API model id; `null` means "manual only". `name` and `api_id` must describe the same model. The website never shows `api_id` to visitors except in the README. `reference_saint` is the saint id whose render in this collection is the style reference, or `null`.
 
 `model.name` is confirmed by the owner: both collections were made with **Nano Banana 3 (Gemini)**. Show exactly this string; never shorten or "correct" it.
 
@@ -336,7 +336,7 @@ Paragraphs are separated by one blank line.
 3. Pose: {shared.pose}.
 4. {feature text}
 5. {collection.style_prompt}
-6. Muted earth palette: {shared.palette joined by ", "}.
+6. Muted earth palette: {shared.palette joined by ", "}. — or, when `collection.palette_line` is set, that text verbatim instead (5.1).
 7. {shared.background}
 ```
 

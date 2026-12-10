@@ -4,7 +4,8 @@
     "pose": "frontal upright posture, head turned slightly to the left",
     "background": "Plain solid pale cream background (#F5EEDB), no texture, no border, no frame, no text, nothing behind the figure.",
     "palette": ["ochre", "brick red", "deep blue", "olive green", "warm white", "dark umber"],
-    "min_long_side": 1024
+    "min_long_side": 1024,
+    "aspect_ratio": "3:4"
   },
   "collections": {
     "byzantine": {
@@ -16,7 +17,6 @@
         "name": "Nano Banana 3 (Gemini)",
         "provider": "gemini",
         "api_id": null,
-        "aspect_ratio": "3:4",
         "reference_saint": "elizabeth-of-hungary",
         "reference_note": "Attach the reference render as a STYLE reference only, so the new image matches the collection."
       },
@@ -34,7 +34,6 @@
         "name": "Nano Banana 3 (Gemini)",
         "provider": "gemini",
         "api_id": null,
-        "aspect_ratio": "3:4",
         "reference_saint": "laszlo-batthyany-strattmann",
         "reference_note": "Attach the reference render as a STYLE reference only, so the new image matches the collection."
       },
@@ -42,6 +41,42 @@
       "proportions": "cute stylized proportions with an oversized big head (1:2 head-to-body ratio), small compact shoulders and torso, simple rounded hands",
       "style_prompt": "Clean uniform dark brown outlines, flat solid colour fills with minimal soft cel-shading, large expressive friendly eyes, simple minimal nose and gentle smile, solid flat gold-yellow circular halo behind the head, clean approachable storybook aesthetic.",
       "negative": "photorealistic, painterly, oil painting, 3d render, gradient background, texture, border, text, realistic proportions"
+    },
+    "stained_glass": {
+      "title": "Stained Glass Window",
+      "short_title": "Stained glass",
+      "description": "Saints as leaded stained-glass church windows: bold black leadlines, flat luminous colour panes and a radiating halo.",
+      "folder": "images/stained_glass/",
+      "model": {
+        "name": "Nano Banana 3 (Gemini)",
+        "provider": "gemini",
+        "api_id": null,
+        "reference_saint": null,
+        "reference_note": "Attach the reference render as a STYLE reference only, so the new image matches the collection."
+      },
+      "opening": "Leaded stained-glass church window illustration",
+      "proportions": "elongated stylized proportions with a tall slender body, a long straight nose and large almond-shaped eyes, flattened and simplified like a window figure rather than a natural body",
+      "style_prompt": "Heavy black leadline outlines of uneven hand-cut width dividing the image into flat panes of saturated jewel-toned glass, each pane a single flat colour with no shading or gradient. Fine black paint-line details for facial features, hands and drapery folds inside the panes. A radiating sunburst or geometric rose-window halo behind the head, built from the same leaded glass panes. Faint light-through-glass glow in the brightest panes.",
+      "negative": "photorealistic, painterly, oil painting, 3d render, soft gradients, smooth airbrushed shading, cartoon, flat vector cel-shading, realistic skin texture, muted or dull colours, metal frame border, visible window tracery border, text",
+      "palette_line": "Rich jewel-toned stained-glass colours: ruby red, sapphire blue, emerald green, golden yellow and violet, bordered in black lead."
+    },
+    "engraving": {
+      "title": "19th-Century Engraved Holy Card",
+      "short_title": "Engravings",
+      "description": "Saints as 19th-century steel-engraved holy cards: fine black cross-hatched linework on plain paper, no colour.",
+      "folder": "images/engraving/",
+      "model": {
+        "name": "Nano Banana 3 (Gemini)",
+        "provider": "gemini",
+        "api_id": null,
+        "reference_saint": null,
+        "reference_note": "Attach the reference render as a STYLE reference only, so the new image matches the collection."
+      },
+      "opening": "Antique 19th-century steel-engraved holy card illustration",
+      "proportions": "classical devotional proportions, a slender upright figure with a gently elongated face and serene idealized features, as in Victorian religious prints",
+      "style_prompt": "Entirely rendered in fine black engraved line work on plain paper: dense parallel and cross-hatched lines building up shadow and volume, thin single contour lines for the brightest highlights, no flat fills and no solid black shapes. Delicate stippling on the face for soft modelling. A thin single-line halo made of fine radiating engraved strokes. Crisp, slightly worn printed-paper look typical of a 19th-century devotional print.",
+      "negative": "colour, coloured ink, flat colour fills, cartoon, 3d render, photographic, painterly brushwork, soft digital gradients, halftone dots, modern vector linework, watercolor, sepia tint, gold leaf",
+      "palette_line": "Strictly black and white: pure black engraved ink lines on plain white paper, no colour, no grey photographic tone, no tint."
     }
   }
 }

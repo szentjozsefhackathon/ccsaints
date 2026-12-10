@@ -46,6 +46,15 @@ def build_feature_text(features):
     return _capitalize_first(" ".join(sentences))
 
 
+def build_palette_sentence(collection, shared_rules):
+    """Section 6 step 6: a collection's own `palette_line`, or the shared earth palette."""
+    palette_line = _strip(collection.get("palette_line"))
+    if palette_line:
+        return _ensure_period(palette_line)
+    palette = ", ".join(_strip(p) for p in shared_rules["palette"])
+    return _ensure_period(f"Muted earth palette: {palette}")
+
+
 def build_prompt(saint, collection, shared_rules):
     """Assemble the full prompt for one saint in one collection (section 6)."""
     opening = _strip(collection["opening"])
@@ -53,7 +62,6 @@ def build_prompt(saint, collection, shared_rules):
     framing = _capitalize_first(_strip(shared_rules["framing"]))
     pose = _strip(shared_rules["pose"])
     style_prompt = _strip(collection["style_prompt"])
-    palette = ", ".join(_strip(p) for p in shared_rules["palette"])
     background = _strip(shared_rules["background"])
 
     paragraphs = [
@@ -62,7 +70,7 @@ def build_prompt(saint, collection, shared_rules):
         _ensure_period(f"Pose: {pose}"),
         build_feature_text(saint.get("features", {})),
         _ensure_period(style_prompt),
-        _ensure_period(f"Muted earth palette: {palette}"),
+        build_palette_sentence(collection, shared_rules),
         _ensure_period(background),
     ]
 
