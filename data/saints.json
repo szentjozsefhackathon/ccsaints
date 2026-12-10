@@ -142,6 +142,25 @@
           "holds a rosary in both hands, fingers resting on the beads"
         ]
       }
+    },
+    {
+      "id": "damien-of-molokai",
+      "name": "Saint Damien of Molokai",
+      "status": "saint",
+      "source": "https://www.catholichawaii.org/catholic-essentials/saints-traveling-relics/history-of-hawaiis-saints/saint-damien",
+      "era_and_role": "Belgian priest and missionary to the leprosy colony of Molokai, Hawaii, 1840–1889",
+      "features": {
+        "age_and_build": "robust man in his late forties with a round, full face, a sturdy priestly build weathered and worn thin by years of hard missionary work and illness",
+        "hair": "dark hair receding slightly at the temples, cut short",
+        "facial_hair": "full dark beard and mustache, flecked with grey",
+        "expression": "steady, compassionate gaze, calm and resolute despite visible suffering",
+        "vestments": "a worn, weathered black cassock, patched and frayed at the cuffs and hem, a battered straw hat with a frayed brim",
+        "attributes": [
+          "wears small round wire-frame glasses",
+          "pronounced, heavily thickened and enlarged nose and ears, the visible marks of leprosy",
+          "holds a well-worn wooden smoking pipe, which he shared with the patients of the colony"
+        ]
+      }
     }
   ]
 }
