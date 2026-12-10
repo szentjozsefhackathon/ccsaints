@@ -160,6 +160,23 @@
           "holds a well-worn wooden smoking pipe, which he shared with the patients of the colony"
         ]
       }
+    },
+    {
+      "id": "ladislaus-i-of-hungary",
+      "name": "Saint Ladislaus I of Hungary",
+      "status": "saint",
+      "source": "https://anastpaul.com/2019/06/27/saint-of-the-day-st-ladislaus-i-c-1040-1095/",
+      "era_and_role": "King of Hungary and patron of Hungarian knighthood, 1040–1095, canonized 1192",
+      "features": {
+        "age_and_build": "tall, powerfully built man in his prime, broad-shouldered with a strong, muscular warrior's frame",
+        "hair": "shoulder-length dark wavy hair",
+        "facial_hair": "a full beard combed and parted into two forked points",
+        "expression": "serious, dignified gaze softened by a warm, faint smile",
+        "vestments": "a royal ermine-trimmed cloak draped over gleaming mail armor, a gold crown",
+        "attributes": [
+          "holds a battle-axe (bárd) in one hand, his traditional royal attribute"
+        ]
+      }
     }
   ]
 }
