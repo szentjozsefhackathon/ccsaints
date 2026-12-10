@@ -1,0 +1,537 @@
+[
+  {
+    "date": "2027-01-01",
+    "name": "Szűz Mária, Isten Anyja (újév)",
+    "celebrationType": "főünnep",
+    "comunia": null,
+    "saints_json_ids": [
+      "mary-mother-of-god"
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "name": "Nagy Szent Vazul és Nazianzi Szent Gergely püspökök és egyháztanítók",
+    "celebrationType": "emléknap",
+    "comunia": "több lelkipásztor, egyháztanítók",
+    "saints_json_ids": [
+      "basil-the-great",
+      "gregory-nazianzen"
+    ]
+  },
+  {
+    "date": "2027-01-18",
+    "name": "Árpád-házi Szent Margit szűz",
+    "celebrationType": "ünnep",
+    "comunia": "szüzek, apáca"
+  },
+  {
+    "date": "2027-01-21",
+    "name": "Szent Ágnes szűz és vértanú",
+    "celebrationType": "emléknap",
+    "comunia": "vértanú nő, szüzek"
+  },
+  {
+    "date": "2027-01-25",
+    "name": "Szent Pál apostol megtérése (Pál fordulása)",
+    "celebrationType": "ünnep",
+    "comunia": "apostolok"
+  },
+  {
+    "date": "2027-01-26",
+    "name": "Szent Timóteus és Szent Titusz püspökök",
+    "celebrationType": "emléknap",
+    "comunia": "több lelkipásztor"
+  },
+  {
+    "date": "2027-01-28",
+    "name": "Aquinói Szent Tamás áldozópap és egyháztanító",
+    "celebrationType": "emléknap",
+    "comunia": "egyháztanítók"
+  },
+  {
+    "date": "2027-02-05",
+    "name": "Szent Ágota szűz és vértanú",
+    "celebrationType": "emléknap",
+    "comunia": "vértanú nő, szüzek"
+  },
+  {
+    "date": "2027-02-06",
+    "name": "Miki Szent Pál és társai vértanúk",
+    "celebrationType": "emléknap",
+    "comunia": "több vértanú"
+  },
+  {
+    "date": "2027-02-22",
+    "name": "Szent Péter apostol székfoglalása",
+    "celebrationType": "ünnep",
+    "comunia": "apostolok"
+  },
+  {
+    "date": "2027-02-24",
+    "name": "Szent Mátyás apostol",
+    "celebrationType": "ünnep",
+    "comunia": "apostolok"
+  },
+  {
+    "date": "2027-03-19",
+    "name": "Szent József, a Boldogságos Szűz Mária jegyese",
+    "celebrationType": "főünnep",
+    "comunia": null
+  },
+  {
+    "date": "2027-04-07",
+    "name": "De la Salle Szent János áldozópap",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – papok, nevelő férfiak"
+  },
+  {
+    "date": "2027-04-23",
+    "name": "Szent Adalbert (Béla) püspök és vértanú",
+    "celebrationType": "emléknap",
+    "comunia": "vértanú férfi, lelkipásztorok – püspökök"
+  },
+  {
+    "date": "2027-04-29",
+    "name": "Sienai Szent Katalin szűz és egyháztanító, Európa társvédőszentje",
+    "celebrationType": "ünnep",
+    "comunia": "szüzek, egyháztanítók nő"
+  },
+  {
+    "date": "2027-05-03",
+    "name": "Szent Fülöp és Szent Jakab apostolok",
+    "celebrationType": "ünnep",
+    "comunia": "apostolok"
+  },
+  {
+    "date": "2027-05-17",
+    "name": "Szűz Mária az Egyház Anyja",
+    "celebrationType": "emléknap",
+    "comunia": "Szűz Mária"
+  },
+  {
+    "date": "2027-05-24",
+    "name": "Szűz Mária, keresztények Segítsége",
+    "celebrationType": "emléknap",
+    "comunia": "Szűz Mária"
+  },
+  {
+    "date": "2027-05-26",
+    "name": "Néri Szent Fülöp áldozópap",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – papok, szerzetes"
+  },
+  {
+    "date": "2027-06-01",
+    "name": "Szent Jusztínusz vértanú",
+    "celebrationType": "emléknap",
+    "comunia": "vértanú férfi"
+  },
+  {
+    "date": "2027-06-03",
+    "name": "Lwanga Szent Károly és társai, ugandai vértanúk",
+    "celebrationType": "emléknap",
+    "comunia": "több vértanú"
+  },
+  {
+    "date": "2027-06-05",
+    "name": "A Boldogságos Szűz Mária Szeplőtelen Szíve",
+    "celebrationType": "emléknap",
+    "comunia": "Szűz Mária"
+  },
+  {
+    "date": "2027-06-11",
+    "name": "Szent Barnabás apostol",
+    "celebrationType": "emléknap",
+    "comunia": "apostolok"
+  },
+  {
+    "date": "2027-06-15",
+    "name": "Árpád-házi Boldog Jolán szerzetesnő",
+    "celebrationType": "emléknap",
+    "comunia": "apáca"
+  },
+  {
+    "date": "2027-06-21",
+    "name": "Gonzága Szent Alajos szerzetes",
+    "celebrationType": "emléknap",
+    "comunia": "szerzetes"
+  },
+  {
+    "date": "2027-06-24",
+    "name": "Vigília - Keresztelő Szent János születése",
+    "celebrationType": "főünnep",
+    "comunia": null
+  },
+  {
+    "date": "2027-06-28",
+    "name": "Szent Iréneusz püspök és vértanú, egyháztanító",
+    "celebrationType": "emléknap",
+    "comunia": "vértanú férfi, lelkipásztorok – püspökök, egyháztanítók"
+  },
+  {
+    "date": "2027-06-29",
+    "name": "Vigília - Szent Péter és Szent Pál apostolok",
+    "celebrationType": "főünnep",
+    "comunia": null
+  },
+  {
+    "date": "2027-07-02",
+    "name": "Szűz Mária látogatása Erzsébetnél (Sarlós Boldogasszony)",
+    "celebrationType": "ünnep",
+    "comunia": "Szűz Mária"
+  },
+  {
+    "date": "2027-07-03",
+    "name": "Szent Tamás apostol",
+    "celebrationType": "ünnep",
+    "comunia": "apostolok"
+  },
+  {
+    "date": "2027-07-15",
+    "name": "Szent Bonaventura püspök és egyháztanító",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – püspökök, egyháztanítók"
+  },
+  {
+    "date": "2027-07-22",
+    "name": "Szent Mária Magdolna",
+    "celebrationType": "ünnep",
+    "comunia": "szent asszonyok"
+  },
+  {
+    "date": "2027-07-23",
+    "name": "Svéd Szent Brigitta szerzetesnő, Európa társvédőszentje",
+    "celebrationType": "ünnep",
+    "comunia": "apáca"
+  },
+  {
+    "date": "2027-07-24",
+    "name": "Árpád-házi Szent Kinga szűz",
+    "celebrationType": "emléknap",
+    "comunia": "szüzek"
+  },
+  {
+    "date": "2027-07-26",
+    "name": "Szent Joakim és Szent Anna, a Boldogságos Szűz Mária szülei",
+    "celebrationType": "emléknap",
+    "comunia": "házas szent férfiak"
+  },
+  {
+    "date": "2027-07-29",
+    "name": "Szent Márta, Szent Mária és Szent Lázár",
+    "celebrationType": "emléknap",
+    "comunia": "több szent férfi"
+  },
+  {
+    "date": "2027-07-31",
+    "name": "Loyolai Szent Ignác áldozópap",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – papok, szerzetes"
+  },
+  {
+    "date": "2027-08-04",
+    "name": "Vianney Szent János Mária áldozópap",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – papok"
+  },
+  {
+    "date": "2027-08-09",
+    "name": "A keresztről nevezett Szent Teréz Benedikta (Edith Stein) szűz és vértanú, Európa társvédőszentje",
+    "celebrationType": "ünnep",
+    "comunia": "vértanú nő, szüzek"
+  },
+  {
+    "date": "2027-08-10",
+    "name": "Szent Lőrinc diakónus és vértanú",
+    "celebrationType": "ünnep",
+    "comunia": "vértanú férfi"
+  },
+  {
+    "date": "2027-08-11",
+    "name": "Szent Klára szűz",
+    "celebrationType": "emléknap",
+    "comunia": "szüzek, apáca"
+  },
+  {
+    "date": "2027-08-13",
+    "name": "Boldog XI. Ince pápa",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – pápa"
+  },
+  {
+    "date": "2027-08-14",
+    "name": "Szent Maximilián Mária Kolbe áldozópap és vértanú",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – papok, vértanú férfi"
+  },
+  {
+    "date": "2027-08-15",
+    "name": "Vigília - Szűz Mária mennybevétele (Nagyboldogasszony)",
+    "celebrationType": "főünnep",
+    "comunia": "Szűz Mária"
+  },
+  {
+    "date": "2027-08-19",
+    "name": "Szent Bernát apát és egyháztanító",
+    "celebrationType": "emléknap",
+    "comunia": "egyháztanítók, szerzetes"
+  },
+  {
+    "date": "2027-08-20",
+    "name": "Szent István király, Magyarország fővédőszentje",
+    "celebrationType": "főünnep",
+    "comunia": "szent férfiak"
+  },
+  {
+    "date": "2027-08-21",
+    "name": "Szent X. Piusz pápa",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – pápa"
+  },
+  {
+    "date": "2027-08-24",
+    "name": "Szent Bertalan apostol",
+    "celebrationType": "ünnep",
+    "comunia": "apostolok"
+  },
+  {
+    "date": "2027-08-27",
+    "name": "Szent Mónika",
+    "celebrationType": "emléknap",
+    "comunia": "házas szent asszonyok"
+  },
+  {
+    "date": "2027-08-28",
+    "name": "Szent Ágoston püspök és egyháztanító",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – püspökök, egyháztanítók"
+  },
+  {
+    "date": "2027-09-03",
+    "name": "Nagy Szent Gergely pápa és egyháztanító",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – pápa, egyháztanítók"
+  },
+  {
+    "date": "2027-09-07",
+    "name": "Szent Márk, István és Menyhért áldozópapok, kassai vértanúk",
+    "celebrationType": "ünnep",
+    "comunia": "több vértanú"
+  },
+  {
+    "date": "2027-09-08",
+    "name": "Szűz Mária születése (Kisboldogasszony)",
+    "celebrationType": "ünnep",
+    "comunia": "Szűz Mária"
+  },
+  {
+    "date": "2027-09-13",
+    "name": "Aranyszájú (Krizosztomosz) Szent János püspök és egyháztanító",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – püspökök, egyháztanítók"
+  },
+  {
+    "date": "2027-09-15",
+    "name": "A Fájdalmas Szűzanya",
+    "celebrationType": "emléknap",
+    "comunia": "Szűz Mária"
+  },
+  {
+    "date": "2027-09-16",
+    "name": "Szent Kornél pápa és Szent Ciprián püspök vértanúk",
+    "celebrationType": "emléknap",
+    "comunia": "több vértanú, több lelkipásztor"
+  },
+  {
+    "date": "2027-09-20",
+    "name": "Kim Tae-gon Szent András áldozópap, Csong Ha-szang Szent Pál és társaik, koreai vértanúk",
+    "celebrationType": "emléknap",
+    "comunia": "több vértanú"
+  },
+  {
+    "date": "2027-09-21",
+    "name": "Szent Máté apostol és evangélista",
+    "celebrationType": "ünnep",
+    "comunia": "apostolok"
+  },
+  {
+    "date": "2027-09-23",
+    "name": "Pietrelcinai Szent Pió áldozópap",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – papok"
+  },
+  {
+    "date": "2027-09-24",
+    "name": "Szent Gellért püspök és vértanú",
+    "celebrationType": "ünnep",
+    "comunia": "vértanú férfi, lelkipásztorok – püspökök"
+  },
+  {
+    "date": "2027-09-27",
+    "name": "Páli Szent Vince áldozópap",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – papok, jótékonykodó férfiak"
+  },
+  {
+    "date": "2027-09-29",
+    "name": "Szent Mihály, Szent Gábor és Szent Rafael főangyalok",
+    "celebrationType": "ünnep",
+    "comunia": null
+  },
+  {
+    "date": "2027-09-30",
+    "name": "Szent Jeromos áldozópap és egyháztanító",
+    "celebrationType": "emléknap",
+    "comunia": "egyháztanítók"
+  },
+  {
+    "date": "2027-10-01",
+    "name": "A Gyermek Jézusról nevezett (Lisieux-i) Szent Teréz szűz és egyháztanító",
+    "celebrationType": "emléknap",
+    "comunia": "szüzek, egyháztanítók nő"
+  },
+  {
+    "date": "2027-10-02",
+    "name": "Szent Őrzőangyalok",
+    "celebrationType": "emléknap",
+    "comunia": null
+  },
+  {
+    "date": "2027-10-04",
+    "name": "Assisi Szent Ferenc",
+    "celebrationType": "emléknap",
+    "comunia": "szerzetes"
+  },
+  {
+    "date": "2027-10-07",
+    "name": "Boldogságos Szűz Mária, a szentolvasó Királynője (Rózsafüzér Királynője)",
+    "celebrationType": "emléknap",
+    "comunia": "Szűz Mária"
+  },
+  {
+    "date": "2027-10-08",
+    "name": "Szűz Mária, Magyarok Nagyasszonya, Magyarország főpátronája",
+    "celebrationType": "főünnep",
+    "comunia": "Szűz Mária"
+  },
+  {
+    "date": "2027-10-15",
+    "name": "A Jézusról nevezett (Avilai) Szent Teréz szűz és egyháztanító",
+    "celebrationType": "emléknap",
+    "comunia": "szüzek, egyháztanítók nő"
+  },
+  {
+    "date": "2027-10-18",
+    "name": "Szent Lukács evangélista",
+    "celebrationType": "ünnep",
+    "comunia": "apostolok"
+  },
+  {
+    "date": "2027-10-23",
+    "name": "Kapisztrán Szent János áldozópap",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – papok"
+  },
+  {
+    "date": "2027-10-25",
+    "name": "Szent Mór püspök",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – püspökök, szerzetes"
+  },
+  {
+    "date": "2027-10-28",
+    "name": "Szent Simon és Szent Júdás Tádé apostolok",
+    "celebrationType": "ünnep",
+    "comunia": "apostolok"
+  },
+  {
+    "date": "2027-11-04",
+    "name": "Borromeo Szent Károly püspök",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – püspökök"
+  },
+  {
+    "date": "2027-11-05",
+    "name": "Szent Imre herceg",
+    "celebrationType": "ünnep",
+    "comunia": "szent férfiak"
+  },
+  {
+    "date": "2027-11-10",
+    "name": "Nagy Szent Leó pápa és egyháztanító",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – pápa, egyháztanítók"
+  },
+  {
+    "date": "2027-11-11",
+    "name": "Tours-i Szent Márton püspök",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – püspökök"
+  },
+  {
+    "date": "2027-11-12",
+    "name": "Szent Jozafát püspök és vértanú",
+    "celebrationType": "emléknap",
+    "comunia": "vértanú férfi, lelkipásztorok – püspökök"
+  },
+  {
+    "date": "2027-11-19",
+    "name": "Árpád-házi Szent Erzsébet",
+    "celebrationType": "ünnep",
+    "comunia": "jótékonykodó asszonyok"
+  },
+  {
+    "date": "2027-11-22",
+    "name": "Szent Cecília szűz és vértanú",
+    "celebrationType": "emléknap",
+    "comunia": "vértanú nő, szüzek"
+  },
+  {
+    "date": "2027-11-24",
+    "name": "Dung-Lac Szent András áldozópap és társai, vietnámi vértanúk",
+    "celebrationType": "emléknap",
+    "comunia": "több vértanú"
+  },
+  {
+    "date": "2027-11-30",
+    "name": "Szent András apostol",
+    "celebrationType": "ünnep",
+    "comunia": "apostolok"
+  },
+  {
+    "date": "2027-12-03",
+    "name": "Xavéri Szent Ferenc áldozópap",
+    "celebrationType": "emléknap",
+    "comunia": "lelkipásztorok – papok"
+  },
+  {
+    "date": "2027-12-07",
+    "name": "Szent Ambrus püspök és egyháztanító",
+    "celebrationType": "emléknap",
+    "comunia": "egyháztanítók"
+  },
+  {
+    "date": "2027-12-08",
+    "name": "A Boldogságos Szűz Mária szeplőtelen fogantatása",
+    "celebrationType": "főünnep",
+    "comunia": "Szűz Mária"
+  },
+  {
+    "date": "2027-12-13",
+    "name": "Szent Lúcia szűz és vértanú",
+    "celebrationType": "emléknap",
+    "comunia": "vértanú nő, szüzek"
+  },
+  {
+    "date": "2027-12-14",
+    "name": "Keresztes Szent János áldozópap és egyháztanító",
+    "celebrationType": "emléknap",
+    "comunia": "egyháztanítók"
+  },
+  {
+    "date": "2027-12-27",
+    "name": "Szent János apostol és evangélista",
+    "celebrationType": "ünnep",
+    "comunia": "apostolok"
+  }
+]

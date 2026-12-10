@@ -73,6 +73,63 @@
           "prompt": null
         }
       }
+    },
+    {
+      "id": "mary-mother-of-god",
+      "name": "Saint Mary, Mother of God",
+      "status": "saint",
+      "source": "https://www.vaticannews.va/en/liturgical-holidays/solemnity-of-mary--the-holy-mother-of-god.print.html",
+      "era_and_role": "Mother of Jesus Christ, venerated as Theotokos, declared Mother of God at the Council of Ephesus in 431",
+      "features": {
+        "age_and_build": "youthful, serene woman, slender build",
+        "hair": "fully covered by a veil and maphorion, no hair visible",
+        "facial_hair": "none",
+        "expression": "calm, tender and compassionate gaze",
+        "vestments": "deep red maphorion bordered in gold over a blue tunic and a blue cap covering the hair",
+        "attributes": [
+          "the Christ Child held in her arms",
+          "a small gold star on each shoulder and one on her forehead, signifying her perpetual virginity"
+        ]
+      },
+      "renders": {}
+    },
+    {
+      "id": "basil-the-great",
+      "name": "Saint Basil the Great",
+      "status": "saint",
+      "source": "https://www.vaticannews.va/en/saints/01/02/sts--basil-the-great-and--gregory-nazianzus--bishops-and-doctors.print.html",
+      "era_and_role": "Bishop of Caesarea in Cappadocia, Doctor of the Church, founder of Eastern monasticism, c. 329–379",
+      "features": {
+        "age_and_build": "thin, ascetic middle-aged man",
+        "hair": "short dark hair, high forehead",
+        "facial_hair": "long, tapering black beard, pointed at the chin",
+        "expression": "solemn, ascetic gaze with deep-set eyes",
+        "vestments": "bishop's phelonion and omophorion marked with cross pattée crosses, pale gold trim",
+        "attributes": [
+          "holds a Gospel book in one hand",
+          "raises the other hand in blessing"
+        ]
+      },
+      "renders": {}
+    },
+    {
+      "id": "gregory-nazianzen",
+      "name": "Saint Gregory Nazianzen",
+      "status": "saint",
+      "source": "https://www.vaticannews.va/en/saints/01/02/sts--basil-the-great-and--gregory-nazianzus--bishops-and-doctors.print.html",
+      "era_and_role": "Archbishop of Constantinople, Doctor of the Church known as \"the Theologian\", c. 329–390",
+      "features": {
+        "age_and_build": "elderly, slender man",
+        "hair": "balding, with a thin fringe of white hair",
+        "facial_hair": "bushy white beard",
+        "expression": "thoughtful, weary scholarly gaze",
+        "vestments": "bishop's phelonion (polystavrion) and omophorion, pale gold trim",
+        "attributes": [
+          "holds a Gospel book or scroll in one hand",
+          "a bishop's staff (crosier) in the other hand"
+        ]
+      },
+      "renders": {}
     }
   ]
 }

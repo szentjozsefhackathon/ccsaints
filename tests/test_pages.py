@@ -19,17 +19,28 @@ class TestSite(unittest.TestCase):
         self.site = load_real_site()
 
     def test_collection_counts(self):
-        byzantine = self.site.collections["byzantine"]
-        self.assertEqual(byzantine["rendered_count"], 3)
-        self.assertEqual(byzantine["total_count"], 3)
-        cartoon = self.site.collections["cartoon"]
-        self.assertEqual(cartoon["rendered_count"], 1)
-        self.assertEqual(cartoon["total_count"], 3)
+        # Counts must match the real saints.json, whatever its current length
+        # (saints are added over time, section 21: "no code change must be
+        # needed" when that happens, so the test must not pin a saint count).
+        total = len(self.site.saints)
+        for key, col in self.site.collections.items():
+            expected_rendered = sum(1 for s in self.site.saints if key in s["renders"])
+            self.assertEqual(col["rendered_count"], expected_rendered)
+            self.assertEqual(col["total_count"], total)
 
     def test_missing_pairs(self):
         missing = self.site.missing_pairs()
         missing_ids = {(s["id"], key) for s, key in missing}
-        self.assertEqual(missing_ids, {("elizabeth-of-hungary", "cartoon"), ("teresa-of-calcutta", "cartoon")})
+        expected = {
+            (s["id"], key)
+            for s in self.site.saints
+            for key in self.site.collections
+            if key not in s["renders"]
+        }
+        self.assertEqual(missing_ids, expected)
+        # the two pairs deliberately left missing at launch (5.2) must still be missing
+        self.assertIn(("elizabeth-of-hungary", "cartoon"), missing_ids)
+        self.assertIn(("teresa-of-calcutta", "cartoon"), missing_ids)
 
     def test_reference_info_byzantine_points_to_elizabeth(self):
         ref = self.site.reference_info("byzantine")
