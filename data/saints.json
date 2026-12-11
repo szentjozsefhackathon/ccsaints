@@ -606,7 +606,8 @@
         "vestments": "the habit of the Discalced Carmelites: a coarse chestnut-brown tunic and scapular tied with a plain belt, the white choir mantle over the shoulders, a white wimple and a black veil",
         "attributes": [
           "a closed book held against her chest in one hand, with a quill pen in the other hand, a sign of her writings",
-          "a small white dove hovering near her shoulder, a sign of the Holy Spirit"
+          "a small white dove hovering near her shoulder, a sign of the Holy Spirit",
+          "at the backround (behind her halo) a single huge sunflower rising up from behind her shoulder, towering over her, a traditional symbol of her soul turning toward the will of God"
         ]
       }
     },
@@ -626,6 +627,25 @@
           "has dark skin, reflecting her Sudanese origin",
           "a small oval medal of Our Lady of Sorrows hanging around her neck on a chain, resting on her chest",
           "holds open, broken iron chains in her hands, symbolizing her freedom from slavery"
+        ]
+      }
+    },
+    {
+      "id": "elizabeth-ann-seton",
+      "name": "Saint Elizabeth Ann Seton",
+      "status": "saint",
+      "source": "https://www.vaticannews.va/en/saints/01/04/st--elizabeth-ann-bayley-seton--foundress--sisters-of-charity-of.html",
+      "era_and_role": "American-born widow, mother of five and convert to Catholicism, founder of the Sisters of Charity of St. Joseph's and of the American Catholic parochial school system, 1774–1821, canonized 1975, the first native-born American declared a saint",
+      "features": {
+        "age_and_build": "a dignified woman of about 40, of medium height and slender build, with a calm, composed bearing",
+        "hair": "completely covered by a soft black pleated cap tied under the chin, no veil or wimple, no hair visible",
+        "facial_hair": "none",
+        "expression": "a serene, gentle closed-mouth smile with finely cut features and warm, dark brown eyes, a thoughtful and tender look",
+        "vestments": "the plain black habit of the Sisters of Charity of St. Joseph's, modeled on ordinary early-19th-century American widow's mourning dress rather than a European nun's habit: a long black dress with a black cape draped over the shoulders, a small white collar turned down at the neck, white cuffs at the wrists, and in place of a veil the black pleated cap tied under the chin",
+        "attributes": [
+          "a book held in one hand, recalling her founding of the first free Catholic parochial schools",
+          "young children gathered close at her side, recalling her work as teacher and mother to orphans and students",
+          "a plain gold wedding ring on her hand, recalling her years as a wife and mother before her widowhood"
         ]
       }
     }
