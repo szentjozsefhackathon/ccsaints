@@ -534,7 +534,25 @@
         "attributes": [
           "a yellow Star of David badge sewn onto the habit over her heart",
           "holds a a stuck of white paper with some king of writings on it",
-          "a huge (biggern than her) wooden cross a kind of hugs her from behind"          
+          "a huge (biggern than her) wooden cross a kind of hugs her from behind"
+        ]
+      }
+    },
+    {
+      "id": "charles-de-foucauld",
+      "name": "Saint Charles de Foucauld",
+      "status": "saint",
+      "source": "https://www.vaticannews.va/en/church/news/2022-05/de-foucauld-example-total-surrender-god-universal-fraternity.html",
+      "era_and_role": "French priest, hermit and missionary among the Tuareg of the Sahara, 1858–1916, canonized 2022",
+      "features": {
+        "age_and_build": "a thin, ascetic man in his early fifties, worn gaunt by desert fasting and hardship, a slight stoop to his posture",
+        "hair": "short-cropped dark hair, receding slightly at the temples",
+        "facial_hair": "a small, neatly trimmed pointed dark beard and moustache",
+        "expression": "a calm, direct gaze from deep-set eyes under a prominent straight nose, a serene and humble expression touched with quiet warmth",
+        "vestments": "a plain, loose white monastic robe like a desert kaftan, cinched high at the waist with a wide black leather belt and a simple buckle, bare feet in simple leather sandals",
+        "attributes": [
+          "a red cloth heart topped with a small cross stitched onto the breast of his white robe, his own personal emblem",
+          "an oversized wooden rosary with large beads, much bigger than an ordinary rosary, hanging from his leather belt"
         ]
       }
     }
