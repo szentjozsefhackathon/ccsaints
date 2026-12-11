@@ -573,6 +573,24 @@
           "a small lit candle held in one hand, recalling the flame that did not burn her during an apparition"
         ]
       }
+    },
+    {
+      "id": "sara-salkahazi",
+      "name": "Blessed Sára Salkaházi",
+      "status": "blessed",
+      "source": "https://www.szocialis-testverek-tarsasaga.hu/boldog-salkahazi-sara-20/",
+      "era_and_role": "Hungarian journalist, Sister of Social Service and martyr, killed for sheltering Jews in 1944, beatified 2006",
+      "features": {
+        "age_and_build": "a sturdy, plainly dressed woman in her early forties, of average build with a calm, steady bearing",
+        "hair": "dark hair combed straight back from the forehead with no parting, gathered into a low bun",
+        "facial_hair": "none",
+        "expression": "a warm, gentle smile and kind, steady eyes behind her glasses, quiet courage and warmth",
+        "vestments": "a plain, modest dark grey dress, its own grey collar showing as a thin strip just beneath a smaller, crisp white collar with pointed corners folded flat over the shoulders, not a traditional habit, in the simple everyday style of the Sisters of Social Service",
+        "attributes": [
+          "wears small round wire-frame glasses",
+          "a long chain around her neck ending in the small oval medal of the Sisters of Social Service, stamped with a dove, resting on her chest"
+        ]
+      }
     }
   ]
 }
