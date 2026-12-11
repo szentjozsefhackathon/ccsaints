@@ -667,6 +667,23 @@
           "a simple wooden crutch resting beside her, recalling the paralysis, deafness and blindness of her final illness"
         ]
       }
+    },
+    {
+      "id": "angela-salawa",
+      "name": "Blessed Angela Salawa",
+      "status": "blessed",
+      "source": "https://www.franciscanmedia.org/saint-of-the-day/blessed-angela-salawa/",
+      "era_and_role": "Polish domestic servant who became a volunteer nurse for wounded soldiers in Kraków during the First World War, a Secular Franciscan tertiary and patroness of domestic workers, 1881–1922, beatified 1991",
+      "features": {
+        "age_and_build": "a young woman of about 20, of slim, modest build, standing upright with quiet composure",
+        "hair": "dark hair swept back from the forehead in a smooth sweep, not parted to the sides, no head covering",
+        "facial_hair": "none",
+        "expression": "a calm, serious, composed expression with steady, dark eyes, a quiet dignity",
+        "vestments": "a dark green blouse with a tall, extra high stand collar buttoned to the chin, and a large white crocheted shawl draped over the shoulders and held closed at the chest with both hands",
+        "attributes": [
+          "a rosary with a cross held in her clasped hands"
+        ]
+      }
     }
   ]
 }
