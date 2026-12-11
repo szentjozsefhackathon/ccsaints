@@ -56,18 +56,21 @@ class TestSite(unittest.TestCase):
         self.assertIn("Saint Teresa of Calcutta", prompt)
 
     def test_more_in_collection_wraps_around(self):
+        # self.saints is newest-added-first (reversed saints.json order), so
+        # wrapping past the oldest saint lands back on the newest ones.
         batthyany = self.site.saint_by_id("laszlo-batthyany-strattmann")
         others = self.site.more_in_collection(batthyany, "byzantine")
         other_ids = [s["id"] for s in others]
         self.assertNotIn("laszlo-batthyany-strattmann", other_ids)
-        self.assertEqual(set(other_ids), {"elizabeth-of-hungary", "teresa-of-calcutta", "mary-mother-of-god"})
+        newest_byzantine = [s["id"] for s in self.site.saints if "byzantine" in s["renders"]][:3]
+        self.assertEqual(other_ids, newest_byzantine)
 
     def test_more_in_collection_differs_per_saint(self):
         elizabeth = self.site.saint_by_id("elizabeth-of-hungary")
         others = self.site.more_in_collection(elizabeth, "byzantine")
         other_ids = [s["id"] for s in others]
-        # starts after Elizabeth and wraps: Teresa, then Batthyany
-        self.assertEqual(other_ids[0], "teresa-of-calcutta")
+        # Elizabeth sits right before Batthyany (the oldest saint), with no wrap needed.
+        self.assertEqual(other_ids[0], "laszlo-batthyany-strattmann")
 
     def test_saints_with_render(self):
         rendered = self.site.saints_with_render("cartoon")
