@@ -1057,6 +1057,7 @@
         "expression": "courageous, compassionate, and fatherly gaze lit by a warm, open, joyful smile",
         "vestments": "a black Roman Catholic bishop's cassock with purple piping and sash, wearing a gold pectoral cross on a chain",
         "attributes": [
+            "the silhouette or tower of Győr Cathedral in the background as a nod to his episcopal see and resting place"
         ]
       }
     },
@@ -1109,8 +1110,8 @@
         "expression": "gentle, patient, and steadfast gaze softened by a warm, open, joyful smile",
         "vestments": "a black Roman Catholic bishop's cassock with a light purple shoulder cape or mozzetta-like bishop's mantle and a pectoral cross",
         "attributes": [
-          "a wooden rosary held in his hands",
-          "a green palm branch of martyrdom"
+           "a bound volume of canon law or sermons reflecting his academic and pastoral writings",
+           "a sealed letter or scroll symbolizing fidelity to Esztergom and his motto of trust and loyalty, paired with a barred internment window or lock motif for his captivity in Kistarcsa"
         ]
       }
     },
@@ -1127,7 +1128,9 @@
         "expression": "calm, courageous, and scholarly gaze lit by a warm, open, joyful smile",
         "vestments": "a black bishop's cassock with purple accents and a pectoral cross",
         "attributes": [
-          "glasses worn on his face"
+          "glasses worn on his face",
+          "a philosophy or theology book held in one hand representing his seminary teaching and scholarship",
+          "a simple iron key or barred prison window motif representing his secret episcopal consecration, refusal to break communion with Rome, and imprisonment in Aiud"
         ]
       }
     },
@@ -1144,7 +1147,9 @@
         "expression": "resolute, shepherdly gaze lit by a warm, benevolent, joyful smile",
         "vestments": "a black Roman Catholic bishop's cassock with purple piping and sash, wearing a small, simple pectoral cross on a long chain hooked onto a front cassock button so the chain hangs loosely down over the chest",
         "attributes": [
-          "a small, simple pectoral cross on a long chain hooked to the cassock with the chain hanging loosely"
+          "a small, simple pectoral cross on a long chain hooked to the cassock with the chain hanging loosely",
+          "a bound canon law volume or legal codex held in one hand symbolizing his scholarship and fidelity to Church law",
+          "iron prison bars or a barred cell window in the background symbolizing his imprisonment and death in Jilava prison"
         ]
       }
     },
@@ -1196,7 +1201,8 @@
         "expression": "wise, fearless, and deeply human gaze lit by a warm, bright, joyful smile",
         "vestments": "traditional black Roman Catholic bishop's cassock with purple piping and sash, wearing a pectoral cross on a long chain hooked neatly onto one of the front cassock buttons",
         "attributes": [
-          "a pectoral cross on a long chain hooked onto a front cassock button over his chest"          
+          "a pectoral cross on a long chain hooked onto a front cassock button over his chest",
+          "the Cathedral of Saint Michael in Alba Iulia (Gyulafehérvár) visible in the background as a nod to his long episcopal see and resting place"          
         ]
       }
     },
