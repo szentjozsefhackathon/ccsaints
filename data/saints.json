@@ -555,6 +555,24 @@
           "an oversized wooden rosary with large beads, much bigger than an ordinary rosary, hanging from his leather belt"
         ]
       }
+    },
+    {
+      "id": "bernadette-soubirous",
+      "name": "Saint Bernadette Soubirous",
+      "status": "saint",
+      "source": "https://www.lourdes-france.org/en/bernadette-soubirous/",
+      "era_and_role": "French visionary of the Marian apparitions at Lourdes and Sister of Charity of Nevers, 1844–1879, canonized 1933",
+      "features": {
+        "age_and_build": "a petite, slight girl of about fourteen, short and frail in stature, with a simple peasant bearing",
+        "hair": "dark hair mostly hidden under a woven striped headscarf tied at the back of the head, a few strands visible at the forehead",
+        "facial_hair": "none",
+        "expression": "a humble, gentle gaze, wide innocent eyes looking upward with quiet wonder and devotion",
+        "vestments": "a simple dark striped peasant dress with a patterned woven shawl draped over the shoulders, a striped kerchief tied over the hair",
+        "attributes": [
+          "holds a rosary raised in both hands, fingers joined in prayer, a small cross hanging from it",
+          "a small lit candle held in one hand, recalling the flame that did not burn her during an apparition"
+        ]
+      }
     }
   ]
 }
