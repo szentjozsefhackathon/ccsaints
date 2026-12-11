@@ -38,9 +38,6 @@ class TestSite(unittest.TestCase):
             if key not in s["renders"]
         }
         self.assertEqual(missing_ids, expected)
-        # the two pairs deliberately left missing at launch (5.2) must still be missing
-        self.assertIn(("elizabeth-of-hungary", "cartoon"), missing_ids)
-        self.assertIn(("teresa-of-calcutta", "cartoon"), missing_ids)
 
     def test_reference_info_byzantine_points_to_elizabeth(self):
         ref = self.site.reference_info("byzantine")

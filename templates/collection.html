@@ -3,10 +3,12 @@
 {% from "partials/_card_render.html" import card_render %}
 {% from "partials/_card_missing.html" import card_missing %}
 {% from "partials/_suggest_saint.html" import suggest_saint %}
+{% from "partials/_ai_notice.html" import ai_notice %}
 {% block breadcrumb %}{{ breadcrumb(breadcrumb_items) }}{% endblock %}
 {% block content %}
 <h1>{{ collection.title }}</h1>
 <p>A free Creative Commons (CC0) collection of {{ collection.total_count }} saint portraits in the {{ collection.title }} style, all made with {{ collection.model.name }}. {{ collection.rendered_count }} of {{ collection.total_count }} saints rendered.</p>
+{{ ai_notice() }}
 
 <h2>All saints in this collection</h2>
 <div class="grid">

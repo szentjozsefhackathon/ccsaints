@@ -1,12 +1,14 @@
 {% extends "base.html" %}
 {% from "partials/_collection_card.html" import collection_card %}
 {% from "partials/_saint_card.html" import saint_card %}
+{% from "partials/_ai_notice.html" import ai_notice %}
 {% block content %}
 <h1>Free Creative Commons portraits of Catholic saints (CC0)</h1>
 <p class="intro">
   CCSaints is a free gallery of Catholic saint portraits, released under Creative Commons CC0 &mdash; public domain. Portraits are organised in <strong>collections</strong>: a group of saint portraits in one visual style, made with one AI model, so every saint in it looks like it belongs. Anyone can browse, download and copy the exact prompt.
 </p>
 <p class="badge-license"><a href="{{ site.license_url }}">Free to use: Creative Commons CC0 1.0, no attribution needed</a></p>
+{{ ai_notice() }}
 
 <section id="collections-section">
   <h2>Collections</h2>

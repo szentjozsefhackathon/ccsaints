@@ -2,10 +2,12 @@
 {% from "partials/_breadcrumb.html" import breadcrumb %}
 {% from "partials/_saint_page_card.html" import saint_page_card %}
 {% from "partials/_dialog.html" import dialog %}
+{% from "partials/_ai_notice.html" import ai_notice %}
 {% block breadcrumb %}{{ breadcrumb(breadcrumb_items) }}{% endblock %}
 {% block content %}
 <h1>{{ saint.name }}</h1>
-<p>Free CC0 portraits of {{ saint.name }}, {{ saint.era_and_role }}. Available in {{ rendered_count }} collection{{ "s" if rendered_count != 1 else "" }}.</p>
+<p>Free CC0 portraits of {{ saint.name }}, {{ saint.era_and_role }}, made with AI image generation. Available in {{ rendered_count }} collection{{ "s" if rendered_count != 1 else "" }}.</p>
+{{ ai_notice() }}
 {% if saint.source %}
 <p class="source">Source: <a href="{{ saint.source }}">{{ saint.source }}</a></p>
 {% endif %}

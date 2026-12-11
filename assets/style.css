@@ -75,6 +75,13 @@ h3 {
   max-width: 65ch;
 }
 
+.ai-notice {
+  max-width: 65ch;
+  font-size: 0.9rem;
+  font-style: italic;
+  opacity: 0.75;
+}
+
 .badge-license a {
   display: inline-block;
   border: 1px solid var(--border);

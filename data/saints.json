@@ -518,6 +518,25 @@
           "a green martyr's palm branch in the crook of his arm"
         ]
       }
+    },
+    {
+      "id": "teresa-benedicta-of-the-cross-edith-stein",
+      "name": "Saint Teresa Benedicta of the Cross (Edith Stein)",
+      "status": "saint",
+      "source": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_19981011_edith_stein_en.html",
+      "era_and_role": "German-Jewish philosopher and Discalced Carmelite nun, martyred at Auschwitz, co-patroness of Europe, 1891–1942",
+      "features": {
+        "age_and_build": "slender, dignified woman in her late forties, an intellectual's upright, composed bearing",
+        "hair": "head fully covered by a dark veil over a white wimple framing the face, no hair visible",
+        "facial_hair": "none",
+        "expression": "intense, thoughtful gaze turned slightly aside, the serious, penetrating look of a philosopher, softened by quiet inner peace",
+        "vestments": "brown Discalced Carmelite habit with a white wimple covering the neck and chin and a dark veil, a plain leather cincture at the waist",
+        "attributes": [
+          "a yellow Star of David badge sewn onto the habit over her heart",
+          "holds a book pressed to her chest",
+          "a martyr's palm branch in her other hand"
+        ]
+      }
     }
   ]
 }
