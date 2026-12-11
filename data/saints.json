@@ -65,7 +65,7 @@
         "expression": "calm, tender and compassionate gaze",
         "vestments": "deep red maphorion bordered in gold over a blue tunic and a blue cap covering the hair",
         "attributes": [
-          "the Christ Child held in her arms",
+          "the Christ Child held in her arms, with his own golden halo marked with a cross",
           "a small gold star on each shoulder and one on her forehead, signifying her perpetual virginity"
         ]
       }
@@ -175,6 +175,347 @@
         "vestments": "a royal ermine-trimmed cloak draped over gleaming mail armor, a gold crown",
         "attributes": [
           "holds a battle-axe (bárd) in one hand, his traditional royal attribute"
+        ]
+      }
+    },
+    {
+      "id": "carlo-acutis",
+      "name": "Saint Carlo Acutis",
+      "status": "saint",
+      "source": "https://www.usccb.org/news/2025/new-young-saints-encourage-faithful-live-life-full-pope-says",
+      "era_and_role": "Italian teenager devoted to the Eucharist, who used computer skills to catalogue Eucharistic miracles online, 1991–2006, canonized 2025",
+      "features": {
+        "age_and_build": "slim teenage boy of about 15 with a youthful, slightly round face",
+        "hair": "short but thick, abundant dark brown hair with a slight natural wave, slightly tousled and untidy from the waves, not combed flat",
+        "facial_hair": "none",
+        "expression": "bright, open, sincere gaze with a gentle, joyful smile",
+        "vestments": "a dark navy school blazer over a white collared shirt, no tie, neat and simple",
+        "attributes": [
+          "a wooden rosary held in his hands in front of his chest",
+          "a small gold monstrance holding the Eucharist, held at chest level"
+        ]
+      }
+    },
+    {
+      "id": "lorenzo-ruiz",
+      "name": "Saint Lorenzo Ruiz",
+      "status": "saint",
+      "source": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_19871018_ruiz-compagni_sp.html",
+      "era_and_role": "Filipino layman, calligrapher, husband and father, the first Filipino saint and protomartyr of the Philippines, martyred in Nagasaki, 1594–1637, canonized 1987",
+      "features": {
+        "age_and_build": "Filipino man of about 40 of Chinese-Filipino descent, warm golden-brown skin, a slim, compact, lean build of medium height, composed upright bearing, dark brown softly almond-shaped eyes, high cheekbones and a gently rounded face",
+        "hair": "thick, straight, jet-black hair cut short, close above the ears and at the nape, slightly longer on top and swept to the side",
+        "facial_hair": "clean-shaven",
+        "expression": "calm, steadfast gaze with quiet courage and a serene, prayerful look",
+        "vestments": "a formal, festive white barong tagalog (a fine, light, slightly translucent long-sleeved shirt worn untucked) with a wide vertical band of woven Filipino pattern running down the front on each side of the buttons, purely abstract and geometric (interlocking diamonds, zigzags and chevrons, no figures, flowers or leaves), in deep red, black and golden yellow, with a stiff neat collar, over black trousers",
+        "attributes": [
+          "a wooden rosary wound around his clasped hands in front of his chest",
+          "a green palm branch of martyrdom held in the crook of his arm"
+        ]
+      }
+    },
+    {
+      "id": "francis-xavier",
+      "name": "Saint Francis Xavier",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/Saint-Francis-Xavier",
+      "era_and_role": "Navarrese Jesuit missionary, co-founder of the Society of Jesus and apostle of India and Japan, 1506–1552, canonized 1622",
+      "features": {
+        "age_and_build": "lean, wiry man in his mid-forties, worn thin by long journeys, with a long oval face",
+        "hair": "dark brown hair, short, with a high forehead and a receding hairline at the temples",
+        "facial_hair": "a thin, sparse dark brown beard drawn as narrow strips: a narrow moustache whose ends join thin lines of beard around the mouth, a small tuft of hair centred just below the lower lip, and a narrow strip of beard following the jawline on each side from the chin all the way up to the ears; the cheeks above the jawline are clean-shaven",
+        "expression": "ardent and tender gaze lifted slightly upward, burning zeal softened by gentleness",
+        "vestments": "a plain black Jesuit cassock with a white surplice, and a black period cloak (ferraiolo) with a tall standing collar rising high around the neck, in the style of the 16th century",
+        "attributes": [
+          "a crucifix held in one hand",
+          "the other hand pressed to his chest over his heart"
+        ]
+      }
+    },
+    {
+      "id": "ignatius-of-loyola",
+      "name": "Saint Ignatius of Loyola",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/St-Ignatius-of-Loyola",
+      "era_and_role": "Basque Spanish priest, founder and first Superior General of the Society of Jesus, 1491–1556, canonized 1622",
+      "features": {
+        "age_and_build": "lean, weathered man of about 60 with a long, gaunt, deeply lined face, deep-set eyes and a distinctive, prominent, long nose with a slightly arched bridge",
+        "hair": "a high, domed forehead showing below the biretta, only thin short greying hair at the sides above the ears",
+        "facial_hair": "short, close-cut dark grey beard and moustache",
+        "expression": "grave, deeply contemplative gaze, serious yet kind, with quiet inner strength",
+        "vestments": "a plain, austere black Jesuit cassock with a simple narrow white collar band, and a black four-cornered biretta on his head",
+        "attributes": [
+          "a book held in one hand, its cover marked with a golden IHS Christogram, the Jesuit emblem"
+        ]
+      }
+    },
+    {
+      "id": "philip-neri",
+      "name": "Saint Philip Neri",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/Saint-Philip-Neri",
+      "era_and_role": "Florentine priest in Rome, founder of the Congregation of the Oratory, the saint of joy and humour, 1515–1595, canonized 1622",
+      "features": {
+        "age_and_build": "elderly man of about 75, sturdy and slightly stooped, with a broad, kindly, deeply lined face",
+        "hair": "bald crown with a high forehead and short white hair at the sides and back",
+        "facial_hair": "a full white beard that is rather long than short, reaching well below the chin, with a white moustache",
+        "expression": "a very warm, kind and smiling face, a broad, open, fatherly smile with twinkling, affectionate eyes, the look of a joyful friend of poor children",
+        "vestments": "the black Oratorian habit, a plain black cassock, with the broad white collar of his white shirt showing at the neck, sticking out from behind the cassock and folding over its edge",
+        "attributes": [
+          "a small flaming heart held in one hand, a sign of his burning love for God"
+        ]
+      }
+    },
+    {
+      "id": "maria-magdolna-bodi",
+      "name": "Blessed Mária Magdolna Bódi",
+      "status": "blessed",
+      "source": "https://hungarytoday.hu/young-martyr-murdered-by-soviet-troops-declared-blessed-by-cardinal-erdo/",
+      "era_and_role": "Hungarian factory worker and lay apostle, virgin and martyr, 1921–1945, beatified 2025",
+      "features": {
+        "age_and_build": "young woman of about 23 with a sturdy, wholesome build and a round, soft face with full cheeks, no sharp features and no prominent cheekbones, the look of a village working girl",
+        "hair": "dark brown hair in soft waves, swept back from the face and pinned at the sides",
+        "facial_hair": "none",
+        "expression": "friendly, modest and cheerful, a soft bright smile with calm, kind eyes",
+        "vestments": "a simple, modest 1940s Hungarian village dress in a plain muted colour with a small white collar",
+        "attributes": [
+          "one hand resting on the handlebar of her old bicycle, which is partly visible beside her",
+          "a small white lily held against her chest, a sign of purity"
+        ]
+      }
+    },
+    {
+      "id": "john-paul-ii",
+      "name": "Saint John Paul II",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/John-Paul-II",
+      "era_and_role": "Polish pope, Karol Wojtyła, pope from 1978 to 2005, the pope of the family and of youth, 1920–2005, canonized 2014",
+      "features": {
+        "age_and_build": "elderly man of about 75, broad-shouldered and sturdy but slightly stooped, with an unusually broad, very round head and a round, deeply lined face with heavy, full cheeks and a heavy jaw",
+        "hair": "thin, short, white hair, combed back, with a very high, receding hairline that starts far back on the head and leaves a tall, broad forehead",
+        "facial_hair": "clean-shaven",
+        "expression": "kind, fatherly and serene, a gentle smile with warm, attentive eyes",
+        "vestments": "a white papal cassock with a white sash and a small white skullcap (zucchetto), a plain, simple pectoral cross on a cord at the chest",
+        "attributes": [
+          "his tall silver papal pastoral staff held in one hand, topped with a distinctive modern crucifix: a plain, straight, slender cross whose figure of Christ is bent sharply forward at the waist and knees, the torso and head leaning forward and down out of the plane of the cross, arms stretched wide along the crossbar, as if bowing toward the viewer"          
+        ]
+      }
+    },
+    {
+      "id": "john-of-the-cross",
+      "name": "Saint John of the Cross",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/Saint-John-of-the-Cross",
+      "era_and_role": "Spanish Discalced Carmelite friar, mystic poet and Doctor of the Church, tender spiritual friend and co-reformer with Teresa of Avila, 1542–1591, canonized 1726",
+      "features": {
+        "age_and_build": "small, short, slight man of about 45, with a gentle, rounded face and a very high, broad, prominent forehead",
+        "hair": "a tonsure, the crown of the head shaved, with a ring of short dark brown hair around the sides",
+        "facial_hair": "very sparse, short dark stubble: a tiny faint moustache and a thin, barely-there beard around the chin and jaw, like a few days of stubble, not a full beard",
+        "expression": "very kind, tender and affectionate, a warm, loving smile and gentle, shining eyes, the look of a dear and devoted friend, peaceful and sane rather than ecstatic",
+        "vestments": "the brown habit of the Discalced Carmelites, a coarse brown tunic and scapular tied with a plain leather belt, with the white Carmelite choir mantle over the shoulders: a heavy white wool cloak with a thick, high, sturdy collar around the neck, a hood lying folded at the back, fastened only at the throat and falling open below it, so that the brown habit shows in front, and bare feet in simple sandals",
+        "attributes": [
+          "a plain wooden crucifix held in one hand against his chest",
+          "a small closed book of his poems held in the other hand, with a quill pen"
+        ]
+      }
+    },
+    {
+      "id": "pedro-calungsod",
+      "name": "Saint Pedro Calungsod",
+      "status": "saint",
+      "source": "https://jesuits.global/saint-blessed/saint-pedro-calungsod",
+      "era_and_role": "Visayan Filipino teenage lay catechist and sacristan, Jesuit missionary helper in Guam, martyred at 17, 1654–1672, canonized 2012",
+      "features": {
+        "age_and_build": "Visayan Filipino teenage boy of about 17, warm golden-brown skin, slim, lean and agile build of medium height, with a young, smooth, slightly round face, dark brown almond-shaped eyes and no signs of age",
+        "hair": "thick, straight, jet-black hair, short and tousled, with a few loose strands falling over the forehead",
+        "facial_hair": "none",
+        "expression": "bright, brave and cheerful, a wide, open, boyish smile and eager, trusting eyes",
+        "vestments": "a very simple, plain, loose white 17th-century camisa shirt without any embroidery or decoration, sleeves rolled up to the elbows, plain knee-length trousers, and bare feet",
+        "attributes": [
+          "a small wooden crucifix on a cord around his neck, held in one hand against his chest",
+          "a small brass handbell, the catechist's bell for calling the villagers to prayer, in the other hand",
+          "a green martyr's palm branch tucked in the crook of the arm"
+        ]
+      }
+    },
+    {
+      "id": "erasmus-of-formia",
+      "name": "Saint Erasmus of Formia",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/Saint-Erasmus",
+      "era_and_role": "Italian bishop of Formia, martyr under Diocletian, known as Saint Elmo, patron saint of sailors, died c. 303",
+      "features": {
+        "age_and_build": "dignified elderly man of about 60, sturdy and weathered, with a strong, broad, deeply lined face",
+        "hair": "short, thick, grey hair, receding slightly at the temples",
+        "facial_hair": "a full, rather long, neatly kept grey beard with a grey moustache",
+        "expression": "calm, steadfast and fatherly, a serene gaze of quiet courage and trust in God",
+        "vestments": "the ancient vestments of an early bishop: a long white alb, a bell-shaped, full, rounded deep red chasuble (the plain ancient style, falling in soft folds, not stiff), a narrow white woollen pallium band with small crosses around the shoulders, and a low, simple, early-style white mitre, a soft rounded cone-shaped cap with a plain gold band around the base and two short hanging lappets at the back, without tall horns or rich ornament",
+        "attributes": [
+          "a small wooden windlass, a hand-cranked sailor's winch with a horizontal barrel and a crank handle, resting in the crook of one arm, with a long, thin, smooth, pale pink not rope-like cord, like a thin long sausage, wound neatly around its barrel about ten times, stylised, clean and tidy, with no blood and nothing gory, a symbol of his martyrdom",
+          "a green martyr's palm branch held in the other hand"
+        ]
+      }
+    },
+    {
+      "id": "mary-star-of-the-sea",
+      "name": "Saint Mary, Star of the Sea",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Our_Lady,_Star_of_the_Sea",
+      "era_and_role": "Mother of Jesus Christ, venerated under the ancient title Stella Maris, Our Lady Star of the Sea, patroness of seafarers, sailors and fishermen",
+      "features": {
+        "age_and_build": "youthful, gentle woman in her twenties, slender build, with a soft oval face",
+        "hair": "fully covered by a long white veil, no hair visible",
+        "facial_hair": "none",
+        "expression": "calm, hopeful and protective, a tender, watchful gaze like a guiding light for those in danger at sea, with a soft, encouraging smile",
+        "vestments": "a long, flowing sea-blue mantle with a narrow silver border over a plain white tunic, and the long white veil over her head and shoulders, standing barefoot on gentle blue waves",
+        "attributes": [
+          "one large, bright, eight-pointed golden star shining above her head",
+          "a small wooden sailing ship held in one hand, a sign of her care for sailors",
+          "her other hand open and held out toward the viewer in a welcoming, guiding gesture"
+        ]
+      }
+    },
+    {
+      "id": "joseph-spouse-of-mary",
+      "name": "Saint Joseph, Spouse of the Virgin Mary",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Saint_Joseph",
+      "era_and_role": "Righteous man of Nazareth of the house of David, betrothed husband of the Virgin Mary and guardian of Jesus, patron of the universal Church and of a happy death, 1st century",
+      "features": {
+        "age_and_build": "mature man of about 40, strong and broad-shouldered but gentle, with an olive-toned complexion and a calm, noble face",
+        "hair": "thick, dark brown hair, slightly wavy, neck-length, neatly combed back from the forehead",
+        "facial_hair": "a short, neat, dark brown beard with a moustache",
+        "expression": "quiet, humble and trusting, a gentle, kind and faithful gaze with a faint, warm smile",
+        "vestments": "a long, simple tunic in warm ochre with a dignified cream-coloured mantle draped over one shoulder, tied with a plain cord belt, simple leather sandals, clean and orderly, not the clothes of a workshop",
+        "attributes": [
+          "a tall staff in one hand that has blossomed into a spray of white lilies at its top, the sign that he was chosen as Mary's husband",
+          "his other hand resting on his chest"
+        ]
+      }
+    },
+    {
+      "id": "joseph-with-the-child-jesus",
+      "name": "Saint Joseph with the Child Jesus",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Saint_Joseph",
+      "era_and_role": "Righteous man of Nazareth of the house of David, tender foster father and guardian of the Child Jesus, patron of the universal Church and of fathers, 1st century",
+      "features": {
+        "age_and_build": "mature man of about 40, strong and broad-shouldered but gentle, with an olive-toned complexion and a warm, fatherly face",
+        "hair": "thick, dark brown hair, slightly wavy, neck-length, neatly combed back from the forehead",
+        "facial_hair": "a medium-length, soft, dark brown beard, full enough for a small child's fingers to hold, with a moustache",
+        "expression": "radiant with happiness, his whole face blossomed with joy: a wide, beaming smile showing his teeth, smile lines around bright, sparkling, laughing eyes, raised rosy cheeks, relaxed brow, a tender, proud, fatherly delight, with his loving gaze turned toward the Child",
+        "vestments": "a long, simple tunic in warm ochre with a dignified cream-coloured mantle draped over one shoulder, tied with a plain cord belt, simple leather sandals, clean and orderly, not the clothes of a workshop",
+        "attributes": [
+          "the Child Jesus, a laughing boy of about two years with soft brown curls, his own golden halo marked with a cross, and a simple cream tunic, sitting on his left arm and playfully tugging at his beard with one little hand",
+          "his right hand raised in a gentle gesture of blessing, with the first two fingers extended"
+        ]
+      }
+    },
+    {
+      "id": "joseph-the-worker",
+      "name": "Saint Joseph the Worker",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Saint_Joseph",
+      "era_and_role": "Carpenter of Nazareth, husband of the Virgin Mary and foster father of Jesus, patron of workers and of honest labour, 1st century",
+      "features": {
+        "age_and_build": "a man of about 45, broad-shouldered, muscular and sturdy from years of manual work, with sun-browned, weathered skin, a rugged face with deep laugh lines and a few creases on the forehead, strong, rough, calloused hands, tired but not worn out",
+        "hair": "thick, dark brown, slightly wavy hair, short, a little untidy from work, with a touch of grey at the temples",
+        "facial_hair": "a short, slightly rough dark brown beard with some grey in it, and a moustache",
+        "expression": "happy and content, a warm, open, genuine smile and bright, kind eyes, the quiet joy and pride of an honest day's work",
+        "vestments": "a coarse, undyed linen tunic with the sleeves rolled up above the elbows, a worn brown leather work apron over it, a plain rope belt, a few wood shavings and a little sawdust on the clothes, and simple leather sandals",
+        "attributes": [
+          "a wooden carpenter's hand plane held in one hand, with a long curl of fresh wood shaving hanging from it",
+          "a hand saw with a wooden handle, hung from his belt or resting on one shoulder"
+        ]
+      }
+    },
+    {
+      "id": "brendan-the-navigator",
+      "name": "Saint Brendan the Navigator",
+      "status": "saint",
+      "source": "https://www.britannica.com/print/article/78795",
+      "era_and_role": "Irish monk and abbot of Clonfert, hero of the legendary sea voyage to the Isle of the Blessed, patron of sailors and navigators, c. 484–c. 577",
+      "features": {
+        "age_and_build": "weathered elderly man of about 70, lean and wiry but strong, with a sun- and wind-burned face, deep crow's feet and bright, far-seeing eyes",
+        "hair": "a Celtic monastic tonsure, the front of the head shaved from ear to ear, with long, thin, white hair falling behind to the shoulders",
+        "facial_hair": "a long, full, white beard reaching the chest, slightly tousled by the sea wind",
+        "expression": "adventurous, calm and joyful, a gaze fixed on the far horizon with a gentle smile, full of trust in God and a thirst for discovery",
+        "vestments": "the plain habit of an early Irish monk: a coarse, undyed cream wool tunic with a rope belt, a heavy brown wool hooded cloak, hood down, worn thin and salt-stained by the sea, and simple leather sandals",
+        "attributes": [
+          "a small Irish currach in one hand, a boat of tarred ox-hide stretched over a wooden frame, with a little mast and a square sail",
+          "a tall, plain wooden pilgrim's staff in the other hand"
+        ]
+      }
+    },
+    {
+      "id": "kinga-of-poland",
+      "name": "Saint Kinga of Poland",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Kinga_of_Poland",
+      "era_and_role": "Hungarian princess, daughter of King Béla IV, Grand Duchess of Poland, later a Poor Clare nun and abbess, patroness of salt miners, of Poland and of Lithuania, 13th century, canonized 1999",
+      "features": {
+        "age_and_build": "dignified woman of about 50, slender and upright, with a fine, noble, gently lined face, pale skin and a calm, composed bearing",
+        "hair": "completely covered by a white coif and wimple and a black veil, no hair visible",
+        "facial_hair": "none",
+        "expression": "serene, kind and attentive, a warm, motherly smile and gentle, clear eyes, the look of a good ruler and a caring nun",
+        "vestments": "the Poor Clare habit: a coarse, ash-grey-brown tunic tied with a white cord with three knots, a white wimple under the chin, a black veil, and a small, simple golden ducal coronet resting on the veil, a sign of her former rank",
+        "attributes": [
+          "a rough, sparkling lump of rock salt held in one hand, with a small gold ring shining in it",
+          "her other hand resting on her chest"
+        ]
+      }
+    },
+    {
+      "id": "john-vianney",
+      "name": "Saint John Vianney",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/Saint-Jean-Baptiste-Marie-Vianney",
+      "era_and_role": "French parish priest of the village of Ars, the Curé d'Ars, tireless confessor, patron saint of parish priests, 1786–1859, canonized 1925",
+      "features": {
+        "age_and_build": "frail, small and thin elderly man of about 70, bent slightly by fasting and long hours in the confessional, with a thin, gaunt face hollowed by fasting, high cheekbones and rosy cheeks",
+        "hair": "long, soft, white hair reaching the shoulders and curling at the ends, framing the face like a shining crown, thinning on top",
+        "facial_hair": "clean-shaven",
+        "expression": "humble, gentle and very kind, a warm, childlike, innocent smile and soft, deep-set eyes that look right into the soul, the look of a simple village priest",
+        "vestments": "a long, worn, slightly patched black cassock, a white surplice over it, small white preaching bands (two short white tabs) at the collar, and a violet confessional stole around the neck",
+        "attributes": [
+          "a plain crucifix held in one hand against his chest"          
+        ]
+      }
+    },
+    {
+      "id": "mary-patroness-of-hungary",
+      "name": "Saint Mary, Patroness of Hungary",
+      "status": "saint",
+      "source": "https://britannica.com/print/article/1242593",
+      "era_and_role": "Mother of Jesus Christ, venerated as Magyarok Nagyasszonya, Patrona Hungariae, Great Lady and Queen of the Hungarians, to whom King Saint Stephen offered the country and his crown",
+      "features": {
+        "age_and_build": "youthful, graceful woman in her twenties, slender and noble, with a soft oval face",
+        "hair": "long, wavy, dark brown hair falling over her shoulders, with the Holy Crown of Hungary on her head: a golden circlet decorated with small coloured enamel plaques alternating with red, blue and green gems and pearls, short chains of pendants hanging at both sides of the face, and two crossing golden arched bands over the top, crowned with a small, slightly bent cross",
+        "facial_hair": "none",
+        "expression": "calm, motherly and majestic, a gentle, protective gaze and a soft, warm smile, the look of a queen who watches over her people",
+        "vestments": "a long, deep blue dress, with a long, rich red royal coronation mantle over it, covered almost entirely with gold embroidery and bordered with pearls and gold, in the style of the Hungarian coronation mantle of King Saint Stephen, the royal attire of a queen",
+        "attributes": [
+          "the Child Jesus held on her left arm, with his own golden halo marked with a cross, holding a small golden orb with a cross",
+          "a royal golden sceptre held in her right hand",
+          "standing on a golden crescent moon"
+        ]
+      }
+    },
+    {
+      "id": "ceferino-gimenez-malla",
+      "name": "Blessed Ceferino Giménez Malla",
+      "status": "blessed",
+      "source": "https://www.vatican.va/holy_father/john_paul_ii/homilies/1997/documents/hf_jp-ii_hom_19970504_en.html",
+      "era_and_role": "Spanish Roma (Gypsy) layman, horse trader and catechist, known as El Pelé, peacemaker and martyr, first Roma beatified, patron of the Roma and Sinti, 1861–1936, beatified 1997",
+      "features": {
+        "age_and_build": "tall, thin Roma man of about 70, lean, strong and weathered, distinguished-looking, with olive-brown, sun-worn skin, a lined, dignified face with deep creases and dark, bright, deep-set eyes",
+        "hair": "short, thick, grey and white hair, combed back, thinning at the temples",
+        "facial_hair": "a full, thick, well-kept grey and white moustache, otherwise clean-shaven",
+        "expression": "dignified, peaceful and kind, a calm, proud, gentle look with a faint warm smile, the look of a wise peacemaker",
+        "vestments": "a carefully dressed, neat, plain dark grey 1930s Spanish suit jacket over a dark waistcoat and a white collarless shirt, a wide dark red cloth sash around the waist, and a black wide-brimmed felt hat held in one hand against his side",
+        "attributes": [
+          "a wooden rosary held in the other hand at his chest",
+          "a green martyr's palm branch in the crook of his arm"
         ]
       }
     }
