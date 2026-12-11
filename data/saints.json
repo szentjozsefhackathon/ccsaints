@@ -884,7 +884,7 @@
         ]
       }
     },
-        {
+    {
       "id": "benedict-of-skalka",
       "name": "Saint Benedict of Skalka",
       "status": "saint",
@@ -951,7 +951,7 @@
         "expression": "warm, approachable, and serene gaze with a bright, welcoming, joyful smile",
         "vestments": "a black 17th-century Jesuit cassock and white surplice",
         "attributes": [
-          "a green palm branch of martyrdom held in one hand"          
+          "a green palm branch of martyrdom held in one hand"
         ]
       }
     },
@@ -1057,7 +1057,7 @@
         "expression": "courageous, compassionate, and fatherly gaze lit by a warm, open, joyful smile",
         "vestments": "a black Roman Catholic bishop's cassock with purple piping and sash, wearing a gold pectoral cross on a chain",
         "attributes": [
-            "the silhouette or tower of Győr Cathedral in the background as a nod to his episcopal see and resting place"
+          "the silhouette or tower of Győr Cathedral in the background as a nod to his episcopal see and resting place"
         ]
       }
     },
@@ -1110,8 +1110,8 @@
         "expression": "gentle, patient, and steadfast gaze softened by a warm, open, joyful smile",
         "vestments": "a black Roman Catholic bishop's cassock with a light purple shoulder cape or mozzetta-like bishop's mantle and a pectoral cross",
         "attributes": [
-           "a bound volume of canon law or sermons reflecting his academic and pastoral writings",
-           "a sealed letter or scroll symbolizing fidelity to Esztergom and his motto of trust and loyalty, paired with a barred internment window or lock motif for his captivity in Kistarcsa"
+          "a bound volume of canon law or sermons reflecting his academic and pastoral writings",
+          "a sealed letter or scroll symbolizing fidelity to Esztergom and his motto of trust and loyalty, paired with a barred internment window or lock motif for his captivity in Kistarcsa"
         ]
       }
     },
@@ -1184,7 +1184,7 @@
         "expression": "unyielding, noble, and deeply faithful gaze softened by a warm, genuine, joyful smile",
         "vestments": "a Roman Catholic cardinal's black cassock with red piping and red sash, wearing a pectoral cross over his chest",
         "attributes": [
-          "a pectoral cross on a long long chain hooked onto a front cassock button over his chest"          
+          "a pectoral cross on a long long chain hooked onto a front cassock button over his chest"
         ]
       }
     },
@@ -1202,13 +1202,13 @@
         "vestments": "traditional black Roman Catholic bishop's cassock with purple piping and sash, wearing a pectoral cross on a long chain hooked neatly onto one of the front cassock buttons",
         "attributes": [
           "a pectoral cross on a long chain hooked onto a front cassock button over his chest",
-          "the Cathedral of Saint Michael in Alba Iulia (Gyulafehérvár) visible in the background as a nod to his long episcopal see and resting place"          
+          "the Cathedral of Saint Michael in Alba Iulia (Gyulafehérvár) visible in the background as a nod to his long episcopal see and resting place"
         ]
       }
     },
     {
       "id": "istvan-kaszap",
-      "name": "István Kaszap (Kasjap István)",
+      "name": "István Kaszap (Kaszap István)",
       "status": "venerable",
       "source": "https://hu.wikipedia.org/wiki/Kaszap_Istv%C3%A1n",
       "era_and_role": "Hungarian Jesuit scholastic and novice in Szeged and Budapest, junior gymnastics champion and scout leader known for cheerful devotion before his early death at age 19, 1916–1935",
@@ -1243,4 +1243,3 @@
     }
   ]
 }
-
