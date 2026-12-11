@@ -112,7 +112,9 @@ class Site:
             self.collections[key] = entry
 
         self.saints = []
-        for saint in saints_doc["saints"]:
+        # Newest-added first (saints.json order), so the homepage list and
+        # its thumbnails show the latest saints up front.
+        for saint in reversed(saints_doc["saints"]):
             enriched = {
                 "id": saint["id"],
                 "name": saint["name"],
