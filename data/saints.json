@@ -684,6 +684,280 @@
           "a rosary with a cross held in her clasped hands"
         ]
       }
+    },
+    {
+      "id": "hedwig-of-poland",
+      "name": "Saint Hedwig of Poland (Jadwiga)",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/Jadwiga",
+      "era_and_role": "Hungarian-born Angevin princess and crowned King/Queen Regnant of Poland, founder of the Jagiellonian University theology faculty, 1373–1399, canonized 1997",
+      "features": {
+        "age_and_build": "unusually tall, slender young woman of about 25 (around 180 cm) with a stately, upright royal posture, fair porcelain skin, light blue eyes, high forehead, a slender straight nose with a refined bridge, and a delicate, slightly narrow oval face",
+        "hair": "golden-blonde hair arranged in thick, neat 14th-century braided coils framing each side of her face beneath a sheer white linen veil and chin-strap wimple",
+        "facial_hair": "none",
+        "expression": "serene, noble, and luminous gaze softened by a gentle, warm, joyful smile that reaches her eyes",
+        "vestments": "a 14th-century royal gown of deep crimson brocade with fitted sleeves, covered by a rich royal blue velvet mantle patterned with gold Anjou fleurs-de-lis and trimmed with white ermine fur, topped with a tall Gothic gold fleur-de-lis crown over her white veil",
+        "attributes": [
+          "a simple carved wooden royal orb and wooden scepter held in her hands (commemorating her humility in donating her golden regalia and jewels to restore the Academy of Kraków)",
+          "a dark wooden crucifix (the Black Crucifix of Wawel) held close against her chest or resting in the crook of her arm"
+        ]
+      }
+    },
+    {
+      "id": "hedwig-of-silesia",
+      "name": "Saint Hedwig of Silesia",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/Saint-Hedwig",
+      "era_and_role": "Duchess of Silesia and Greater Poland, Cistercian monastic patron and ascetic, 1174–1243, canonized 1267",
+      "features": {
+        "age_and_build": "slender, ascetic woman in her late fifties with weathered, gentle features and a humble, slightly bowed posture",
+        "hair": "fully covered by a white linen wimple and dark monastic veil, no hair visible",
+        "facial_hair": "none",
+        "expression": "serene, deeply compassionate gaze lit by a soft, radiant, peaceful smile",
+        "vestments": "a simple grey-brown Cistercian nun's habit over a modest royal underdress, draped with a dark fur-lined mantle worn open, with a small ducal gold circlet resting over her white veil; barefoot",
+        "attributes": [
+          "a pair of simple medieval leather shoes held in one hand (as she walked barefoot out of penance and carried her shoes in obedience to her confessor)",
+          "a miniature stone church model cradled in her other arm (representing the Abbey of Trzebnica)",
+          "a wooden rosary hanging from her waist"
+        ]
+      }
+    },
+    {
+      "id": "stephen-i-of-hungary",
+      "name": "Saint Stephen I of Hungary",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/Stephen-I-king-of-Hungary",
+      "era_and_role": "First Christian King of Hungary and founder of the Hungarian state, 975–1038, canonized 1083",
+      "features": {
+        "age_and_build": "dignified, sturdy man in his late fifties with broad shoulders, a weathered royal face, prominent cheekbones, and a straight, strong nose",
+        "hair": "shoulder-length grey-streaked dark brown hair tucked behind his ears beneath the crown",
+        "facial_hair": "a long, prominent, slightly drooping grey-brown moustache with a neat, short, rounded grey-streaked beard",
+        "expression": "wise, sovereign, and fatherly gaze lit by a warm, open, joyful smile that softens his face and reaches his eyes",
+        "vestments": "the Byzantine-style gold-embroidered Hungarian coronation mantle (chasuble) worn over a rich crimson silk tunic, topped with the Holy Crown of Hungary with its tilted cross and hanging pendilia",
+        "attributes": [
+          "the gold apostolic double-cross orb held in his left hand",
+          "a royal scepter or upright sword held in his right hand"
+        ]
+      }
+    },
+    {
+      "id": "emeric-of-hungary",
+      "name": "Saint Emeric of Hungary",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Saint_Emeric_of_Hungary",
+      "era_and_role": "Árpád-dynasty Crown Prince of Hungary, son of Saint Stephen I and patron of youth, c. 1007–1031, canonized 1083",
+      "features": {
+        "age_and_build": "slender, noble young man of about 24 with an oval face, fair skin, clear thoughtful eyes, and finely sculpted youthful features",
+        "hair": "medium-length wavy chestnut-brown hair parted in the middle and falling softly to his collar",
+        "facial_hair": "clean-shaven",
+        "expression": "pure, earnest, and noble gaze with a radiant, warm, genuinely joyful smile",
+        "vestments": "11th-century princely tunic of deep royal blue with gold-embroidered cuffs and hem, an ermine-lined crimson cloak clasped at the shoulder, and an open golden ducal coronet",
+        "attributes": [
+          "a tall stem of pure white Madonna lilies held in one hand (symbolizing his vow of chastity)",
+          "the hilt of a sheathed princely sword resting at his side"
+        ]
+      }
+    },
+    {
+      "id": "margaret-of-hungary",
+      "name": "Saint Margaret of Hungary",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/Saint-Margaret-of-Hungary",
+      "era_and_role": "Árpád-dynasty princess of Hungary and Dominican nun on Rabbit Island (Margaret Island), 1242–1270, canonized 1943",
+      "features": {
+        "age_and_build": "very slender, frail young woman of about 27 with a pale, ascetic, finely boned oval face, high cheekbones, and deep-set dark eyes",
+        "hair": "completely covered by a white wimple and black monastic veil, no hair visible",
+        "facial_hair": "none",
+        "expression": "humble, radiant, and deeply peaceful gaze lit by a bright, tender, joyful smile",
+        "vestments": "a coarse white wool Dominican nun's tunic and scapular with a black cappa (cloak) and black veil over a white wimple, with a small simple gold royal crown resting lightly over her veil",
+        "attributes": [
+          "a bouquet of white lilies held close to her chest",
+          "a wooden rosary hanging from her leather belt",
+          "a small wooden crucifix held in her joined hands"
+        ]
+      }
+    },
+    {
+      "id": "irene-of-hungary",
+      "name": "Saint Irene of Hungary (Piroska)",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Irene_of_Hungary",
+      "era_and_role": "Árpád-dynasty princess of Hungary, daughter of Saint Ladislaus I, Byzantine Empress, and monastic founder, 1088–1134",
+      "features": {
+        "age_and_build": "tall, fair-skinned young woman of about 30 with a softly rounded oval face, rosy cheeks, straight slender nose, and expressive dark grey-blue eyes, modeled on her 12th-century Hagia Sophia mosaic portrait",
+        "hair": "distinctive long reddish-blonde (auburn-gold) hair parted in the center and styled in two thick braids framing her face beneath the imperial crown",
+        "facial_hair": "none",
+        "expression": "calm, gracious, and deeply benevolent gaze with a warm, bright, welcoming smile",
+        "vestments": "ornate 12th-century Byzantine imperial robes of deep purple and gold brocade with a jeweled loros collar, and a tall golden Byzantine empress crown without hanging side chains",
+        "attributes": [
+          "a rolled parchment scroll of the Pantocrator Monastery charter held in one hand",
+          "a miniature Byzantine domed church model resting in her other hand"
+        ]
+      }
+    },
+    {
+      "id": "margaret-of-scotland",
+      "name": "Saint Margaret of Scotland",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/Saint-Margaret-of-Scotland",
+      "era_and_role": "Hungarian-born Anglo-Saxon princess raised at the Hungarian royal court, Queen Consort of Scotland, 1045–1093, canonized 1250",
+      "features": {
+        "age_and_build": "graceful, slender woman in her late thirties with fair northern European features, bright grey-blue eyes, and a calm, intelligent face",
+        "hair": "auburn-brown hair neatly tucked inside a white linen veil and wimple, with soft framing at the temples",
+        "facial_hair": "none",
+        "expression": "kind, maternal, and wise gaze with a warm, radiant, encouraging smile",
+        "vestments": "11th-century royal dress in deep forest green and gold trim, draped in a warm crimson wool mantle fastened with a Celtic brooch, topped with a simple medieval gold crown over her white veil",
+        "attributes": [
+          "an illuminated Gospel book held open in her hands (the famous Margaret Gospel book)",
+          "a black jeweled cross (the Black Rood of Scotland) worn on a chain or held gently"
+        ]
+      }
+    },
+    {
+      "id": "gerard-of-csanad",
+      "name": "Saint Gerard of Csanád (Szent Gellért)",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/Saint-Gerard-of-Csanad",
+      "era_and_role": "Venetian Benedictine monk, tutor of Saint Emeric, first Bishop of Csanád, and protomartyr of Hungary, c. 977–1046, canonized 1083",
+      "features": {
+        "age_and_build": "lean, weathered Italian man in his late sixties with an elongated Mediterranean face, high furrowed forehead, prominent aquiline nose, and deep-set dark eyes",
+        "hair": "silver-white hair receding at the temples, mostly covered by a bishop's miter",
+        "facial_hair": "a full, flowing silver-white beard and moustache reaching mid-chest",
+        "expression": "wise, scholarly, and fearless gaze softened by a warm, joyful, fatherly smile crinkling the corners of his eyes",
+        "vestments": "11th-century Romanesque bishop's chasuble in deep red and gold over a white alb, wearing a low medieval white-and-gold bishop's miter",
+        "attributes": [
+          "a bound theological manuscript book and parchment scroll held in one hand (representing his role as tutor of Saint Emeric and author of early Hungarian theological writings)",
+          "a golden bishop's crosier and a green palm branch of martyrdom held in his other hand"
+        ]
+      }
+    },
+    {
+      "id": "adalbert-of-prague",
+      "name": "Saint Adalbert of Prague",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/Saint-Adalbert",
+      "era_and_role": "Bohemian missionary bishop who confirmed Saint Stephen I of Hungary, co-patron of Hungary, Poland, and Bohemia, c. 956–997, canonized 999",
+      "features": {
+        "age_and_build": "slender, ascetic man in his early forties with a narrow, refined Slavic face, high cheekbones, and clear earnest eyes",
+        "hair": "short dark brown hair visible at the sides beneath his bishop's miter",
+        "facial_hair": "a neat, short dark brown beard and moustache",
+        "expression": "determined, compassionate missionary gaze lit by a warm, open, joyful smile",
+        "vestments": "10th-century bishop's liturgical vestments with a white wool pallium marked with black crosses over a crimson-and-gold chasuble, wearing a bishop's miter",
+        "attributes": [
+          "two crossed spears (lances) and a wooden boat oar held alongside his bishop's crosier (symbolizing his Prussian mission and martyrdom)"
+        ]
+      }
+    },
+    {
+      "id": "maurus-of-pecs",
+      "name": "Saint Maurus of Pécs (Szent Mór)",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Maurus_of_P%C3%A9cs",
+      "era_and_role": "First native Hungarian Benedictine monk, Abbot of Pannonhalma, Bishop of Pécs, and early Hungarian hagiographer, c. 1000–c. 1075, canonized 1970",
+      "features": {
+        "age_and_build": "medium-built, dignified man in his sixties with a calm, open, slightly rounded face, kind hazel eyes, and a straight, gentle nose",
+        "hair": "silver-grey hair worn in a classic monastic tonsure fringe around the sides of his head (either bareheaded or under a simple, unadorned off-white 11th-century linen bishop's miter)",
+        "facial_hair": "a neat, medium-length silver-grey beard and moustache",
+        "expression": "gentle, scholarly, and peacemaking gaze with a warm, open, benevolent smile",
+        "vestments": "a simple, modest black wool Benedictine monk's habit and cowl (no ornate gold vestments), worn with a plain wooden or bronze pectoral cross on a cord around his neck",
+        "attributes": [
+          "a parchment manuscript scroll and quill pen held in one hand (as author of the earliest Hungarian saints' legends)",
+          "a simple wooden or bronze bishop's crosier held in his other hand"
+        ]
+      }
+    },
+    {
+      "id": "zoerard-andrew",
+      "name": "Saint Zoerard-Andrew",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Andrew_Zorard",
+      "era_and_role": "Polish-born Benedictine hermit in the Kingdom of Hungary (Zobor and Nitra), renowned for extreme asceticism, c. 980–c. 1010, canonized 1083",
+      "features": {
+        "age_and_build": "gaunt, wiry, sun-weathered hermit in his late forties with hollow cheeks, prominent brow ridges, and intense, clear blue eyes",
+        "hair": "tousled, shoulder-length grey-brown hair with a monastic tonsure crown",
+        "facial_hair": "a long, untamed, grey-streaked brown beard and moustache",
+        "expression": "serene, otherworldly gaze filled with radiant inner joy and a warm, peaceful smile",
+        "vestments": "a coarse, worn black-brown Benedictine hermit's tunic tied with a rough hemp rope, barefoot",
+        "attributes": [
+          "a heavy iron chain visible around his waist or held in his hand (his famous instrument of penance)",
+          "a simple wooden hermit's staff and a small wooden cross"
+        ]
+      }
+    },
+        {
+      "id": "benedict-of-skalka",
+      "name": "Saint Benedict of Skalka",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Benedict_of_Skalka",
+      "era_and_role": "Disciple of Saint Zoerard-Andrew, Benedictine hermit and martyr on Mount Skalka near Trenčín in the Kingdom of Hungary, d. c. 1012, canonized 1083",
+      "features": {
+        "age_and_build": "lean, youthful-to-middle-aged man in his early thirties with a gentle oval face, straight nose, and calm dark eyes",
+        "hair": "short dark brown hair with a neat monastic tonsure",
+        "facial_hair": "a short, soft dark brown beard and moustache",
+        "expression": "humble, faithful, and tranquil gaze with a warm, bright, joyful smile",
+        "vestments": "a simple dark brown Benedictine hermit's habit with a hood resting on his shoulders, barefoot",
+        "attributes": [
+          "a green palm branch of martyrdom held in one hand",
+          "a simple wooden cross and a rough hemp rope held in his other hand (symbolizing his binding and martyrdom on the banks of the Váh River)"
+        ]
+      }
+    },
+    {
+      "id": "mark-krizin",
+      "name": "Saint Mark Križin (Kőrösi Márk)",
+      "status": "saint",
+      "source": "https://www.britannica.com/biography/Martyrs-of-Kosice",
+      "era_and_role": "Croatian-Hungarian diocesan priest, Canon of Esztergom, and one of the three Martyrs of Košice, 1589–1619, canonized 1995",
+      "features": {
+        "age_and_build": "well-proportioned man of 30 with an open, composed face, strong jawline, straight nose, and steady dark eyes",
+        "hair": "dark brown hair cut neatly at the sides and slightly fuller on top, with a clerical tonsure",
+        "facial_hair": "a neatly trimmed 17th-century dark brown moustache and short pointed goatee beard",
+        "expression": "steadfast, courageous, and serene gaze with a warm, open, reassuring smile",
+        "vestments": "a black 17th-century diocesan priest's cassock with a white lace-trimmed surplice and a black biretta",
+        "attributes": [
+          "a green palm branch of martyrdom held in one hand",
+          "a small gold pyx or chalice representing his defense of the Catholic faith"
+        ]
+      }
+    },
+    {
+      "id": "stephen-pongracz",
+      "name": "Saint Stephen Pongrácz (Pongrácz István)",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Stephen_Pongracz",
+      "era_and_role": "Hungarian Jesuit priest from Transylvania and one of the three Martyrs of Košice, 1582–1619, canonized 1995",
+      "features": {
+        "age_and_build": "slender, ascetic man of 37 with a narrow Hungarian noble face, prominent cheekbones, slightly arched eyebrows, and warm brown eyes",
+        "hair": "short dark chestnut hair receding slightly at the temples",
+        "facial_hair": "a classic 17th-century Hungarian upturned moustache with a small neat soul-patch beard below the lower lip",
+        "expression": "gentle, resilient, and deeply peaceful gaze lit by a warm, bright, joyful smile",
+        "vestments": "a plain black 17th-century Jesuit cassock with a white collar band and a black Jesuit cloak",
+        "attributes": [
+          "a green palm branch of martyrdom held in one hand",
+          "a small brass crucifix held in his other hand"
+        ]
+      }
+    },
+    {
+      "id": "melchior-grodziecki",
+      "name": "Saint Melchior Grodziecki (Grodecz Menyhért)",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Melchior_Grodziecki",
+      "era_and_role": "Silesian-Polish Jesuit priest ministering in Hungary and one of the three Martyrs of Košice, 1584–1619, canonized 1995",
+      "features": {
+        "age_and_build": "medium-built man of 35 with a kindly, slightly rounded face, soft forehead lines, and compassionate light brown eyes",
+        "hair": "short light brown hair parted neatly to one side",
+        "facial_hair": "a neatly groomed light brown moustache and short full beard",
+        "expression": "warm, approachable, and serene gaze with a bright, welcoming, joyful smile",
+        "vestments": "a black 17th-century Jesuit cassock and white surplice",
+        "attributes": [
+          "a green palm branch of martyrdom held in one hand"          
+        ]
+      }
     }
+
+
+
+
   ]
 }
