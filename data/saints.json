@@ -591,6 +591,24 @@
           "a long chain around her neck ending in the small oval medal of the Sisters of Social Service, stamped with a dove, resting on her chest"
         ]
       }
+    },
+    {
+      "id": "teresa-of-avila",
+      "name": "Saint Teresa of Avila",
+      "status": "saint",
+      "source": "https://christianiconography.info/teresa.html",
+      "era_and_role": "Spanish Carmelite nun, mystic, writer and reformer, foundress of the Discalced Carmelites and Doctor of the Church, also called Teresa of Jesus, 1515–1582, canonized 1622",
+      "features": {
+        "age_and_build": "woman of about 55, of medium height and sturdy, with a round, full, attractive face, a high forehead and a lively, intelligent look",
+        "hair": "completely covered by a white coif and wimple and a black veil, no hair visible",
+        "facial_hair": "none",
+        "expression": "warm, joyful and full of life, a gentle, peaceful and affectionate smile with large, round, bright, very dark eyes under wide, arched eyebrows, a look of humour and deep love of God",
+        "vestments": "the habit of the Discalced Carmelites: a coarse chestnut-brown tunic and scapular tied with a plain belt, the white choir mantle over the shoulders, a white wimple and a black veil",
+        "attributes": [
+          "a closed book held against her chest in one hand, with a quill pen in the other hand, a sign of her writings",
+          "a small white dove hovering near her shoulder, a sign of the Holy Spirit"
+        ]
+      }
     }
   ]
 }
