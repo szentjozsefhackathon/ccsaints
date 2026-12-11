@@ -954,10 +954,287 @@
           "a green palm branch of martyrdom held in one hand"          
         ]
       }
+    },
+    {
+      "id": "gisela-of-hungary",
+      "name": "Blessed Gisela of Hungary (Boldog Gizella)",
+      "status": "blessed",
+      "source": "https://hu.wikipedia.org/wiki/Magyar_koron%C3%A1z%C3%A1si_pal%C3%A1st",
+      "era_and_role": "Bavarian princess, first crowned Queen Consort of Hungary as wife of King Stephen I, and Benedictine patron, c. 980–c. 1059, beatified 1975",
+      "features": {
+        "age_and_build": "regal, upright woman in her late thirties with an elongated, noble royal face, high cheekbones, composed chin, straight refined nose, and calm blue-grey eyes",
+        "hair": "light brown hair neatly tucked under a royal white linen veil and wimple, with soft framing at the temples",
+        "facial_hair": "none",
+        "expression": "sovereign, poised, and generous royal gaze lit by a warm, open, joyful smile",
+        "vestments": "11th-century royal tunic and ornate gold-embroidered cloak inspired by the Hungarian coronation mantle, topped with a regal medieval gold crown over her white veil",
+        "attributes": [
+          "a miniature stone church or cathedral model held in one hand (referencing her church endowments such as Veszprém Cathedral and the coronation mantle donation)",
+          "a rolled parchment charter or liturgical textile held in her other hand"
+        ]
+      }
+    },
+    {
+      "id": "eusebius-of-esztergom",
+      "name": "Blessed Eusebius of Esztergom (Boldog Özséb)",
+      "status": "blessed",
+      "source": "https://hu.wikipedia.org/wiki/P%C3%A1los_rend",
+      "era_and_role": "Canon of Esztergom and founder of the Hungarian Order of Saint Paul the First Hermit (Paulines) in the Pilis hills, c. 1200–1270",
+      "features": {
+        "age_and_build": "lean, weather-beaten man in his late sixties with a rugged, kind face, deep-set thoughtful eyes, and a strong slightly curved nose",
+        "hair": "silver-white hair worn in a monastic tonsure ring around his head",
+        "facial_hair": "a full, soft silver-white beard and moustache",
+        "expression": "contemplative, visionary gaze softened by a warm, open, joyful smile",
+        "vestments": "the white Pauline hermit's tunic and scapular tied with a white cord, with a white cowl over his shoulders",
+        "attributes": [
+          "a simple wooden hermit's staff and a small wooden cross held in one hand",
+          "a scroll of the monastic rule held in his other hand"
+        ]
+      }
+    },
+    {
+      "id": "helen-of-hungary",
+      "name": "Blessed Helen of Hungary (Magyarországi Boldog Ilona)",
+      "status": "blessed",
+      "source": "https://mecenatura.mediatanacs.hu/adatlap/1003/Magyar_szentek_es_boldogok",
+      "era_and_role": "13th-century Hungarian Dominican prioress at Veszprém and spiritual teacher of Saint Margaret of Hungary, d. c. 1270",
+      "features": {
+        "age_and_build": "slender, gentle woman in her fifties with a quiet, serene oval face, soft cheekbones, and warm brown eyes",
+        "hair": "completely covered by a white linen wimple and black Dominican veil, no hair visible",
+        "facial_hair": "none",
+        "expression": "patient, nurturing, and deeply peaceful gaze with a warm, radiant, joyful smile",
+        "vestments": "a white wool Dominican nun's habit and scapular with a black veil and light black cloak draped open at the shoulders",
+        "attributes": [
+          "an open prayer book or psalter held in her hands"
+        ]
+      }
+    },
+    {
+      "id": "jolenta-of-poland",
+      "name": "Blessed Jolenta of Poland (Árpád-házi Boldog Jolán)",
+      "status": "blessed",
+      "source": "https://mecenatura.mediatanacs.hu/adatlap/1003/Magyar_szentek_es_boldogok",
+      "era_and_role": "Árpád-dynasty princess of Hungary, daughter of King Béla IV, Duchess of Greater Poland, and Poor Clare nun, 1235–1298, beatified 1827",
+      "features": {
+        "age_and_build": "slender, graceful woman in her forties with delicate Árpád features, a straight slender nose, and clear hazel eyes",
+        "hair": "covered by a white wimple and monastic veil, no hair visible",
+        "facial_hair": "none",
+        "expression": "merciful, gentle gaze lit by a warm, bright, joyful smile",
+        "vestments": "a brown Poor Clare nun's habit tied with a white cord, with a small ducal gold circlet over her white veil and a dark mantle",
+        "attributes": [
+          "a loaf of bread and a small silver cup or dish for the poor held in her hands",
+          "a wooden crucifix held close to her chest"
+        ]
+      }
+    },
+    {
+      "id": "maurice-csak",
+      "name": "Blessed Maurice Csák (Boldog Csák Móric)",
+      "status": "blessed",
+      "source": "https://hu.wikipedia.org/wiki/Magyar_szentek_%C3%A9s_boldogok_list%C3%A1ja",
+      "era_and_role": "Hungarian nobleman turned Dominican lay brother in Pannonhalma and Győr, known for humility and prayer, c. 1270–1336, beatified 1902",
+      "features": {
+        "age_and_build": "medium-built man in his early sixties with a broad, honest face, thick eyebrows, slightly upturned nose, and warm dark eyes",
+        "hair": "short grey-brown hair with a simple monastic tonsure",
+        "facial_hair": "clean-shaven in the medieval Dominican lay-brother manner",
+        "expression": "humble, earnest, and cheerful gaze with a warm, open, joyful smile",
+        "vestments": "a plain white wool Dominican tunic and scapular with a black cloak worn open, tied with a leather belt",
+        "attributes": [
+          "a wooden rosary held in his hands",
+          "a small wooden cross or a loaf of bread"
+        ]
+      }
+    },
+    {
+      "id": "vilmos-apor",
+      "name": "Blessed Vilmos Apor (Boldog Apor Vilmos)",
+      "status": "blessed",
+      "source": "https://www.mindszentyalapitvany.hu/szentte-avatas/magyar-boldogok/boldog-apor-vilmos-puspok-es-vertanu",
+      "era_and_role": "Hungarian nobleman and Bishop of Győr martyred in 1945 while sheltering women and children, 1892–1945, beatified 1997",
+      "features": {
+        "age_and_build": "tall, dignified, slender-to-medium man in his early fifties with a broad, smooth, expansive aristocratic face where a high, wide forehead and generous cheek planes surround relatively delicate, compact eyes, nose, and mouth",
+        "hair": "short, neatly combed dark brown hair with light grey at the temples, topped with a small, barely visible purple pileolus (zucchetto) skullcap",
+        "facial_hair": "clean-shaven",
+        "expression": "courageous, compassionate, and fatherly gaze lit by a warm, open, joyful smile",
+        "vestments": "a black Roman Catholic bishop's cassock with purple piping and sash, wearing a gold pectoral cross on a chain",
+        "attributes": [
+        ]
+      }
+    },
+    {
+      "id": "theodore-romzha",
+      "name": "Blessed Theodore Romzha (Boldog Romzsa Tódor)",
+      "status": "blessed",
+      "source": "https://www.karpataljainepfoiskola.hu/romzsa-todor-tisztelete/",
+      "era_and_role": "Greek Catholic Bishop of Mukachevo in Carpathian Ruthenia martyred for his faith in 1947, 1911–1947, beatified 2001",
+      "features": {
+        "age_and_build": "youthful, handsome man of 36 with an expressive, open oval face, clear dark eyes, and a warm, earnest presence",
+        "hair": "medium-length dark chestnut hair parted neatly to the side",
+        "facial_hair": "a long, full, flowing black beard and moustache reaching well down toward the chest",
+        "expression": "steadfast, devoted, and fearless gaze lit by a warm, bright, joyful smile",
+        "vestments": "Eastern Catholic bishop's dark cassock wearing an ornate Eastern Greek Catholic episcopal pectoral cross and an oval jeweled panagia (episcopal medallion icon of the Theotokos) hanging on a chain over the chest",
+        "attributes": [
+          "a small Gospel book or blessing cross held in one hand",
+          "a green palm branch of martyrdom"
+        ]
+      }
+    },
+    {
+      "id": "janos-brenner",
+      "name": "Blessed János Brenner (Boldog Brenner János)",
+      "status": "blessed",
+      "source": "https://brennerjanos.hu/kepek",
+      "era_and_role": "Hungarian Cistercian novice and young diocesan parish curate martyred at age 26 while carrying the Eucharist to a sick person in 1957, 1931–1957, beatified 2018",
+      "features": {
+        "age_and_build": "youthful, slim young man of 26 with a fresh, open face, a relatively high, slightly squared forehead, a clean straight nose, and bright, kind eyes",
+        "hair": "short light brown hair combed back, rising slightly only further back rather than right at the hairline",
+        "facial_hair": "clean-shaven",
+        "expression": "pure, eager, and selfless gaze lit by a bright, warm, joyful smile",
+        "vestments": "a simple plain black Roman Catholic priest's cassock with a clerical collar (collare)",
+        "attributes": [
+          "gentle, delicate thin-rimmed glasses worn on his face",
+          "a small leather pyx case or satchel carried across his shoulder/chest (holding the Blessed Sacrament)"
+        ]
+      }
+    },
+    {
+      "id": "zoltan-meszlenyi",
+      "name": "Blessed Zoltán Meszlényi (Boldog Meszlényi Zoltán)",
+      "status": "blessed",
+      "source": "https://www.magyarszentektemploma.hu/060_magyar_szentek_es_boldogok_tisztelete/index.html",
+      "era_and_role": "Hungarian auxiliary bishop of Esztergom and martyr of the communist era who died in Kistarcsa internment camp in 1951, 1892–1951, beatified 2009",
+      "features": {
+        "age_and_build": "quiet, dignified man in his late fifties with a large, broad, rounded forehead, calm observant eyes, and a gentle, composed build",
+        "hair": "barely visible or indistinct hair without a prominent combed style, with a small purple pileolus (zucchetto) sitting on the crown of his head",
+        "facial_hair": "clean-shaven",
+        "expression": "gentle, patient, and steadfast gaze softened by a warm, open, joyful smile",
+        "vestments": "a black Roman Catholic bishop's cassock with a light purple shoulder cape or mozzetta-like bishop's mantle and a pectoral cross",
+        "attributes": [
+          "a wooden rosary held in his hands",
+          "a green palm branch of martyrdom"
+        ]
+      }
+    },
+    {
+      "id": "szilard-bogdanffy",
+      "name": "Blessed Szilárd Bogdánffy (Boldog Bogdánffy Szilárd)",
+      "status": "blessed",
+      "source": "https://hu.wikipedia.org/wiki/Bogd%C3%A1nffy_Szil%C3%A1rd",
+      "era_and_role": "Hungarian-born Roman Catholic bishop of Oradea (Nagyvárad) secretly consecrated in 1949 and martyred in prison in 1953, 1911–1953, beatified 2010",
+      "features": {
+        "age_and_build": "scholarly, rounded-faced man in his early forties with a fuller, rounder head and face shape, an open brow, and attentive, kind eyes",
+        "hair": "very short, closely cropped dark brown hair with a small purple pileolus (zucchetto) sitting on the crown of his head",
+        "facial_hair": "clean-shaven",
+        "expression": "calm, courageous, and scholarly gaze lit by a warm, open, joyful smile",
+        "vestments": "a black bishop's cassock with purple accents and a pectoral cross",
+        "attributes": [
+          "glasses worn on his face"
+        ]
+      }
+    },
+    {
+      "id": "janos-scheffler",
+      "name": "Blessed János Scheffler (Boldog Scheffler János)",
+      "status": "blessed",
+      "source": "https://hu.wikipedia.org/wiki/Scheffler_J%C3%A1nos",
+      "era_and_role": "Hungarian-born Roman Catholic Bishop of Satu Mare (Szatmár) and Oradea (Nagyvárad), martyred in Jilava prison in 1952, 1887–1952, beatified 2011",
+      "features": {
+        "age_and_build": "dignified, upright man in his mid-sixties with a distinct, slightly elongated, firm-boned face, a prominent, characteristic nose with a subtle curve, clear brow, and steady, kind eyes",
+        "hair": "short grey-white hair combed neatly back, with a small, barely visible purple pileolus (zucchetto) skullcap sitting on the crown of his head",
+        "facial_hair": "clean-shaven",
+        "expression": "resolute, shepherdly gaze lit by a warm, benevolent, joyful smile",
+        "vestments": "a black Roman Catholic bishop's cassock with purple piping and sash, wearing a small, simple pectoral cross on a long chain hooked onto a front cassock button so the chain hangs loosely down over the chest",
+        "attributes": [
+          "a small, simple pectoral cross on a long chain hooked to the cassock with the chain hanging loosely"
+        ]
+      }
+    },
+    {
+      "id": "charles-iv-of-hungary",
+      "name": "Blessed Charles IV of Hungary (Boldog IV. Károly)",
+      "status": "blessed",
+      "source": "https://hu.wikipedia.org/wiki/Magyar_koron%C3%A1z%C3%A1si_pal%C3%A1st",
+      "era_and_role": "Last King of Hungary (crowned in 1916) and Archduke of Austria, devoted to peace and Christian family life, 1887–1922, beatified 2004",
+      "features": {
+        "age_and_build": "slender, upright man in his early thirties with a refined Habsburg face, straight nose, and clear, earnest eyes",
+        "hair": "short light brown hair parted neatly on the side",
+        "facial_hair": "a neat, trimmed light brown moustache, clean-shaven chin",
+        "expression": "gentle, earnest, and peace-loving gaze with a warm, sincere, joyful smile",
+        "vestments": "a buttoned-up high-collar Hungarian military dress uniform (field marshal style) with gold shoulder knots and Hungarian decorations and orders pinned across the chest",
+        "attributes": [
+          "a wooden rosary held in his hands",
+          "Hungarian military decorations and orders worn on his uniform chest"
+        ]
+      }
+    },
+    {
+      "id": "jozsef-mindszenty",
+      "name": "József Mindszenty",
+      "status": "venerable",
+      "source": "https://hu.wikipedia.org/wiki/J%C3%B3zsef_Mindszenty",
+      "era_and_role": "Hungarian Cardinal, Archbishop of Esztergom, and Prince-Primate of Hungary who stood firm against totalitarian regimes, 1892–1975",
+      "features": {
+        "age_and_build": "sturdy, resolute man in his late fifties to sixties with a strongly sculpted, determined face, prominent characteristic nose, high forehead, and piercing, steady eyes",
+        "hair": "short grey-white hair combed back",
+        "facial_hair": "clean-shaven",
+        "expression": "unyielding, noble, and deeply faithful gaze softened by a warm, genuine, joyful smile",
+        "vestments": "a Roman Catholic cardinal's black cassock with red piping and red sash, wearing a pectoral cross over his chest",
+        "attributes": [
+          "a pectoral cross on a long long chain hooked onto a front cassock button over his chest"          
+        ]
+      }
+    },
+    {
+      "id": "aron-marton",
+      "name": "Áron Márton (Márton Áron)",
+      "status": "venerable",
+      "source": "https://martinus.hu/hu/kozlemeny/mindszenty-szabadon-bemutattak-a-magyarorszagi-mindszenty-alapitvany-ket-j-k-tetet-budapesten",
+      "era_and_role": "Transylvanian Hungarian Roman Catholic Bishop of Alba Iulia (Gyulafehérvár) renowned for moral courage and defense of human dignity, 1896–1980",
+      "features": {
+        "age_and_build": "dignified, lean-to-medium man in his sixties with a strong, expressive face, distinct straight-to-slightly-prominent nose, deep-set thoughtful eyes, and a firm, honest mouth",
+        "hair": "short greying dark hair combed neatly back, with a small purple pileolus (zucchetto) skullcap sitting discreetly on the crown of his head",
+        "facial_hair": "clean-shaven",
+        "expression": "wise, fearless, and deeply human gaze lit by a warm, bright, joyful smile",
+        "vestments": "traditional black Roman Catholic bishop's cassock with purple piping and sash, wearing a pectoral cross on a long chain hooked neatly onto one of the front cassock buttons",
+        "attributes": [
+          "a pectoral cross on a long chain hooked onto a front cassock button over his chest"          
+        ]
+      }
+    },
+    {
+      "id": "istvan-kaszap",
+      "name": "István Kaszap (Kasjap István)",
+      "status": "venerable",
+      "source": "https://hu.wikipedia.org/wiki/Kaszap_Istv%C3%A1n",
+      "era_and_role": "Hungarian Jesuit scholastic and novice in Szeged and Budapest, junior gymnastics champion and scout leader known for cheerful devotion before his early death at age 19, 1916–1935",
+      "features": {
+        "age_and_build": "slim, athletic, youthful young man of 19 with a clear, open face, a distinct straight nose, a firm, slightly squared chin, distinct eyebrows, and bright, attentive dark eyes",
+        "hair": "short, thick dark brown hair with no parting, combed smoothly all the way back and slightly to the side in a continuous sweep",
+        "facial_hair": "clean-shaven",
+        "expression": "radiant, devout, and youthful gaze lit by a warm, open, genuinely joyful smile",
+        "vestments": "a plain black 1930s Jesuit cassock with a buttoned front and white clerical collar band",
+        "attributes": [
+          "a gymnastics medal on a ribbon held or displayed as a nod to his achievements as a young gymnastics champion",
+          "a small prayer book or spiritual notebook"
+        ]
+      }
+    },
+    {
+      "id": "sandor-balint",
+      "name": "Sándor Bálint (Bálint Sándor)",
+      "status": "venerable",
+      "source": "https://www.mindszentyalapitvany.hu/alapitvany/alapitonk/szovegtar/valogatott-szakirodalom",
+      "era_and_role": "Hungarian folklorist and ethnographer from Szeged who documented Hungarian sacred folk traditions and devotions, 1904–1980",
+      "features": {
+        "age_and_build": "warm, medium-built man in his late fifties to sixties with a kind, scholarly face, gentle brow, and observant, friendly eyes",
+        "hair": "short grey-streaked hair combed neatly back",
+        "facial_hair": "clean-shaven",
+        "expression": "gentle, curious, and deeply sympathetic gaze with a warm, open, joyful smile",
+        "vestments": "a modest, classic mid-20th-century dark suit jacket over a light shirt and tie, or simple dark scholarly attire",
+        "attributes": [
+          "a small notebook and pencil or a traditional folk-art/devotional book held in his hands"
+        ]
+      }
     }
-
-
-
-
   ]
 }
+
