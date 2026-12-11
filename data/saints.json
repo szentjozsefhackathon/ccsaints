@@ -609,6 +609,25 @@
           "a small white dove hovering near her shoulder, a sign of the Holy Spirit"
         ]
       }
+    },
+    {
+      "id": "josephine-bakhita",
+      "name": "Saint Josephine Bakhita",
+      "status": "saint",
+      "source": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20001001_giuseppina-bakhita_en.html",
+      "era_and_role": "Sudanese-born former slave and Canossian Sister, patroness of victims of human trafficking, c. 1869–1947, canonized 2000",
+      "features": {
+        "age_and_build": "a sturdy, dignified woman in her sixties, of average build with a calm, composed bearing",
+        "hair": "head fully covered, no hair visible",
+        "facial_hair": "none",
+        "expression": "a serene, gentle closed-mouth smile and warm, steady eyes, radiating quiet peace",
+        "vestments": "a black Canossian habit with a wide black veil tied under the chin, the veil gathered into a distinctive ruffled rosette of folded fabric petals above the forehead, a crisp white collar at the neck",
+        "attributes": [
+          "has dark skin, reflecting her Sudanese origin",
+          "a small oval medal of Our Lady of Sorrows hanging around her neck on a chain, resting on her chest",
+          "holds open, broken iron chains in her hands, symbolizing her freedom from slavery"
+        ]
+      }
     }
   ]
 }
