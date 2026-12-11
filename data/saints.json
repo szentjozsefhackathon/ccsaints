@@ -43,7 +43,7 @@
         "age_and_build": "elderly small frail woman of about 80 with deep gentle wrinkles drawn as fine lines",
         "hair": "head covered by the sari, no hair visible",
         "facial_hair": "none",
-        "expression": "calm compassionate gaze",
+        "expression": "calm, warm, compassionate gaze with a gentle, caring smile",
         "vestments": "white cotton sari with three blue stripes along the border, covering her head like a veil",
         "attributes": [
           "small wooden crucifix pinned on the left shoulder",
@@ -242,7 +242,7 @@
         "age_and_build": "lean, weathered man of about 60 with a long, gaunt, deeply lined face, deep-set eyes and a distinctive, prominent, long nose with a slightly arched bridge",
         "hair": "a high, domed forehead showing below the biretta, only thin short greying hair at the sides above the ears",
         "facial_hair": "short, close-cut dark grey beard and moustache",
-        "expression": "grave, deeply contemplative gaze, serious yet kind, with quiet inner strength",
+        "expression": "thoughtful, composed gaze radiating quiet inner strength and warmth, softened by the faint trace of a kind smile",
         "vestments": "a plain, austere black Jesuit cassock with a simple narrow white collar band, and a black four-cornered biretta on his head",
         "attributes": [
           "a book held in one hand, its cover marked with a golden IHS Christogram, the Jesuit emblem"
@@ -297,7 +297,7 @@
         "expression": "kind, fatherly and serene, a gentle smile with warm, attentive eyes",
         "vestments": "a white papal cassock with a white sash and a small white skullcap (zucchetto), a plain, simple pectoral cross on a cord at the chest",
         "attributes": [
-          "his tall silver papal pastoral staff held in one hand, topped with a distinctive modern crucifix: a plain, straight, slender cross whose figure of Christ is bent sharply forward at the waist and knees, the torso and head leaning forward and down out of the plane of the cross, arms stretched wide along the crossbar, as if bowing toward the viewer"          
+          "his tall silver papal pastoral staff held in one hand, topped with a distinctive modern crucifix: a plain, straight, slender cross whose figure of Christ is bent sharply forward at the waist and knees, the torso and head leaning forward and down out of the plane of the cross, arms stretched wide along the crossbar, as if bowing toward the viewer"
         ]
       }
     },
@@ -383,10 +383,10 @@
       "era_and_role": "Righteous man of Nazareth of the house of David, betrothed husband of the Virgin Mary and guardian of Jesus, patron of the universal Church and of a happy death, 1st century",
       "features": {
         "age_and_build": "mature man of about 40, strong and broad-shouldered but gentle, with an olive-toned complexion and a calm, noble face",
-        "hair": "thick, dark brown hair, slightly wavy, neck-length, neatly combed back from the forehead",
-        "facial_hair": "a short, neat, dark brown beard with a moustache",
+        "hair": "short, practical dark brown hair cropped close above the ears and greying at the temples, parted to one side, visibly different from traditional depictions of Christ",
+        "facial_hair": "a short, neat, dark brown beard flecked with grey, trimmed close to the jaw, with a moustache",
         "expression": "quiet, humble and trusting, a gentle, kind and faithful gaze with a faint, warm smile",
-        "vestments": "a long, simple tunic in warm ochre with a dignified cream-coloured mantle draped over one shoulder, tied with a plain cord belt, simple leather sandals, clean and orderly, not the clothes of a workshop",
+        "vestments": "a long, simple tunic in warm ochre with a plain brown outer cloak clasped at one shoulder, tied with a plain cord belt, simple leather sandals, clean and orderly, not the clothes of a workshop",
         "attributes": [
           "a tall staff in one hand that has blossomed into a spray of white lilies at its top, the sign that he was chosen as Mary's husband",
           "his other hand resting on his chest"
@@ -403,7 +403,7 @@
         "age_and_build": "mature man of about 40, strong and broad-shouldered but gentle, with an olive-toned complexion and a warm, fatherly face",
         "hair": "thick, dark brown hair, slightly wavy, neck-length, neatly combed back from the forehead",
         "facial_hair": "a medium-length, soft, dark brown beard, full enough for a small child's fingers to hold, with a moustache",
-        "expression": "radiant with happiness, his whole face blossomed with joy: a wide, beaming smile showing his teeth, smile lines around bright, sparkling, laughing eyes, raised rosy cheeks, relaxed brow, a tender, proud, fatherly delight, with his loving gaze turned toward the Child",
+        "expression": "radiant with happiness, his whole face blossomed with joy: a warm, broad smile with lips gently closed, smile lines around bright, sparkling, laughing eyes, raised rosy cheeks, relaxed brow, a tender, proud, fatherly delight, with his loving gaze turned toward the Child",
         "vestments": "a long, simple tunic in warm ochre with a dignified cream-coloured mantle draped over one shoulder, tied with a plain cord belt, simple leather sandals, clean and orderly, not the clothes of a workshop",
         "attributes": [
           "the Child Jesus, a laughing boy of about two years with soft brown curls, his own golden halo marked with a cross, and a simple cream tunic, sitting on his left arm and playfully tugging at his beard with one little hand",
@@ -421,11 +421,11 @@
         "age_and_build": "a man of about 45, broad-shouldered, muscular and sturdy from years of manual work, with sun-browned, weathered skin, a rugged face with deep laugh lines and a few creases on the forehead, strong, rough, calloused hands, tired but not worn out",
         "hair": "thick, dark brown, slightly wavy hair, short, a little untidy from work, with a touch of grey at the temples",
         "facial_hair": "a short, slightly rough dark brown beard with some grey in it, and a moustache",
-        "expression": "happy and content, a warm, open, genuine smile and bright, kind eyes, the quiet joy and pride of an honest day's work",
+        "expression": "happy and content, a warm, gentle, closed-mouth smile and bright, kind eyes, the quiet joy and pride of an honest day's work",
         "vestments": "a coarse, undyed linen tunic with the sleeves rolled up above the elbows, a worn brown leather work apron over it, a plain rope belt, a few wood shavings and a little sawdust on the clothes, and simple leather sandals",
         "attributes": [
           "a wooden carpenter's hand plane held in one hand, with a long curl of fresh wood shaving hanging from it",
-          "a hand saw with a wooden handle, hung from his belt or resting on one shoulder"
+          "a hand saw tucked flat through his rope belt at the hip, wooden handle up, not held in either hand"
         ]
       }
     },
@@ -478,7 +478,7 @@
         "expression": "humble, gentle and very kind, a warm, childlike, innocent smile and soft, deep-set eyes that look right into the soul, the look of a simple village priest",
         "vestments": "a long, worn, slightly patched black cassock, a white surplice over it, small white preaching bands (two short white tabs) at the collar, and a violet confessional stole around the neck",
         "attributes": [
-          "a plain crucifix held in one hand against his chest"          
+          "a plain crucifix held in one hand against his chest"
         ]
       }
     },
