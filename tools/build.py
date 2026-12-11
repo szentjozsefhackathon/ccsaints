@@ -589,6 +589,10 @@ def main():
     with open(os.path.join(OUTPUT_DIR, ".nojekyll"), "w", encoding="utf-8"):
         pass
 
+    google_verification_file = "googled94ee23508bf15f4.html"
+    with open(os.path.join(OUTPUT_DIR, google_verification_file), "w", encoding="utf-8") as f:
+        f.write(f"google-site-verification: {google_verification_file}\n")
+
     print(f"Pages written: {pages_written}")
     print(f"Images processed: {images_processed}")
     print(f"Warnings: {len(warnings)}")
