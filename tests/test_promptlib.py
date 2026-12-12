@@ -59,7 +59,23 @@ class TestPromptlib(unittest.TestCase):
         self.assertEqual(prompt, GOLDEN)
 
     def test_negative_prompt(self):
-        self.assertEqual(promptlib.build_negative(BYZANTINE), BYZANTINE["negative"])
+        self.assertEqual(promptlib.build_negative(BYZANTINE, TERESA), BYZANTINE["negative"])
+
+    def test_venerable_gets_no_halo_override(self):
+        venerable = dict(TERESA, status="venerable")
+        prompt = promptlib.build_prompt(venerable, BYZANTINE, SHARED_RULES)
+        self.assertIn(promptlib.NO_HALO_OVERRIDE, prompt)
+
+    def test_venerable_negative_forbids_halo(self):
+        venerable = dict(TERESA, status="venerable")
+        negative = promptlib.build_negative(BYZANTINE, venerable)
+        self.assertIn("halo", negative)
+        self.assertTrue(negative.startswith(BYZANTINE["negative"]))
+
+    def test_saint_status_has_no_halo_override(self):
+        saint = dict(TERESA, status="saint")
+        prompt = promptlib.build_prompt(saint, BYZANTINE, SHARED_RULES)
+        self.assertNotIn(promptlib.NO_HALO_OVERRIDE, prompt)
 
     def test_facial_hair_none_is_skipped(self):
         text = promptlib.build_feature_text(TERESA["features"])

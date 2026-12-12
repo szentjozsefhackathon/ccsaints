@@ -1,5 +1,15 @@
 """Prompt assembly. Single source of truth for build.py and generate.py (PROJECT_PLAN.md section 6)."""
 
+# A Venerable has not been beatified, so no halo is due yet (unlike "saint" or
+# "blessed"); every collection's style_prompt bakes a halo in by default, so
+# this overrides it explicitly, and build_negative() backs it up.
+NO_HALO_OVERRIDE = (
+    "This person is a Venerable, not yet beatified: do not draw a halo, nimbus, "
+    "glow or any radiant light around the head, even where the style above "
+    "would normally include one."
+)
+NO_HALO_NEGATIVE_TERMS = "halo, nimbus, glowing ring around the head, radiant light behind the head"
+
 
 def _strip(value):
     return value.strip() if isinstance(value, str) else value
@@ -70,6 +80,10 @@ def build_prompt(saint, collection, shared_rules):
         _ensure_period(f"Pose: {pose}"),
         build_feature_text(saint.get("features", {})),
         _ensure_period(style_prompt),
+    ]
+    if saint.get("status") == "venerable":
+        paragraphs.append(NO_HALO_OVERRIDE)
+    paragraphs += [
         build_palette_sentence(collection, shared_rules),
         _ensure_period(background),
     ]
@@ -77,5 +91,8 @@ def build_prompt(saint, collection, shared_rules):
     return "\n\n".join(p for p in paragraphs if p)
 
 
-def build_negative(collection):
-    return _strip(collection["negative"])
+def build_negative(collection, saint):
+    negative = _strip(collection["negative"])
+    if saint.get("status") == "venerable":
+        return f"{negative}, {NO_HALO_NEGATIVE_TERMS}"
+    return negative

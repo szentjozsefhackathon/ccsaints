@@ -418,7 +418,7 @@ def build_prompt_text(saint, collection, shared_rules, reference_bytes):
     attach_reference = reference_bytes is not None and reference_saint_id != saint["id"]
 
     prompt_text = promptlib.build_prompt(saint, collection, shared_rules)
-    negative = promptlib.build_negative(collection)
+    negative = promptlib.build_negative(collection, saint)
 
     text = prompt_text
     if attach_reference:
@@ -636,7 +636,7 @@ def print_dry_run(collections_doc, saints_doc, pairs):
     for col_key, saint in pairs:
         collection = collections_doc["collections"][col_key]
         prompt_text = promptlib.build_prompt(saint, collection, shared_rules)
-        negative = promptlib.build_negative(collection)
+        negative = promptlib.build_negative(collection, saint)
         print(f"=== {saint['id']} / {col_key} (model: {collection['model']['name']}) ===")
         print(prompt_text)
         print(f"Avoid: {negative}")

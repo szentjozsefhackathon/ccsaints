@@ -151,8 +151,8 @@ class Site:
     def prompt_for(self, saint, collection_key):
         return promptlib.build_prompt(saint, self.collections[collection_key], self.shared_rules)
 
-    def negative_for(self, collection_key):
-        return promptlib.build_negative(self.collections[collection_key])
+    def negative_for(self, saint, collection_key):
+        return promptlib.build_negative(self.collections[collection_key], saint)
 
     def reference_info(self, collection_key):
         """The reference saint's render, if it has one, for the Add/Prompt dialog."""

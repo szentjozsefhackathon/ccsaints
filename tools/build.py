@@ -205,7 +205,7 @@ def build_saint_context(site, saint, has_webp):
     for key, col in site.collections.items():
         render = saint["renders"].get(key)
         prompt_text = site.prompt_for(saint, key)
-        negative_text = site.negative_for(key)
+        negative_text = site.negative_for(saint, key)
         if render is None:
             issue_url, omitted = pages.submit_issue_url(saint, col, prompt_text)
         else:

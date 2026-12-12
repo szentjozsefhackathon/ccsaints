@@ -1,7 +1,7 @@
 # CCSaints
 
-Free Creative Commons CC0 portraits of Catholic saints, grouped in collections
-of one consistent art style. Everything here — data, prompts and images — is
+Free Creative Commons CC0 portraits of Catholic saints, blesseds and venerables,
+grouped in collections of one consistent art style. Everything here — data, prompts and images — is
 released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/):
 public domain, no attribution required, free to use for any purpose.
 

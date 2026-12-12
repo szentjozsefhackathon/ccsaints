@@ -14,18 +14,18 @@ KEYWORDS_BASE = ["Creative Commons", "CC0", "public domain", "free", "saint port
 
 HOME_TITLE = "CCSaints – Free Creative Commons (CC0) Saint Portraits"
 HOME_DESCRIPTION = (
-    "Free Creative Commons CC0 portraits of Catholic saints, grouped in collections "
-    "of one consistent art style. Download PNG, copy the exact AI prompt, add a saint."
+    "Free Creative Commons CC0 portraits of Catholic saints, blesseds and venerables, "
+    "grouped by art style. Download PNG, copy the exact AI prompt, add one."
 )
 CONTRIBUTE_TITLE = "Contribute Free CC0 Saint Portraits – CCSaints"
 CONTRIBUTE_DESCRIPTION = (
-    "Add a missing saint portrait to CCSaints: copy the exact prompt, generate it "
-    "with the collection's model, and open a pull request. Everything is public domain."
+    "Add a missing saint, blessed or venerable portrait to CCSaints: copy the exact "
+    "prompt, generate it with the collection's model, and open a pull request. Everything is public domain."
 )
 NOT_FOUND_TITLE = "Page not found – CCSaints"
 NOT_FOUND_DESCRIPTION = (
     "This CCSaints page does not exist. Browse the free Creative Commons CC0 "
-    "collections of Catholic saint portraits from the home page."
+    "collections of Catholic saint, blessed and venerable portraits from the home page."
 )
 
 
@@ -57,13 +57,13 @@ def collection_title(short_title):
 
 def collection_description(short_title, rendered_count, total_count, model_name):
     desc = (
-        f"Free CC0 saint portraits in the {short_title} style: {rendered_count} of "
-        f"{total_count} saints, all made with {model_name}. Download the PNG and copy the exact prompt."
+        f"Free CC0 saint, blessed and venerable portraits in the {short_title} style: "
+        f"{rendered_count} of {total_count}, made with {model_name}. Download the PNG, copy the prompt."
     )
     if len(desc) <= MAX_DESC:
         return desc
     fallback = (
-        f"Free CC0 saint portraits in the {short_title} style, {rendered_count} of "
+        f"Free CC0 saint, blessed and venerable portraits in the {short_title} style, {rendered_count} of "
         f"{total_count} rendered. Public domain, no attribution needed."
     )
     if len(fallback) <= MAX_DESC:
