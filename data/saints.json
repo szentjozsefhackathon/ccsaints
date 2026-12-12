@@ -1240,6 +1240,27 @@
           "a small notebook and pencil or a traditional folk-art/devotional book held in his hands"
         ]
       }
+    },
+    {
+      "id": "mary-of-jesus-crucified",
+      "name": "Saint Mary of Jesus Crucified",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Mariam_Baouardy",
+      "era_and_role": "Palestinian Discalced Carmelite nun of the Melkite Greek Catholic Church. 1846-1878, canonized in 2015. Stigmatized",
+      "features": {
+        "age_and_build": "young Middle Eastern woman in her early 30s with a slight, delicate build, olive complexion, and dark expressive eyes",
+        "hair": "head covered by a black Carmelite veil and white wimple, no hair visible",
+        "facial_hair": "none",
+        "expression": "serene, humble, and deeply contemplative gaze, stigmatized",
+        "vestments": "dark brown Discalced Carmelite wool habit with a brown scapular, white wimple, black veil, and a white choral mantle",
+        "attributes": [
+          "wooden crucifix held in her hands",
+          "large rosary hanging from her waist",
+          "white dove symbolizing the Holy Spirit",
+          "subtle stigmata on her hands",
+          "faint scar across her throat"
+        ]
+      }
     }
   ]
 }
