@@ -1260,7 +1260,25 @@
           "subtle stigmata on her hands",
           "faint scar across her throat"
         ]
+        }
+      },
+      {
+        "id": "arsenio-da-trigolo",
+        "name": "Blessed Arsenio da Trigolo",
+        "status": "blessed",
+        "era_and_role": "Italian Capuchin Franciscan friar, priest, former Jesuit, and founder of the Sisters of Mary Most Holy Consolatrix, 1849–1909",
+        "features": {
+          "age_and_build": "lean, weathered, upright monastic man in his late fifties (around 58–60 years old), with an angular, rugged, sharply sculpted northern Italian face, prominent cheekbones, deep-set intense yet gentle dark brown eyes beneath furrowed salt-and-pepper brows, a straight prominent nose, and noticeably large, slightly protruding ears that stand out clearly beside his head",
+          "hair": "classic monastic tonsure: a tight ring of short grey-streaked dark hair around the sides and back of the head with a high, balding/shaved crown",
+          "facial_hair": "without parting in the middle a very long, dense, undivided patriarchal beard and moustache, predominantly silver-white and grey, hanging straight down in a single full, thick, slightly wavy mass well down onto his chest ",
+          "expression": "austere yet deeply peaceful, humble, resolute gaze of quiet endurance and fatherly kindness, with a subtle, gentle hint of a smile",
+          "vestments": "large, close-fitting dark brown-black cloth Capuchin zucchetto (pileolus) on the crown of his head, coarse dark-brown Capuchin Franciscan wool habit (tunic) with a long pointed hood (capuche) over the shoulders, a white knotted Franciscan rope cord (cingulum) with three knots around the waist, a large wooden Franciscan rosary hanging from the cord, and simple worn brown leather sandals on bare feet",          "attributes": [
+            "a purple confessional stole folded neatly over his forearm (symbolizing his tireless ministry as a preacher and sought-after confessor)",
+            "in his hand and not in his neck: a small blue-and-white devotional medallion or banner of Mary Most Holy Consolatrix ",
+            "a small worn pocket notebook marked with the 'IHS' monogram tucked into his white Franciscan waist cord "            
+          ]
+        }
       }
-    }
+
   ]
 }
