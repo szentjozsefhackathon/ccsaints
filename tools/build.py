@@ -354,7 +354,8 @@ def generate_social_images(site, t, warnings, cache):
                 seen.add(token)
 
     out = os.path.join(OUTPUT_DIR, og_rel(lang, "home.jpg"))
-    socialimage.render_cached(cache, f"home:{lang}", home_sources, t("og.home.line1"), t("og.home.line2"), out)
+    home_line2 = t("og.home.line2", count=len(site.saints), styles=len(site.collections))
+    socialimage.render_cached(cache, f"home:{lang}", home_sources, t("og.home.line1"), home_line2, out)
     og_paths["home"] = og_rel(lang, "home.jpg")
 
     out = os.path.join(OUTPUT_DIR, og_rel(lang, "contribute.jpg"))
