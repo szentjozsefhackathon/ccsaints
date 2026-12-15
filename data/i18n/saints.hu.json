@@ -303,6 +303,10 @@
     "thomas-aquinas": {
       "name": "Aquinói Szent Tamás",
       "era_and_role": "olasz domonkos szerzetes, teológus és filozófus, a Summa Theologiae szerzője, egyháztanító (az „angyali doktor”), kb. 1225–1274, 1323-ban avatták szentté, a diákok és a katolikus iskolák védőszentje"
+    },
+    "thomas-becket": {
+      "name": "Canterburyi Szent Tamás (Thomas Becket)",
+      "era_and_role": "Canterbury érseke és korábbi angol lordkancellár, II. Henrik lovagjai ölték meg a canterburyi székesegyházban, mert védte az egyház jogait, kb. 1119–1170, 1173-ban avatták szentté"
     }
   }
 }

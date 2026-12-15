@@ -1760,6 +1760,30 @@
           "a small white dove (the Holy Spirit) near his ear"
         ]
       }
+    },
+    {
+      "id": "thomas-becket",
+      "name": "Saint Thomas Becket",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Thomas_Becket",
+      "era_and_role": "English Archbishop of Canterbury and former Lord Chancellor, murdered in Canterbury Cathedral by knights of Henry II for defending the rights of the Church, c. 1119–1170, canonized 1173",
+      "recognition": [
+        "sword through the head",
+        "archbishop's vestments",
+        "clerical tonsure",
+        "bishop's crosier"
+      ],
+      "features": {
+        "age_and_build": "tall, slender man of about 50 with a lean, pale, refined face, high cheekbones and a long, straight, slightly aristocratic nose",
+        "hair": "short dark hair streaked with grey, with a broad clerical tonsure at the crown, bare-headed with no mitre, a sword passing horizontally through his head",
+        "facial_hair": "none, clean-shaven",
+        "expression": "calm, resolute and serene, unafraid, with a steady gaze lifted slightly upward and a faint look of quiet acceptance, a thin line of blood running down from the wound",
+        "vestments": "archbishop's vestments: a deep red chasuble with gold borders over a white alb, and a white wool pallium marked with black crosses around the shoulders",
+        "attributes": [
+          "a sword driven sideways straight through his head at temple height, horizontally from one side to the other, the blade entering at one temple and the point emerging from the other, with the hilt and the point both visible outside the head, stylised, clean and with no gore",
+          "an archbishop's crosier with a gold crook held in one hand"
+        ]
+      }
     }
   ]
 }
