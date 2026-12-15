@@ -1808,6 +1808,30 @@
           "the golden chasuble patterned with fleurs-de-lis, traditionally said to be a gift from King Saint Louis of France"
         ]
       }
+    },
+    {
+      "id": "thomas-the-apostle",
+      "name": "Saint Thomas the Apostle",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Thomas_the_Apostle",
+      "era_and_role": "One of the twelve Apostles, called Didymus (the Twin), who doubted the Resurrection until he touched the wounds of Christ and confessed 'My Lord and my God'; traditionally the apostle of India, martyred by a spear, 1st century",
+      "recognition": [
+        "builder's square",
+        "spear",
+        "dark curly beard",
+        "barefoot"
+      ],
+      "features": {
+        "age_and_build": "lean, sun-browned Galilean man of about 40 with olive skin, a strong straight nose, deep-set dark eyes and the weathered face of a traveller",
+        "hair": "thick, short, dark brown curly hair, bare-headed",
+        "facial_hair": "a full, dark, curly beard of medium length with a few grey hairs, a thin moustache",
+        "expression": "earnest, searching and slightly questioning, with a furrowed brow and a gaze that is honest and direct, softened by a faint look of humble faith",
+        "vestments": "an ochre tunic belted at the waist and a deep blue mantle draped over one shoulder, with bare, dusty feet and no sandals",
+        "attributes": [
+          "a carpenter's builder's square held in one hand, as the patron of builders, the architect of the heavenly palace in the legend of the king of India",
+          "a long wooden spear with a plain iron head held upright in the other hand, the instrument of his martyrdom, stylised and with no blood"
+        ]
+      }
     }
   ]
 }
