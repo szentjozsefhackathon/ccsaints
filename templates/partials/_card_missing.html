@@ -2,7 +2,7 @@
 {% macro card_missing(saint, collection) %}
 {% set saint_href = ("saints/" ~ saint.id ~ "/") | url %}
 {% set dialog_href = saint_href ~ "#dlg-" ~ collection.key %}
-<div class="card card--missing">
+<div class="card card--missing" data-search="{{ saint.search_text }}">
   <a class="card__placeholder" aria-hidden="true" href="{{ dialog_href }}">+</a>
   <h3><a href="{{ saint_href }}">{{ saint_name(saint) }}</a></h3>
   <a class="btn" href="{{ dialog_href }}">{{ t("card.help") }}</a>

@@ -1,0 +1,17 @@
+{#- Saint search with its own dropdown (the native <datalist> opens in browser-dependent places).
+    The box is hidden until app.js shows it, so without JavaScript there is no dead control. -#}
+{% macro search_box(grid_id, saints) %}
+<div class="search" data-search-for="{{ grid_id }}" hidden>
+  <label class="visually-hidden" for="search-{{ grid_id }}">{{ t("search.label") }}</label>
+  <input id="search-{{ grid_id }}" class="search__input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="options-{{ grid_id }}" placeholder="{{ t('search.placeholder') }}" autocomplete="off">
+  <ul class="search__options" id="options-{{ grid_id }}" role="listbox" hidden>
+    {% for saint in saints %}
+    <li role="option" id="option-{{ grid_id }}-{{ loop.index }}" aria-selected="false" data-value="{{ saint.display_name }}" data-match="{{ saint.search_text }}" hidden>{{ saint.display_name }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endmacro %}
+
+{% macro search_empty(grid_id) %}
+<p class="search__empty" id="empty-{{ grid_id }}" hidden>{{ t("search.no_results") }}</p>
+{% endmacro %}

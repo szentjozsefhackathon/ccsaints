@@ -147,6 +147,25 @@ class TestTemplates(unittest.TestCase):
         self.assert_no_unescaped_script(html, "home")
         self.assert_internal_links_use_base_path(html, "home")
 
+    def test_home_and_collection_pages_have_a_working_search_setup(self):
+        count = len(self.site.saints)
+        home_ctx = build.build_home_context(self.site, has_webp=False)
+        home_page = build.make_page("T", "D", "", [], "og/home.jpg", "alt")
+        pages_html = {"home": self.render("home.html", page=home_page, **home_ctx)}
+        key = next(iter(self.site.collections))
+        col_ctx = build.build_collection_context(self.site, key, has_webp=False, t=self.t)
+        col_page = build.make_page("T", "D", f"collections/{key}/", [], "og/x.jpg", "alt")
+        pages_html["collection"] = self.render("collection.html", page=col_page, **col_ctx)
+        for label, html in pages_html.items():
+            with self.subTest(page=label):
+                self.assertIn('data-search-for="saints-grid"', html)
+                self.assertIn('id="saints-grid"', html)
+                self.assertIn('id="empty-saints-grid"', html)
+                self.assertEqual(html.count('data-search="'), count)
+                self.assertEqual(html.count('role="option"'), count)  # one suggestion per saint
+                self.assertNotIn("<datalist", html)  # the native one opens in browser-dependent places
+                self.assert_no_unescaped_script(html, label)
+
     def test_collection_page_escapes_and_has_one_h1(self):
         for key in self.site.collections:
             ctx = build.build_collection_context(self.site, key, has_webp=False, t=self.t)
@@ -224,6 +243,12 @@ class TestHungarianVersion(unittest.TestCase):
         self.assertIn('<html lang="hu"', html)
         self.assertIn("szabad Creative Commons portréi", html)
         self.assertIn("Normál Szent", html)
+
+    def test_search_text_also_contains_the_english_name_and_id_words(self):
+        saint = self.site.saint_by_id("normal-saint")
+        self.assertIn("Normál Szent", saint["search_text"])
+        self.assertIn("Saint Normal", saint["search_text"])
+        self.assertIn("normal saint", saint["search_text"])
 
     def test_untranslated_name_is_marked_and_translated_name_is_not(self):
         def render_saint(saint_id):

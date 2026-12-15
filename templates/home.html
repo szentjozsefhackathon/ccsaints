@@ -2,6 +2,7 @@
 {% from "partials/_collection_card.html" import collection_card %}
 {% from "partials/_saint_card.html" import saint_card %}
 {% from "partials/_ai_notice.html" import ai_notice %}
+{% from "partials/_search.html" import search_box, search_empty %}
 {% block content %}
 <h1>{{ t("home.h1") }}</h1>
 <p class="intro">{{ t("home.intro") | safe }}</p>
@@ -18,12 +19,16 @@
 </section>
 
 <section id="saints-section">
-  <h2>{{ t("home.saints_h2") }}</h2>
-  <div class="grid">
+  <div class="section-head">
+    <h2>{{ t("home.saints_h2") }}</h2>
+    {{ search_box("saints-grid", saints | map(attribute="saint") | list) }}
+  </div>
+  <div class="grid" id="saints-grid">
     {% for s in saints %}
     {{ saint_card(s.saint, s.first_render, s.rendered_count, s.total_count) }}
     {% endfor %}
   </div>
+  {{ search_empty("saints-grid") }}
 </section>
 
 <section id="contribute">

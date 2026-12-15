@@ -152,11 +152,15 @@ class Site:
             values, fallback = i18n.localize_fields(
                 raw, saint_texts.get(raw["id"], {}), i18n.TRANSLATABLE_SAINT_FIELDS, self.is_default
             )
+            shown_name = display_name(values["name"], raw.get("native_name"))
+            # What the on-page search matches: the shown name, the English name and the id words.
+            search_text = " ".join(dict.fromkeys([shown_name, raw["name"], raw["id"].replace("-", " ")]))
             enriched = {
                 "id": raw["id"],
                 "name": values["name"],
                 "native_name": raw.get("native_name"),
-                "display_name": display_name(values["name"], raw.get("native_name")),
+                "display_name": shown_name,
+                "search_text": search_text,
                 "status": raw["status"],
                 "source": values.get("source"),
                 "era_and_role": values["era_and_role"],

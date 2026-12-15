@@ -6,7 +6,7 @@
 {% set webp480 = png_path | replace(".png", "-480.webp") %}
 {% set webp960 = png_path | replace(".png", "-960.webp") %}
 {% set saint_href = ("saints/" ~ saint.id ~ "/") | url %}
-<div class="card">
+<div class="card" data-search="{{ saint.search_text }}">
   {{ picture(png_path | asset, webp480 | asset, webp960 | asset, render.width, render.height, t("image.alt", name=saint.display_name, collection=collection.short_title), lazy, has_webp) }}
   <h3><a href="{{ saint_href }}">{{ saint_name(saint) }}</a></h3>
   <div class="card__actions">

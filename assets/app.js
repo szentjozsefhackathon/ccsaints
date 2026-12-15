@@ -76,6 +76,159 @@
     }
   });
 
+  // Lowercase and strip accents, so "istvan" finds "István".
+  function normalize(text) {
+    return text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+
+  var MAX_SUGGESTIONS = 8;
+
+  // Search box: filters the cards of a grid as the visitor types (every word typed must occur in the
+  // card's text) and offers a dropdown of matching names as soon as one character is typed.
+  function initSearch() {
+    var boxes = document.querySelectorAll(".search[data-search-for]");
+    Array.prototype.forEach.call(boxes, function (box) {
+      var grid = document.getElementById(box.getAttribute("data-search-for"));
+      var input = box.querySelector(".search__input");
+      var list = box.querySelector(".search__options");
+      if (!grid || !input || !list) return;
+      var empty = document.getElementById("empty-" + grid.id);
+      var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-search]"));
+      var cardIndex = cards.map(function (card) {
+        return normalize(card.getAttribute("data-search"));
+      });
+      var options = Array.prototype.slice.call(list.querySelectorAll("[role=option]"));
+      var optionIndex = options.map(function (option) {
+        return normalize(option.getAttribute("data-match"));
+      });
+      var active = -1;
+
+      function words() {
+        return normalize(input.value).split(/\s+/).filter(Boolean);
+      }
+
+      function matches(text, wanted) {
+        return wanted.every(function (word) {
+          return text.indexOf(word) !== -1;
+        });
+      }
+
+      function filterCards() {
+        var wanted = words();
+        var shown = 0;
+        cards.forEach(function (card, i) {
+          var match = matches(cardIndex[i], wanted);
+          card.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (empty) empty.hidden = shown !== 0;
+      }
+
+      function visibleOptions() {
+        return options.filter(function (option) {
+          return !option.hidden;
+        });
+      }
+
+      function clearHighlight() {
+        active = -1;
+        options.forEach(function (option) {
+          option.classList.remove("is-active");
+          option.setAttribute("aria-selected", "false");
+        });
+        input.removeAttribute("aria-activedescendant");
+      }
+
+      function highlight(next) {
+        var visible = visibleOptions();
+        if (!visible.length) return;
+        active = ((next % visible.length) + visible.length) % visible.length;
+        visible.forEach(function (option, i) {
+          var on = i === active;
+          option.classList.toggle("is-active", on);
+          option.setAttribute("aria-selected", on ? "true" : "false");
+          if (on) {
+            input.setAttribute("aria-activedescendant", option.id);
+            option.scrollIntoView({ block: "nearest" });
+          }
+        });
+      }
+
+      function closeList() {
+        list.hidden = true;
+        input.setAttribute("aria-expanded", "false");
+        clearHighlight();
+      }
+
+      // The dropdown opens only once at least one character has been typed.
+      function updateOptions() {
+        var wanted = words();
+        if (!wanted.length) {
+          closeList();
+          return;
+        }
+        var shown = 0;
+        options.forEach(function (option, i) {
+          var show = shown < MAX_SUGGESTIONS && matches(optionIndex[i], wanted);
+          option.hidden = !show;
+          if (show) shown += 1;
+        });
+        clearHighlight();
+        list.hidden = shown === 0;
+        input.setAttribute("aria-expanded", shown === 0 ? "false" : "true");
+      }
+
+      function choose(option) {
+        input.value = option.getAttribute("data-value");
+        filterCards();
+        closeList();
+      }
+
+      input.addEventListener("input", function () {
+        filterCards();
+        updateOptions();
+      });
+      input.addEventListener("search", function () {
+        filterCards();
+        updateOptions();
+      });
+      input.addEventListener("focus", updateOptions);
+      input.addEventListener("blur", closeList);
+      input.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          if (list.hidden) updateOptions();
+          highlight(active + 1);
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          if (list.hidden) updateOptions();
+          highlight(active === -1 ? -1 : active - 1);
+        } else if (event.key === "Enter") {
+          var visible = visibleOptions();
+          if (!list.hidden && active >= 0 && visible[active]) {
+            event.preventDefault();
+            choose(visible[active]);
+          }
+        } else if (event.key === "Escape" && !list.hidden) {
+          event.preventDefault();
+          closeList();
+        }
+      });
+
+      // mousedown would blur the input (and close the list) before the click lands.
+      list.addEventListener("mousedown", function (event) {
+        event.preventDefault();
+      });
+      list.addEventListener("click", function (event) {
+        var option = event.target.closest("[role=option]");
+        if (option) choose(option);
+      });
+
+      box.hidden = false;
+    });
+  }
+
   window.addEventListener("hashchange", openFromHash);
   document.addEventListener("DOMContentLoaded", openFromHash);
+  document.addEventListener("DOMContentLoaded", initSearch);
 })();

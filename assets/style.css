@@ -71,12 +71,7 @@ h3 {
   color: var(--dark-brown);
 }
 
-.intro {
-  max-width: 65ch;
-}
-
 .ai-notice {
-  max-width: 65ch;
   font-size: 0.9rem;
   font-style: italic;
   opacity: 0.75;
@@ -158,6 +153,7 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  margin-top: auto;
 }
 
 .btn {
@@ -292,6 +288,78 @@ dialog::backdrop {
 .site-footer {
   border-top: 1px solid var(--border);
   font-size: 0.9rem;
+}
+
+/* Without this, display rules such as .card { display: flex } would override the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.search {
+  position: relative;
+}
+
+/* The suggestions always open directly below the input, as wide as the input. */
+.search__options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background: #fffaf0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(58, 42, 26, 0.15);
+  max-height: 18rem;
+  overflow-y: auto;
+}
+
+.search__options li {
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+
+.search__options li:hover,
+.search__options li.is-active {
+  background: var(--cream);
+}
+
+.search__input {
+  font: inherit;
+  color: inherit;
+  min-width: 16rem;
+  max-width: 100%;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fffaf0;
+}
+
+.search__empty {
+  font-style: italic;
 }
 
 .lang-switcher {

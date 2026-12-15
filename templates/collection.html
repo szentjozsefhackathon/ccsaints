@@ -4,14 +4,18 @@
 {% from "partials/_card_missing.html" import card_missing %}
 {% from "partials/_suggest_saint.html" import suggest_saint %}
 {% from "partials/_ai_notice.html" import ai_notice %}
+{% from "partials/_search.html" import search_box, search_empty %}
 {% block breadcrumb %}{{ breadcrumb(breadcrumb_items) }}{% endblock %}
 {% block content %}
-<h1>{{ collection.title }}</h1>
+<div class="section-head">
+  <h1>{{ collection.title }}</h1>
+  {{ search_box("saints-grid", cards | map(attribute="saint") | list) }}
+</div>
 <p>{{ t("collection.intro", total=collection.total_count, title=collection.title, model=collection.model.name, rendered=collection.rendered_count) }}</p>
 {{ ai_notice() }}
 
 <h2>{{ t("collection.all_h2") }}</h2>
-<div class="grid">
+<div class="grid" id="saints-grid">
   {% for item in cards %}
     {% if item.render %}
       {{ card_render(item.saint, collection, item.lazy, has_webp) }}
@@ -20,6 +24,7 @@
     {% endif %}
   {% endfor %}
 </div>
+{{ search_empty("saints-grid") }}
 
 <div class="details-box">
   <h2>{{ t("collection.details_h2") }}</h2>
