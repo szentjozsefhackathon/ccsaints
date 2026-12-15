@@ -1708,6 +1708,32 @@
           "a small closed gold-bound book of the Gospels held in the other hand"
         ]
       }
+    },
+    {
+      "id": "thomas-more",
+      "name": "Saint Thomas More",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Thomas_More",
+      "era_and_role": "English lawyer, scholar, author of Utopia and Lord Chancellor of England, beheaded for refusing to accept Henry VIII as head of the Church, 1478–1535, canonized 1935, patron of lawyers and politicians",
+      "recognition": [
+        "gold Collar of Esses",
+        "black velvet cap",
+        "furrowed brows",
+        "grey stubble",
+        "axe"
+      ],
+      "features": {
+        "age_and_build": "man of about 49, of moderate height and sturdy build, with a lean, long, strong-boned face, pale unruddy skin, soft jowls, deep lines from the nose to the corners of the mouth, and a long, strong nose with a high, slightly convex bridge and a distinctly fleshy, rounded, slightly bulbous tip, modeled on Holbein's 1527 portrait",
+        "hair": "straight dark-brown hair cut at ear level with short sideburns, mostly covered by a black velvet cap",
+        "facial_hair": "clean-shaven with a close salt-and-pepper grey stubble on the cheeks, upper lip and chin",
+        "expression": "serious, watchful, introspective look: dark brown, rather small, deep-set eyes under heavy upper lids with soft shadows beneath, gazing intently to one side; thick dark-brown eyebrows drawn together and slightly raised at the inner ends with a vertical furrow between them; thin lips pressed firmly together, with just a hint of dry humour",
+        "vestments": "early-16th-century Tudor dress: a black satin gown with a broad dark-brown fur collar and lapels, sleeves of deep red velvet, a white linen shirt collar, a black velvet cap, and the gold Collar of Esses with a Tudor rose pendant",
+        "attributes": [
+          "the gold Collar of Esses with a Tudor rose pendant worn over his shoulders",
+          "a small folded paper held in one hand",
+          "a small headsman's axe held in the other hand"
+        ]
+      }
     }
   ]
 }
