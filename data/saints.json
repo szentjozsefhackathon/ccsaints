@@ -1784,6 +1784,30 @@
           "an archbishop's crosier with a gold crook held in one hand"
         ]
       }
+    },
+    {
+      "id": "thomas-helye",
+      "name": "Blessed Thomas Hélye",
+      "status": "blessed",
+      "source": "https://en.wikipedia.org/wiki/Thomas_H%C3%A9lye",
+      "era_and_role": "Norman priest, teacher and itinerant preacher in the dioceses of Coutances and Avranches, pilgrim to Rome and Santiago de Compostela, c. 1180–1257, cult confirmed in 1859",
+      "recognition": [
+        "gold diamond-patterned chasuble",
+        "bald crown with white side hair",
+        "short grey beard",
+        "hands joined in prayer"
+      ],
+      "features": {
+        "age_and_build": "lean man of about 60 with a long, narrow, pale face, a high smooth forehead, a long straight nose and slightly hollow cheeks",
+        "hair": "completely bald on top and across the high domed crown, with a fringe of short, soft white hair growing around the sides and over the ears down to the nape",
+        "facial_hair": "a short, neat grey goatee with a thin grey moustache, the cheeks clean-shaven",
+        "expression": "serene, humble and prayerful, with eyes lowered and closed-looking under heavy lids, thin arched brows and a quiet, recollected look",
+        "vestments": "festive Mass vestments: a rich, ornate chasuble in golden ochre silk, densely patterned all over with small diamond-shaped lozenges in red, blue and green containing gold fleurs-de-lis, with a broad gold-embroidered orphrey band crossing the chest, over a white alb whose wide white cuffs show at the wrists",
+        "attributes": [
+          "both hands joined in prayer, palms and fingers pressed together at chest height",
+          "the golden chasuble patterned with fleurs-de-lis, traditionally said to be a gift from King Saint Louis of France"
+        ]
+      }
     }
   ]
 }
