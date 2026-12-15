@@ -3,7 +3,7 @@
 
 Usage:
     python3 tools/add_saint.py                  interactive prompts
-    python3 tools/add_saint.py --from-issue FILE reads a filled propose-saint issue body
+    python3 tools/add_saint.py --from-issue FILE reads a filled propose-saint issue body (a JSON field)
 """
 
 import argparse
@@ -153,26 +153,83 @@ def field_value(sections, label, required=True):
     return value
 
 
+JSON_FIELD_LABEL = "Saint JSON"
+TOP_LEVEL_KEYS = {"id", "name", "native_name", "status", "source", "era_and_role", "recognition", "features"}
+REQUIRED_TOP_LEVEL_KEYS = ("name", "status", "source", "era_and_role", "features")
+FEATURE_KEYS = ("age_and_build", "hair", "facial_hair", "expression", "vestments", "attributes")
+MIN_ATTRIBUTES, MAX_ATTRIBUTES = 2, 4
+
+
+def _text(value, label):
+    if not isinstance(value, str) or not value.strip():
+        raise AddSaintError(f"{label} must be a non-empty text")
+    return value
+
+
+def saint_from_json_text(text):
+    """Build a saint from the JSON a contributor pasted (the shape of one saints.json entry).
+
+    Strict on purpose: unknown keys are errors, so nothing but the documented fields can
+    reach saints.json. An "id" may be given but must equal the one derived from the name.
+    """
+    fenced = re.search(r"```[a-zA-Z]*\s*\n(.*?)\n\s*```", text, re.DOTALL)
+    if fenced:
+        text = fenced.group(1)
+    try:
+        data = json.loads(text)
+    except ValueError as exc:
+        raise AddSaintError(f"the saint JSON is not valid JSON: {exc}")
+    if not isinstance(data, dict):
+        raise AddSaintError("the saint JSON must be one object")
+    unknown = sorted(set(data) - TOP_LEVEL_KEYS)
+    if unknown:
+        raise AddSaintError(f"unknown field(s): {', '.join(unknown)}")
+    for key in REQUIRED_TOP_LEVEL_KEYS:
+        if key not in data:
+            raise AddSaintError(f"missing field: {key}")
+    features = data["features"]
+    if not isinstance(features, dict):
+        raise AddSaintError("features must be an object")
+    unknown = sorted(set(features) - set(FEATURE_KEYS))
+    if unknown:
+        raise AddSaintError(f"unknown field(s) in features: {', '.join(unknown)}")
+    for key in FEATURE_KEYS:
+        if key not in features:
+            raise AddSaintError(f"missing field in features: {key}")
+    attributes = features["attributes"]
+    if (not isinstance(attributes, list) or not all(isinstance(a, str) and a.strip() for a in attributes)
+            or not MIN_ATTRIBUTES <= len(attributes) <= MAX_ATTRIBUTES):
+        raise AddSaintError(
+            f"features.attributes must be a list of {MIN_ATTRIBUTES}-{MAX_ATTRIBUTES} non-empty texts"
+        )
+    optional = {}
+    for key in ("native_name", "recognition"):
+        value = data.get(key, "")
+        if not isinstance(value, str):
+            raise AddSaintError(f"{key} must be a text")
+        optional[key] = value
+    saint = build_saint(
+        _text(data["name"], "name"),
+        _text(data["status"], "status").strip().lower(),
+        _text(data["source"], "source"),
+        _text(data["era_and_role"], "era_and_role"),
+        _text(features["age_and_build"], "features.age_and_build"),
+        _text(features["hair"], "features.hair"),
+        _text(features["facial_hair"], "features.facial_hair"),
+        _text(features["expression"], "features.expression"),
+        _text(features["vestments"], "features.vestments"),
+        [a.strip() for a in attributes],
+        native_name=optional["native_name"], recognition=optional["recognition"],
+    )
+    given_id = data.get("id", "")
+    if given_id and given_id != saint["id"]:
+        raise AddSaintError(f"id {given_id!r} does not match the id from the name: {saint['id']!r}")
+    return saint
+
+
 def saint_from_issue_body(text):
     sections = parse_issue_body(text)
-    name = field_value(sections, "Full name with the correct status word")
-    status = field_value(sections, "saint, blessed or venerable").strip().lower()
-    source = field_value(sections, "One link that supports the name and status")
-    era_and_role = field_value(sections, "Origin, role and years")
-    age_and_build = field_value(sections, "How old and how built the portrait should show the saint")
-    hair = field_value(sections, "Hair or head covering")
-    facial_hair = field_value(sections, "Beard or moustache")
-    expression = field_value(sections, "Typical expression")
-    vestments = field_value(sections, "Clothing as in the best-known portraits")
-    attributes_text = field_value(sections, "2-4 items held, worn or traditionally shown, one per line")
-    attributes = parse_attributes(attributes_text)
-    native_name = field_value(sections, "Name in the saint's own language or time, optional", required=False)
-    recognition = field_value(sections, "How to recognise the saint in a picture, optional", required=False)
-    return build_saint(
-        name, status, source, era_and_role, age_and_build, hair,
-        facial_hair, expression, vestments, attributes,
-        native_name=native_name, recognition=recognition,
-    )
+    return saint_from_json_text(field_value(sections, JSON_FIELD_LABEL))
 
 
 def prompt(label):

@@ -55,6 +55,14 @@ python3 tools/add_saint.py --from-issue body.md
 to read a filled-in issue body directly. Either way the saint is appended to
 `data/saints.json` with `"renders": {}` — no portrait yet.
 
+The issue takes one JSON object: have an AI write it in the structure of one
+`saints.json` entry, then read it through and fix the `attributes` yourself, as
+they are often too generic. `.github/workflows/saint-issue.yml` appends it to
+`data/saints.json` on a `saint/issue-<N>` branch, runs the tests and the build,
+and opens a pull request. Merging accepts it and closes the issue; closing the
+pull request rejects it and closes the issue as not planned. A bad JSON is
+answered with a comment on the issue. Editing the issue re-runs the check.
+
 **A new render (portrait):** make the image with the collection's required
 model, then either open a
 [Submit a render](../../issues/new?template=submit-render.yml) issue with the

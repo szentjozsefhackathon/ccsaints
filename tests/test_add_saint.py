@@ -12,52 +12,30 @@ import sitedata  # noqa: E402
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAINTS_PATH = os.path.join(REPO_ROOT, "data", "saints.json")
 
-SAMPLE_ISSUE_BODY = (
-    "### Full name with the correct status word\n"
-    "\n"
-    "Saint Francis of Assisi\n"
-    "\n"
-    "### saint, blessed or venerable\n"
-    "\n"
-    "saint\n"
-    "\n"
-    "### One link that supports the name and status\n"
-    "\n"
-    "https://example.org/francis-of-assisi\n"
-    "\n"
-    "### Origin, role and years\n"
-    "\n"
-    "Italian friar, founder of the Franciscans, 1181-1226\n"
-    "\n"
-    "### How old and how built the portrait should show the saint\n"
-    "\n"
-    "young slender man of about 30\n"
-    "\n"
-    "### Hair or head covering\n"
-    "\n"
-    "short dark tonsured hair\n"
-    "\n"
-    "### Beard or moustache\n"
-    "\n"
-    "none\n"
-    "\n"
-    "### Typical expression\n"
-    "\n"
-    "gentle joyful gaze\n"
-    "\n"
-    "### Clothing as in the best-known portraits\n"
-    "\n"
-    "plain brown hooded habit tied with a knotted white cord\n"
-    "\n"
-    "### 2-4 items held, worn or traditionally shown, one per line\n"
-    "\n"
-    "- small brown bird resting on one hand\n"
-    "- wooden cross held in the other hand\n"
-    "\n"
-    "### References\n"
-    "\n"
-    "_No response_\n"
-)
+SAMPLE_SAINT = {
+    "name": "Saint Francis of Assisi",
+    "status": "saint",
+    "source": "https://example.org/francis-of-assisi",
+    "era_and_role": "Italian friar, founder of the Franciscans, 1181-1226",
+    "features": {
+        "age_and_build": "young slender man of about 30",
+        "hair": "short dark tonsured hair",
+        "facial_hair": "none",
+        "expression": "gentle joyful gaze",
+        "vestments": "plain brown hooded habit tied with a knotted white cord",
+        "attributes": ["small brown bird resting on one hand", "wooden cross held in the other hand"],
+    },
+}
+
+
+def issue_body(saint=SAMPLE_SAINT, fenced=True):
+    text = json.dumps(saint, indent=2)
+    if fenced:
+        text = "```json\n" + text + "\n```"
+    return f"### Saint JSON\n\n{text}\n\n### Confirmations\n\n- [x] ok\n"
+
+
+SAMPLE_ISSUE_BODY = issue_body()
 
 
 class SlugifyTest(unittest.TestCase):
@@ -141,20 +119,57 @@ class ParseAttributesTest(unittest.TestCase):
 
 class ParseIssueBodyTest(unittest.TestCase):
     def test_windows_line_endings(self):
-        body = SAMPLE_ISSUE_BODY.replace("\n", "\r\n")
-        sections = add_saint.parse_issue_body(body)
-        self.assertEqual(sections["Full name with the correct status word"], "Saint Francis of Assisi")
-
-    def test_no_response_becomes_empty(self):
-        saint = add_saint.saint_from_issue_body(SAMPLE_ISSUE_BODY)
+        saint = add_saint.saint_from_issue_body(SAMPLE_ISSUE_BODY.replace("\n", "\r\n"))
         self.assertEqual(saint["id"], "francis-of-assisi")
 
-    def test_attributes_bullets_stripped(self):
+    def test_unfenced_json_works(self):
+        saint = add_saint.saint_from_issue_body(issue_body(fenced=False))
+        self.assertEqual(saint["name"], "Saint Francis of Assisi")
+
+    def test_attributes_kept(self):
         saint = add_saint.saint_from_issue_body(SAMPLE_ISSUE_BODY)
         self.assertEqual(
             saint["features"]["attributes"],
             ["small brown bird resting on one hand", "wooden cross held in the other hand"],
         )
+
+    def test_optional_fields_pass_through(self):
+        saint = add_saint.saint_from_json_text(json.dumps(dict(SAMPLE_SAINT, recognition="brown habit, stigmata")))
+        self.assertEqual(saint["recognition"], "brown habit, stigmata")
+
+    def bad(self, **changes):
+        data = json.loads(json.dumps(SAMPLE_SAINT))
+        for key, value in changes.items():
+            if key.startswith("f_"):
+                data["features"][key[2:]] = value
+            else:
+                data[key] = value
+        with self.assertRaises(add_saint.AddSaintError):
+            add_saint.saint_from_json_text(json.dumps(data))
+
+    def test_rejects_bad_input(self):
+        with self.assertRaises(add_saint.AddSaintError):
+            add_saint.saint_from_json_text("not json")
+        with self.assertRaises(add_saint.AddSaintError):
+            add_saint.saint_from_json_text("[1, 2]")
+        self.bad(renders={})                       # unknown key
+        self.bad(f_extra="x")                      # unknown feature key
+        self.bad(status="blessed")                 # contradicts the name
+        self.bad(source="http://example.org")      # not https
+        self.bad(id="someone-else")                # id does not match the name
+        self.bad(f_attributes=["only one"])        # too few
+        self.bad(f_attributes=["a", "b", "c", "d", "e"])  # too many
+        self.bad(f_hair="")                        # empty
+
+    def test_rejects_missing_field(self):
+        data = json.loads(json.dumps(SAMPLE_SAINT))
+        del data["features"]["hair"]
+        with self.assertRaises(add_saint.AddSaintError):
+            add_saint.saint_from_json_text(json.dumps(data))
+
+    def test_missing_json_section(self):
+        with self.assertRaises(add_saint.AddSaintError):
+            add_saint.saint_from_issue_body("### Confirmations\n\n- [x] ok\n")
 
 
 class AppendSaintTest(unittest.TestCase):

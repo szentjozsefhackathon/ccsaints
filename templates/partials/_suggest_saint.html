@@ -17,7 +17,8 @@
     </tbody>
   </table>
   <p>{{ t("suggest.rules_text") }}</p>
-  <pre class="saint-skeleton">{{ saint_skeleton_json }}</pre>
+  <p>{{ t("suggest.ai_intro") }}</p>
+  <pre class="saint-skeleton">{{ t("suggest.ai_prompt") }}{{ saint_skeleton_json }}</pre>
   <p>{{ t("suggest.id_text") | safe }}</p>
   {% else %}
   <p>{{ t("suggest.fields_label") }} {% for f in fields %}<code>{{ f.id }}</code>{% if not loop.last %}, {% endif %}{% endfor %} &mdash; <a href="{{ 'contribute/#new-saint' | url }}">{{ t("suggest.see_guide") }}</a>.</p>

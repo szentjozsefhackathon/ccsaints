@@ -5,108 +5,48 @@ labels: ["new-saint"]
 body:
   - type: markdown
     attributes:
-      value: >
-        A portrait can only be generated once the site knows what the saint looks
-        like, because every prompt is built from this description. See the field
-        help on the Contribute page (/contribute/#new-saint) for examples and
-        rules. Portraits are published without attribution — everything here is
-        public domain.
-  - type: input
-    id: name
-    attributes:
-      label: Full name with the correct status word
-      description: "Saint", "Blessed" or "Venerable" must match the Church's recognition.
-      placeholder: Saint Teresa of Calcutta
-    validations:
-      required: true
-  - type: input
-    id: native_name
-    attributes:
-      label: Name in the saint's own language or time, optional
-      description: Shown in brackets after the name. Leave empty when there is nothing to add.
-      placeholder: Mária Terézia Teodora Kalkuttai
-    validations:
-      required: false
-  - type: dropdown
-    id: status
-    attributes:
-      label: saint, blessed or venerable
-      options:
-        - saint
-        - blessed
-        - venerable
-    validations:
-      required: true
-  - type: input
-    id: source
-    attributes:
-      label: One link that supports the name and status
-      description: One https:// link (Vatican, diocesan or a reputable biography page).
-    validations:
-      required: true
-  - type: input
-    id: era_and_role
-    attributes:
-      label: Origin, role and years
-      description: One short line.
-      placeholder: Albanian-born founder of the Missionaries of Charity in Calcutta, 1910–1997
-    validations:
-      required: true
+      value: |
+        A portrait can only be generated once the site knows what the saint looks like,
+        because every prompt is built from this description. You send it as **one JSON object**.
+
+        **How to make it**
+        1. Ask an AI assistant to write the JSON for your saint in the structure shown on
+           the [Contribute page](https://szentjozsefhackathon.github.io/ccsaints/contribute/#new-saint)
+           (the fields are `name`, `status`, `source`, `era_and_role` and `features`
+           with `age_and_build`, `hair`, `facial_hair`, `expression`, `vestments`, `attributes`;
+           optional: `native_name`, `recognition`). Give it a reliable source and ask for English text
+           that describes **appearance only**, never an art style.
+        2. **Read it through and decide the attributes yourself.** AI often misses here: the
+           2-4 `attributes` must be specific to this saint (what he or she is really shown
+           holding or wearing), not generic items like "a cross" or "a halo". Check the
+           hair, beard, age and vestments against real portraits too.
+        3. Paste the JSON below. A pull request is opened automatically and the checks run;
+           a maintainer then accepts or rejects it.
+
+        Portraits are published without attribution. Everything here is public domain.
   - type: textarea
-    id: age_and_build
+    id: saint_json
     attributes:
-      label: How old and how built the portrait should show the saint
-      description: Appearance only.
+      label: Saint JSON
+      description: One JSON object, nothing else. The name must start with the status word ("Saint", "Blessed" or "Venerable") that matches the status.
+      render: json
+      placeholder: |
+        {
+          "name": "Saint Teresa of Calcutta",
+          "status": "saint",
+          "source": "https://www.vatican.va/...",
+          "era_and_role": "Albanian-born founder of the Missionaries of Charity in Calcutta, 1910-1997",
+          "features": {
+            "age_and_build": "elderly small frail woman of about 80 with deep gentle wrinkles",
+            "hair": "head covered by the sari, no hair visible",
+            "facial_hair": "none",
+            "expression": "calm, compassionate gaze",
+            "vestments": "white sari with three blue stripes along the border",
+            "attributes": ["rosary in hand", "small crucifix pinned on the left shoulder"]
+          }
+        }
     validations:
       required: true
-  - type: input
-    id: hair
-    attributes:
-      label: Hair or head covering
-    validations:
-      required: true
-  - type: input
-    id: facial_hair
-    attributes:
-      label: Beard or moustache
-      description: Write "none" when there is none.
-      placeholder: none
-    validations:
-      required: true
-  - type: input
-    id: expression
-    attributes:
-      label: Typical expression
-    validations:
-      required: true
-  - type: textarea
-    id: vestments
-    attributes:
-      label: Clothing as in the best-known portraits
-    validations:
-      required: true
-  - type: textarea
-    id: attributes
-    attributes:
-      label: 2-4 items held, worn or traditionally shown, one per line
-      description: Each line a short noun phrase.
-    validations:
-      required: true
-  - type: textarea
-    id: recognition
-    attributes:
-      label: How to recognise the saint in a picture, optional
-      description: 3-5 short items, comma separated. Leave empty to skip.
-      placeholder: white habit, blue-bordered sari, rosary in hand
-    validations:
-      required: false
-  - type: textarea
-    id: references
-    attributes:
-      label: References
-      description: Links to historical portraits or photographs that show the real appearance, so the maintainers can check. Links only; never upload images you do not own.
-    validations:
-      required: false
   - type: checkboxes
     id: confirm
     attributes:
@@ -116,5 +56,5 @@ body:
           required: true
         - label: The description is in my own words or plain facts, and I release it under CC0 1.0.
           required: true
-        - label: The source link supports the name and status.
+        - label: The source link supports the name and status, and I have checked the attributes.
           required: true

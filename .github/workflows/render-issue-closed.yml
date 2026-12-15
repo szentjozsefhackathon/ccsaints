@@ -12,7 +12,10 @@ permissions:
 
 jobs:
   close-issue:
-    if: github.event.pull_request.merged == false && startsWith(github.event.pull_request.head.ref, 'render/issue-')
+    if: >
+      github.event.pull_request.merged == false &&
+      (startsWith(github.event.pull_request.head.ref, 'render/issue-') ||
+      startsWith(github.event.pull_request.head.ref, 'saint/issue-'))
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -20,6 +23,6 @@ jobs:
     steps:
       - name: Close the issue as not planned
         run: |
-          issue="${HEAD_REF#render/issue-}"
+          issue="${HEAD_REF#*/issue-}"
           gh issue close "$issue" --repo "${{ github.repository }}" --reason "not planned" \
-            --comment "This render was not accepted, so the pull request was closed without merging."
+            --comment "This submission was not accepted, so the pull request was closed without merging."

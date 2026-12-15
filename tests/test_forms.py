@@ -30,6 +30,12 @@ def minimal_yaml_structure_check(path):
     """
     with open(path, encoding="utf-8") as f:
         lines = f.readlines()
+    # A value that starts with a quote must be one fully quoted string; GitHub drops a form
+    # with `description: "Saint", "Blessed" or ...` as invalid YAML.
+    broken_quote = re.compile(r'^\s*[\w.\-]+:\s+"(?:[^"\\]|\\.)*"\s*[^\s#]')
+    for i, line in enumerate(lines, start=1):
+        if broken_quote.match(line.rstrip("\n")):
+            raise AssertionError(f"{path}:{i}: quoted value is followed by more text: {line.strip()!r}")
     ok_line = re.compile(r"^\s*(#.*)?$|^\s*-(\s.*)?$|^\s*[\w.\-]+:(\s.*)?$")
     for i, line in enumerate(lines, start=1):
         stripped = line.rstrip("\n")
@@ -57,18 +63,21 @@ class FormStructureTest(unittest.TestCase):
 
 
 class ProposeSaintFieldsTest(unittest.TestCase):
-    def test_field_ids_match_saint_fields_plus_extras(self):
+    def test_form_is_one_json_field_plus_confirmations(self):
         ids = sitedata.issue_form_field_ids(PROPOSE_SAINT_PATH)
-        expected = [f["id"] for f in pages.SAINT_FIELDS] + ["references", "confirm"]
-        self.assertEqual(ids, expected)
+        self.assertEqual(ids, ["saint_json", "confirm"])
 
-    def test_no_contributor_field(self):
-        ids = sitedata.issue_form_field_ids(PROPOSE_SAINT_PATH)
-        self.assertNotIn("contributor", ids)
+    def test_json_field_label_matches_parser(self):
+        import add_saint
 
-    def test_status_dropdown_options(self):
-        options = sitedata.issue_form_dropdown_options(PROPOSE_SAINT_PATH, "status")
-        self.assertEqual(options, ["saint", "blessed", "venerable"])
+        with open(PROPOSE_SAINT_PATH, encoding="utf-8") as f:
+            self.assertIn(f"label: {add_saint.JSON_FIELD_LABEL}\n", f.read())
+
+    def test_json_skeleton_keys_are_known_to_the_parser(self):
+        import add_saint
+
+        for field in pages.SAINT_FIELDS:
+            self.assertIn(field["id"], add_saint.TOP_LEVEL_KEYS | set(add_saint.FEATURE_KEYS))
 
 
 class SubmitRenderFieldsTest(unittest.TestCase):

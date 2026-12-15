@@ -1,0 +1,100 @@
+name: Saint issue to pull request
+
+# A "[New saint]" issue (the propose-saint form, one JSON field) becomes a pull request that
+# appends the saint to data/saints.json. Merging closes the issue ("Closes #N"); closing the
+# PR unmerged closes it too (render-issue-closed.yml).
+
+on:
+  issues:
+    types: [opened, edited]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: Issue number to process again
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: saint-issue-${{ github.event.issue.number || inputs.issue_number }}
+  cancel-in-progress: true
+
+jobs:
+  add-saint:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, '[New saint]')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number || inputs.issue_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      # The issue body is untrusted: fetch it into a file, never put it into a shell command.
+      - name: Fetch the issue body
+        run: gh issue view "$ISSUE" --json body --jq .body > "$RUNNER_TEMP/issue.md"
+
+      - name: Append the saint to saints.json
+        id: add
+        continue-on-error: true
+        run: python3 tools/add_saint.py --from-issue "$RUNNER_TEMP/issue.md" 2> "$RUNNER_TEMP/error.txt"
+
+      - name: Tell the contributor what is wrong
+        if: steps.add.outcome == 'failure'
+        run: |
+          {
+            echo "I could not add this saint:"
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/error.txt"
+            echo '```'
+            echo
+            echo "Please edit the issue with the corrected JSON; the check runs again."
+          } > "$RUNNER_TEMP/comment.md"
+          gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
+
+      - name: Run the checks
+        if: steps.add.outcome == 'success'
+        id: checks
+        continue-on-error: true
+        run: |
+          python3 -m unittest discover -s tests 2> "$RUNNER_TEMP/checks.txt"
+          python3 tools/build.py 2>> "$RUNNER_TEMP/checks.txt"
+
+      - name: Report a failed check
+        if: steps.checks.outcome == 'failure'
+        run: |
+          {
+            echo "The saint was added, but the checks fail:"
+            echo
+            echo '```'
+            tail -n 40 "$RUNNER_TEMP/checks.txt"
+            echo '```'
+          } > "$RUNNER_TEMP/comment.md"
+          gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
+
+      - name: Open or update the pull request
+        if: steps.add.outcome == 'success' && steps.checks.outcome == 'success'
+        run: |
+          branch="saint/issue-$ISSUE"
+          name="$(jq -r '.saints[-1].name' data/saints.json)"
+          title="Add $name"
+          printf 'Adds **%s** to `data/saints.json`, submitted in #%s. The tests and the build passed.\n\n- **Merge** to accept: the saint goes live and the issue closes.\n- **Close** without merging to reject: the issue closes as not planned.\n\nCheck the attributes against real portraits before merging.\n\nCloses #%s\n' "$name" "$ISSUE" "$ISSUE" > "$RUNNER_TEMP/pr-body.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add data/saints.json
+          git commit -m "$title" -m "Submitted in #$ISSUE"
+          git push --force origin "$branch"
+          if gh pr view "$branch" --json number > /dev/null 2>&1; then
+            gh pr edit "$branch" --title "$title" --body-file "$RUNNER_TEMP/pr-body.md"
+          else
+            gh pr create --head "$branch" --base "${{ github.event.repository.default_branch }}" \
+              --title "$title" --body-file "$RUNNER_TEMP/pr-body.md" --label submission
+          fi
