@@ -1832,6 +1832,30 @@
           "a long wooden spear with a plain iron head held upright in the other hand, the instrument of his martyrdom, stylised and with no blood"
         ]
       }
+    },
+    {
+      "id": "thomas-hioji-nishi",
+      "name": "Saint Thomas Hioji Nishi",
+      "status": "saint",
+      "source": "https://www.vatican.va/content/dam/wss/news_services/liturgy/saints/ns_lit_doc_19871018_ruiz-compagni_en.html",
+      "era_and_role": "Japanese Dominican priest known as Thomas of Saint Hyacinth (Hioji Nishi Rokuzaemon), expelled from Japan in 1614, ordained in Manila, secretly returned and was martyred by hanging in the pit in Nagasaki, 1634, canonized 1987 among the Martyrs of Japan",
+      "recognition": [
+        "white Dominican habit",
+        "black cappa",
+        "clerical tonsure",
+        "rope-bound wrists"
+      ],
+      "features": {
+        "age_and_build": "slender Japanese man of about 44 with a lean, gentle, pale face, high cheekbones, narrow dark almond-shaped eyes and a smooth, slightly worn complexion",
+        "hair": "short, straight, black hair shaved at the crown in a small clerical tonsure, bare-headed",
+        "facial_hair": "none, clean-shaven, with only a faint, thin line of moustache",
+        "expression": "calm, gentle and unafraid, with lowered eyelids, a faint peaceful smile and a look of quiet inner strength after long suffering",
+        "vestments": "a white Dominican tunic and scapular with a black cappa over them, a leather belt with a rosary hanging at his side, the cloth simple, slightly worn and creased",
+        "attributes": [
+          "both wrists bound together in front of him with a coarse rope, hands held up in prayer, stylised and with no blood",
+          "a small plain wooden crucifix held between his bound hands"
+        ]
+      }
     }
   ]
 }
