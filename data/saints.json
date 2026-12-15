@@ -1658,6 +1658,31 @@
           "a green martyr's palm branch held in her other hand"
         ]
       }
+    },
+    {
+      "id": "nicholas-of-myra",
+      "name": "Saint Nicholas of Myra",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Saint_Nicholas",
+      "era_and_role": "Greek bishop of Myra in Lycia (modern Turkey), patron of children and sailors, famed for secretly giving gifts to the poor and the origin of Santa Claus, c. 270–343",
+      "recognition": [
+        "three gold balls",
+        "red bishop's cope",
+        "bishop's mitre",
+        "bishop's crosier",
+        "short white beard"
+      ],
+      "features": {
+        "age_and_build": "elderly bishop of about 70 with a kindly, rounded face, a high smooth forehead, warm rosy cheeks, and gentle dark eyes, of sturdy, slightly stout build",
+        "hair": "high bald forehead and crown with short, thin white hair only at the temples and above the ears, mostly covered by the bishop's mitre",
+        "facial_hair": "short, full, softly curled white beard with a white moustache",
+        "expression": "warm, fatherly, benevolent gaze with a gentle smile, the look of a generous gift-giver",
+        "vestments": "Latin bishop's vestments: a deep crimson-red cope with a wide gold-embroidered border over a white alb, and a tall white mitre with gold bands",
+        "attributes": [
+          "three round gold balls (purses of gold for the three poor daughters) resting on a closed book held in one hand",
+          "a bishop's crosier with a gold crook held in the other hand"
+        ]
+      }
     }
   ]
 }
