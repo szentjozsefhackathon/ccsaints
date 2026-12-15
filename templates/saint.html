@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% from "partials/_name.html" import saint_name %}
 {% from "partials/_breadcrumb.html" import breadcrumb %}
 {% from "partials/_saint_page_card.html" import saint_page_card %}
 {% from "partials/_dialog.html" import dialog %}
 {% from "partials/_ai_notice.html" import ai_notice %}
 {% block breadcrumb %}{{ breadcrumb(breadcrumb_items) }}{% endblock %}
 {% block content %}
-<h1{% if 'name' in saint.fallback %} lang="en"{% endif %}>{{ saint.display_name }}{% if saint.fallback %} <span class="fallback-badge" title="{{ t('fallback.title') }}">EN</span>{% endif %}</h1>
+<h1{% if 'name' in saint.fallback %} lang="en"{% endif %}>{{ saint_name(saint) }}{% if saint.fallback %} <span class="fallback-badge" title="{{ t('fallback.title') }}">EN</span>{% endif %}</h1>
 <p{% if 'era_and_role' in saint.fallback %} lang="en"{% endif %}>{{ t("saint.intro_one" if rendered_count == 1 else "saint.intro_other", name=saint.name, era=saint.era_and_role, count=rendered_count) }}</p>
 {{ ai_notice() }}
 {% if saint.source %}

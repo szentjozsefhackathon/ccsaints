@@ -1,4 +1,5 @@
 {% from "partials/_picture.html" import picture %}
+{% from "partials/_name.html" import saint_name %}
 {% macro card_render(saint, collection, lazy, has_webp) %}
 {% set render = saint.renders[collection.key] %}
 {% set png_path = "images/" ~ collection.key ~ "/" ~ render.file %}
@@ -7,7 +8,7 @@
 {% set saint_href = ("saints/" ~ saint.id ~ "/") | url %}
 <div class="card">
   {{ picture(png_path | asset, webp480 | asset, webp960 | asset, render.width, render.height, t("image.alt", name=saint.display_name, collection=collection.short_title), lazy, has_webp) }}
-  <h3><a href="{{ saint_href }}">{{ saint.display_name }}</a></h3>
+  <h3><a href="{{ saint_href }}">{{ saint_name(saint) }}</a></h3>
   <div class="card__actions">
     <a class="btn" href="{{ png_path | asset }}" download>{{ t("card.download") }}</a>
   </div>

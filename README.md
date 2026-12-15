@@ -20,7 +20,9 @@ the style stays consistent across saints.
 - `data/saints.json` — one object per saint: `id` (slug), `name` (with the
   correct status word — "Saint", "Blessed" or "Venerable"), `status`,
   `source` (a link supporting the name and status, when known),
-  `era_and_role`, `features` (the appearance description every prompt is
+  `era_and_role`, optional `native_name` (the name in the saint's own language,
+  shown in brackets) and optional `recognition` (a short list for recognising
+  the saint in a picture), `features` (the appearance description every prompt is
   built from) and `renders` (one entry per collection the saint already has
   a portrait in: `file` and `prompt`).
 
@@ -81,6 +83,25 @@ Run the tests with:
 ```sh
 .venv/bin/python3 -m unittest discover -s tests -v
 ```
+
+## Languages
+
+The site is built in English (the default, at `/`) and Hungarian (at `/hu/`).
+Prompts and `data/saints.json` stay English; translations live in
+`data/i18n/`:
+
+- `languages.json` — the language list; exactly one language is the default.
+- `ui.<lang>.json` — interface strings, keyed like `nav.contribute`.
+- `saints.<lang>.json` — per saint id: `name`, `era_and_role`, `recognition`
+  (and `source`). A missing entry or field falls back to English, marked with
+  `lang="en"` and an "EN" badge.
+- `collections.<lang>.json` — collection `title`, `short_title`, `description`.
+
+To add a translation, use the
+[Translate a saint](../../issues/new?template=translate-saint.yml) issue, or
+run `python3 tools/add_translation.py --from-issue body.md`. To see what is
+still missing, run `python3 tools/i18n_report.py` (CI also prints it in the
+job summary). The translation files are checked by `tests/test_i18n.py`.
 
 ## Pages are generated
 

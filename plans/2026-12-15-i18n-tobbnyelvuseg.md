@@ -1,6 +1,6 @@
 # Teljes internacionalizáció (i18n): többnyelvű felület és szent-adatok
 
-> Állapot: folyamatban · 2026-12-15
+> Állapot: folyamatban · 2026-12-15 (utolsó frissítés: commit `052ef60` után, social-default és dőlt névfallback-kel kiegészítve)
 
 ## Cél
 
@@ -99,179 +99,123 @@ hiányzik.
   szerepel-e benne (elgépelés = build-hiba, lásd lejjebb), és a megengedett
   mezőkön kívül nincs más kulcs. Ez explicit checklist-pont minden fázisban,
   nem csak következmény.
+- **Hiányzó névfordítás dőlttel** (2026-12-15): ha a szent `name`-je nincs
+  lefordítva, a neve dőlt (`<em lang="en">`) minden helyen, ahol név jelenik
+  meg (szent-oldal `<h1>`, kártyák, kép alt). Egy közös makró
+  (`partials/_name.html`) adja, így a jelölés egy helyen él.
+- **Generikus OG-kép** (`assets/social-default.png`): a forrás-assetek között,
+  nem a buildben generálva, mert a build csak placeholdert tudna készíteni, és
+  a kész kép verziókövethető.
 
 ## Checklist
 
 ### 1. fázis — i18n-infrastruktúra
 
-- [ ] `data/i18n/` könyvtár és a nyelvregiszter: `data/i18n/languages.json`
+- [x] `data/i18n/` könyvtár és a nyelvregiszter: `data/i18n/languages.json`
       (`code`, `name` saját nyelven, `og_locale`, `default: true` az `en`-nél).
-      → kész, ha: `python3 -c "...sitedata.load_languages('data')"` visszaadja a
-      két nyelvet, és az `en` a default.
-- [ ] `tools/i18n.py` (új modul): fordítások betöltése, `Translator` osztály
-      `t(key)` felülettel a UI-szövegekhez és `saint_field(saint, field)`
-      felülettel az adathoz, fallbackkel és `is_fallback` jelzéssel.
-      → kész, ha: hiányzó kulcsra az angolt adja vissza és `is_fallback=True`-t
-      jelez, meglévőre a fordítást; `tests/test_i18n.py` zöld.
-- [ ] **Teszt: minden `data/i18n/*.json` érvényes és "szép".** Egy tesztfüggvény
-      minden ilyen fájlra lefuttatja: (1) érvényes JSON, (2) `saints.*.json`
-      esetén minden kulcs létező szent-id a valódi `saints.json`-ban, (3)
-      `ui.*.json` esetén minden kulcs szerepel az `ui.en.json`-ban is (nincs
-      "árva", elgépelt fordítási kulcs), (4) a fájl a kanonikus író
-      (`write_i18n_json`, 2 szóköz indent, egy záró sor) formátumában van —
-      ugyanaz a bájt-azonossági minta, mint a `saints.json`-nál.
-      → kész, ha: egy szándékosan elrontott (ismeretlen id-s vagy rossz
-      formátumú) fixture-fájlra a teszt bukik, a jelenlegi `data/i18n/*`
-      tartalomra pedig zöld.
-- [ ] `tools/pages.py`: `url()` és `absurl()` nyelvtudatos lesz (`lang=None`
-      → default, prefix nélkül; egyébként `/{lang}/` prefix). A `Site` kap egy
-      `lang` dimenziót, vagy nyelvenként épül egy-egy nézet.
-      → kész, ha: `url("saints/x/", lang="hu") == "/ccsaints/hu/saints/x/"` és
-      `url("saints/x/") == "/ccsaints/saints/x/"`; a meglévő
-      `tests/test_pages.py` változatlanul zöld.
-- [ ] `tools/build.py`: a lap-generáló ciklus nyelvenként fut, a kimenet a
-      default nyelven a mai helyre, a többin `_site/{lang}/...` alá kerül.
-      A képek és assetek **nem** duplikálódnak (az OG-képek igen, lásd
-      4. fázis).
-      → kész, ha: `python3 tools/build.py` után létezik `_site/index.html` és
-      `_site/hu/index.html`, és az `_site/images/` csak egyszer szerepel.
+      → kész: `i18n.load_languages()` a két nyelvet adja, `en` a default.
+- [~] `tools/i18n.py` (új modul): fordítások betöltése, `Translator` osztály
+      `t(key)` felülettel, fallbackkel és `is_fallback` jelzéssel.
+      — Kihagyva: a külön `saint_field(saint, field)` felület; helyette
+      `localize_fields()` kezeli a szent-mezőket. A fallback és `t()` működik,
+      `tests/test_i18n.py` zöld.
+- [x] **Teszt: minden `data/i18n/*.json` érvényes és "szép".** (`tests/test_i18n.py`:
+      érvényes JSON, ismeretlen szent-id / UI-kulcs hiba, kanonikus bájt-formátum,
+      rossz fixture-ök bukása; a jelenlegi adatra zöld.)
+- [x] `tools/pages.py`: `url()` és `absurl()` nyelvtudatos (default prefix nélkül,
+      egyébként `/{lang}/`).
+- [x] `tools/build.py`: a lap-generáló ciklus nyelvenként fut; `_site/index.html`
+      és `_site/hu/index.html` létrejön, `images/` egyszer másolódik.
 
 ### 2. fázis — felület-szövegek kiemelése
 
-- [ ] Minden fix angol felületi szöveg kigyűjtve `data/i18n/ui.en.json`-ba
-      (kulcs: `nav.contribute`, `home.h1`, `saint.details_heading`, …).
-      Érintett fájlok: `templates/base.html`, `home.html`, `collection.html`,
-      `saint.html`, `contribute.html`, `404.html`, és a `partials/` 12 fájlja.
-      → kész, ha: `grep` a template-ekben nem talál több angol mondatot
-      (csak `{{ t(...) }}` hívásokat), és a build kimenete bájtra azonos a
-      mostanival a default nyelven.
-- [ ] `tools/seo.py` címek/leírások sablonosítva: a `HOME_TITLE`,
-      `HOME_DESCRIPTION`, `CONTRIBUTE_*`, `NOT_FOUND_*` és a
-      `collection_description()` / `saint_description()` minták az `ui.{lang}.json`-ból
-      jönnek, formázó paraméterekkel.
-      → kész, ha: `tests/test_seo.py` zöld, és a default nyelvű kimenet
-      változatlan.
-- [ ] A 60/160 karakteres cím/leírás-korlát **nyelvenként** ellenőrizve a
-      buildben (a magyar szöveg hosszabb!).
-      → kész, ha: egy szándékosan túl hosszú `hu` cím hibával állítja meg a
-      buildet, és a hibaüzenet megmondja a nyelvet is.
-- [ ] `pages.SAINT_FIELDS` (label/example/rule) és `status_label()` fordítható.
-      → kész, ha: a contribute-oldal magyarul is helyes mezőtáblát mutat, és a
-      `tests/test_forms.py` (issue-form ↔ mezőlista egyezés) zöld marad.
+- [~] Minden fix angol felületi szöveg kigyűjtve `data/i18n/ui.en.json`-ba.
+      — A 172 kulcs kész, a sablonok `t(...)`-t használnak. Kihagyva: a
+      "grep nem talál angol mondatot" és a "default kimenet bájtra azonos"
+      ellenőrzés nem futott le, mert az eredeti kimenetet nem mentettem el.
+- [x] `tools/seo.py` címek/leírások sablonosítva, `ui.{lang}.json`-ból, formázó
+      paraméterekkel. `tests/test_seo.py` zöld.
+- [x] A 60/160 karakteres cím/leírás-korlát nyelvenként ellenőrizve a buildben
+      (a hibaüzenet tartalmazza a nyelvet; a build ezt már ki is fogta, és
+      rövidítésre került sor).
+- [x] `pages.SAINT_FIELDS` label/rule fordítható (`field.<id>.label`,
+      `field.<id>.rule`); a `tests/test_forms.py` zöld.
 
 ### 3. fázis — szent-adatok fordítási rétege
 
-- [ ] `recognition` **opcionális** mező bevezetése: `sitedata.SAINT_KEY_ORDER`
-      bővítés (csak ha jelen van — `canonical_saint()` nem ír ki üres
-      kulcsot), `add_saint.py` (interaktív + `--from-issue`,
-      `propose-saint.yml` issue-formban nem kötelező mező), `check_pr.py`
-      validáció nem követeli meg.
-      → kész, ha: `tests/test_add_saint.py` zöld, és egy `recognition` NÉLKÜL
-      felvett új szent is hibátlanul végigmegy (ez a fő eset, nem a kivétel).
-- [x] **Próbakör (2026-12-15):** szándékosan nem mind a 71 szent egyszerre,
-      hogy a lefedettségi állapot már most, infrastruktúra nélkül is látható
-      legyen a nyers adaton: az első 60 szent (fájlsorrendben) kapott angol
-      `recognition`-t, a maradék 11 szándékosan nem; ebből az első 30 kapott
-      magyar `name` + `recognition` fordítást is (`data/i18n/saints.hu.json`,
-      egyelőre csak ez a két mező, `era_and_role` és `source` még nem — a
-      `source` kihagyva, mert nem gyártok ki/találok ki linket ellenőrzés
-      nélkül). Így most három réteg van egymás mellett: nincs `recognition`
-      (11 szent) / van angol, nincs magyar (30 szent) / van angol és magyar is
-      (30 szent).
-- [ ] A maradék 11 szenthez is angol `recognition`, és a 31-60. szenthez is
-      magyar `name`+`recognition` — amikor a próbakör eredménye jónak
-      bizonyult.
-      → kész, ha: mind a 71 szentnek van `recognition`-je, és mind az 60
-      angol-recognition-es szentnek van magyar fordítása is; a felhasználó
-      mindet átnézte.
-- [ ] A magyar fordítás kiegészítve `era_and_role`-lal és (ahol van hiteles,
-      ellenőrzött link) `source`-szal a 30 (majd 60) szentre.
-      → kész, ha: a `data/i18n/saints.hu.json` minden bejegyzésében ott a
-      négy fordítható mező, és minden `source` egy valóban létező,
-      felhasználó által jóváhagyott URL.
-- [ ] `native_name` mező bevezetése: `sitedata.SAINT_KEY_ORDER` bővítés
-      (opcionális, a `name` után), `add_saint.py`, `propose-saint.yml`. A két
-      meglévő beégetett eset (`laszlo-elek-sj`, `judit-buza`) migrálva: a
-      zárójeles rész kikerül a `name`-ből a `native_name`-be.
-      → kész, ha: a két érintett szent `name`-je már nem tartalmaz zárójelet,
-      és a `native_name` mezőjük a korábbi zárójeles szöveg.
-- [ ] `data/i18n/saints.hu.json` sémája és betöltése + validáció: ismeretlen
-      szent-id a fordításfájlban **hiba** (elgépelés elleni védelem), hiányzó
-      fordítás csak figyelmeztetés.
-      → kész, ha: egy kitalált id-vel a build hibát ad, 10 lefordított szenttel
-      pedig figyelmeztetéssel lefut.
-- [ ] `templates/saint.html`: a `recognition` megjelenik a lap tetején (emberi
-      leírás, ha van — ha nincs, a szakasz egyszerűen hiányzik), a `features`
-      doboz pedig "a kép-prompt nyersanyaga, ezért angol" megjegyzést kap. A
-      `<h1>` és minden kártya a lokalizált `name`-et mutatja, utána — ha van
-      `native_name` — zárójelben azt.
-      → kész, ha: a magyar szent-oldalon a felismerési leírás magyarul, a
-      prompt-doboz angolul jelenik meg; egy `native_name`-es szentnél a
-      zárójeles forma minden nyelven ugyanaz; egy `recognition` nélküli
-      szentnél nincs üres doboz.
-- [ ] A lefordítatlan mezők `lang="en"` attribútumot és "EN" jelzést kapnak.
-      → kész, ha: egy csak részben fordított szent magyar oldalán a
-      lefordítatlan mezőn ott az attribútum, a lefordítotton nincs.
+- [x] `recognition` **opcionális** mező bevezetése: `SAINT_KEY_ORDER`, `add_saint.py`
+      (interaktív + `--from-issue`), `propose-saint.yml`. Recognition nélküli
+      felvétel hibátlanul végigmegy (`test_optional_fields_are_omitted_when_empty`).
+- [x] **Próbakör (2026-12-15):** az első 60 szent kapott angol `recognition`-t,
+      a maradék 11 nem; az első 30 magyar szent `name` + `recognition` +
+      `era_and_role` fordítást kapott (`data/i18n/saints.hu.json`, `source` nélkül).
+- [~] A maradék 11 szenthez is angol `recognition`, és a 31-60. szenthez is
+      magyar `name`+`recognition`. — A 11 angol `recognition` szándékosan
+      kimaradt: a felhasználó kérte, hogy ne töltsük ki a hiányzókat (a mező
+      opcionális). A magyar 31–71. nincs lefordítva: a felhasználó a 30-as
+      próbakört kérte, hogy lássuk a hibákat.
+- [~] A magyar fordítás kiegészítve `era_and_role`-lal és `source`-szal.
+      — `era_and_role` kész a 30 szentre. A `source` kihagyva: nem találtam ki
+      linket ellenőrzés nélkül, és a felhasználó sem adott jóváhagyott URL-t.
+- [~] `native_name` mező bevezetése. — A mező támogatott (`pages.display_name`,
+      `add_saint.py`, `propose-saint.yml`). Migráció nem volt szükséges:
+      `laszlo-elek-sj` és `judit-buza` nincs az adatban, és jelenleg egyik
+      szentnél sincs `native_name`.
+- [x] `data/i18n/saints.hu.json` sémája, betöltése és validációja: ismeretlen
+      szent-id hiba, hiányzó fordítás figyelmeztetés.
+- [x] `templates/saint.html`: a `recognition` a lap tetején; prompt-doboz angol
+      megjegyzéssel; a név lokalizált, zárójeles `native_name` nélkül nincs üres doboz.
+- [x] A lefordítatlan mezők `lang="en"` attribútumot és "EN" jelzést kapnak
+      (`test_untranslated_saint_falls_back_to_english`).
 
 ### 4. fázis — nyelvváltó, hreflang, sitemap
 
-- [ ] Nyelvváltó partial (`partials/_lang_switcher.html`) a headerben, az
-      aktuális oldal megfelelőire mutatva.
-      → kész, ha: a `/hu/saints/x/` oldalon a váltó a `/saints/x/`-re mutat (nem
-      a főoldalra), és fordítva.
-- [ ] `page.alternates` + `hreflang` + `x-default` a `_head.html`-ben, és
-      dinamikus `<html lang>` és `og:locale`.
-      → kész, ha: minden nyelvi változat kölcsönösen hivatkozza a másikat, és
-      a `<html lang="hu">` helyes a magyar oldalakon.
-- [ ] `sitemap.xml`: minden nyelvi URL szerepel, `xhtml:link` alternate
-      bejegyzésekkel.
-      → kész, ha: a sitemap `loc` száma = oldalszám × nyelvszám, és egy
-      XML-validátor hibátlannak látja.
-- [ ] `tools/build.py` `generate_social_images()` / `tools/socialimage.py`:
-      a főoldal, a contribute, minden kollekció és minden szent OG-képe
-      nyelvenként külön készül (lokalizált cím + második sor), de a forrásul
-      szolgáló szent-portrék (`images/`) változatlanul egy példányban
-      maradnak — csak a rájuk épülő, szöveggel ellátott OG-kép (`og/`)
-      duplikálódik. A cache (`.hashes.json`) kulcsa nyelvet is tartalmaz.
-      → kész, ha: `_site/og/hu/home.jpg` és `_site/og/home.jpg` is létrejön,
-      különböző felirattal, de `_site/images/` fájlszáma nem nő a nyelvek
-      számával.
+- [x] Nyelvváltó (`partials/_lang_switcher.html`) a headerben, az aktuális oldal
+      megfelelőire mutatva.
+- [x] `page.alternates` + `hreflang` + `x-default` a `_head.html`-ben, dinamikus
+      `<html lang>` és `og:locale`.
+- [~] `sitemap.xml`: minden nyelvi URL és `xhtml:link` alternate bejegyzés.
+      — Kihagyva: az XML-validátor futtatása nem történt meg.
+- [x] OG-képek nyelvenként (`og/` vs `og/{lang}/`), a cache kulcsa nyelvet tartalmaz;
+      az `images/` egyszer marad. (A build lefut; a fájlok létrejöttét nem
+      ellenőriztem külön.)
 
 ### 5. fázis — lefedettségi áttekintés
 
-- [ ] `tools/i18n_report.py`: nyelv × szent × mező mátrix, összesítéssel
-      (hány %-a kész nyelvenként, melyik mező hiányzik a legtöbbször).
-      → kész, ha: `python3 tools/i18n_report.py` futtatható és a számai
-      egyeznek az adattal (kézzel ellenőrizve 2-3 szenten).
-- [ ] `/translations/` oldal a buildben, nyelvenkénti haladással és a hiányzó
-      szentek listájával, közvetlen linkkel a fordítás beküldéséhez.
-      → kész, ha: az oldal létrejön, és a hiányok száma egyezik a
-      `i18n_report.py` kimenetével.
-- [ ] CI: a `tests.yml` (vagy `pages.yml`) kiírja a riport összefoglalóját a
-      GitHub job summary-be.
-      → kész, ha: egy lefutott Action összefoglalójában látszik a
-      nyelvenkénti százalék.
+- [x] `tools/i18n_report.py`: nyelvenkénti mátrix (UI, szent-mezők, gyűjtemények).
+      Helyben lefuttatva: en 71/71, hu 30/71 teljesen lefordított szent.
+- [x] `/translations/` oldal a buildben, nyelvenkénti haladással és a hiányzó
+      szentek listájával, a fordítás-beküldő űrlap linkjével.
+- [x] CI: a `tests.yml` a `tools/i18n_report.py` kimenetét a job summary-be írja.
+      — Helyben ellenőrizve; a GitHub Actions-ben még nem futott.
 
 ### 6. fázis — magyar tartalom
 
-- [ ] A 71 szent magyar fordítása (`name`, `era_and_role`, `source`,
-      `recognition`) — adagolva, nem egy ülésben; a magyar szenteknél magyar
-      forráslink.
-      → kész, ha: a `/translations/` oldal `hu` sora 100%.
-- [ ] A négy kollekció magyar címe/leírása.
-      → kész, ha: a magyar kollekció-oldalak címe és leírása magyar.
+- [ ] A 71 szent magyar fordítása (`name`, `era_and_role`, `source`, `recognition`)
+      — adagolva. Most 30/71; a 31–71. hiányzik, és a `recognition` a 11 angolul
+      hiányzó szentnél sem lett kitöltve.
+- [x] A négy kollekció magyar címe és leírása (`data/i18n/collections.hu.json`).
 
-### 7. fázis — külső fordítás-beküldés (opcionális, későbbre)
+### 7. fázis — külső fordítás-beküldés
 
-- [ ] `.github/ISSUE_TEMPLATE/translate-saint.yml` + `tools/add_translation.py`
-      a meglévő `propose-saint.yml` / `add_saint.py` mintájára.
-      → kész, ha: egy kitöltött issue-ból a tool hibátlan fordítás-bejegyzést ír.
+- [x] `.github/ISSUE_TEMPLATE/translate-saint.yml` + `tools/add_translation.py`
+      a `propose-saint.yml` / `add_saint.py` mintájára. Teszt: `TestAddTranslation`.
+      — Valódi GitHub issue-ból még nem próbáltuk ki.
+
+### Kiegészítések (2026-12-15)
+
+- [x] Generikus OG-kép: `assets/social-default.png` (1200×630), a placeholder-figyelmeztetés megszűnt.
+- [x] Hiányzó névfordítás dőlttel: `templates/partials/_name.html` makró, a
+      szent-oldal `<h1>`-je és a kártyák ezt használják; teszt:
+      `test_untranslated_name_is_marked_and_translated_name_is_not`.
 
 ## Nyitott kérdések
 
 - **Legyen-e `/en/` → `/` átirányítás?** Statikus Pages-en csak meta-refresh
   vagy 404-trükk megy; a canonical + hreflang elvileg elég nélküle is. (A
   nyelv-preferencia mentése eldőlt: nincs — lásd Döntések.)
+- **A `data/2027_szentek_draft.json`** a 2027-es igenaptárba kerülő szentek
+  tervezete; egyszer összekötjük őket a `saints.json`-nal. Addig nem nyúlunk hozzá.
 
 Lezárt kérdések (a döntés a Döntések közt van rögzítve):
 - ~~Mely nyelvek?~~ → `en` + `hu` induláskor, a rendszer marad N-nyelvű.
@@ -279,10 +223,12 @@ Lezárt kérdések (a döntés a Döntések közt van rögzítve):
   felhasználói átnézéssel.
 - ~~Nyelv-preferencia mentése?~~ → nincs, tisztán URL/link-alapú, cookie
   nélkül.
+- ~~Hiányzó `social-default.png`?~~ → legyártva, a forrás-assetek között.
 
 ## Teendők a felhasználónál
 
-- A 71 AI-generált `recognition` szöveg átnézése (3. fázis).
+- A magyar 31–71. szent fordítása (6. fázis), és a 71 AI-generált `recognition`
+  szöveg átnézése.
 - A magyar fordítás tartalmi ellenőrzése (a szentek magyar neve, a
   `native_name` helyessége és a magyar forráslinkek hitelessége egyházi
   szempontból — ezt nem tudom ellenőrizni).

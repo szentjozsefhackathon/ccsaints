@@ -225,6 +225,16 @@ class TestHungarianVersion(unittest.TestCase):
         self.assertIn("szabad Creative Commons portréi", html)
         self.assertIn("Normál Szent", html)
 
+    def test_untranslated_name_is_marked_and_translated_name_is_not(self):
+        def render_saint(saint_id):
+            saint = self.site.saint_by_id(saint_id)
+            ctx = build.build_saint_context(self.site, saint, has_webp=False, t=self.t)
+            page = build.make_page("T", "D", f"hu/saints/{saint_id}/", [], "og/hu/x.jpg", "alt", lang="hu")
+            return self.env.get_template("saint.html").render(site=self.site_dict, page=page, **ctx)
+
+        self.assertIn('<em lang="en">', render_saint("xss-saint"))
+        self.assertNotIn('<em lang="en">', render_saint("normal-saint"))
+
     def test_untranslated_saint_falls_back_to_english(self):
         saint = self.site.saint_by_id("xss-saint")
         self.assertTrue(saint["fallback"])

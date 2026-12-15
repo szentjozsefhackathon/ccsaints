@@ -1,0 +1,1 @@
+{% macro saint_name(saint) %}{% if 'name' in saint.fallback %}<em lang="en">{{ saint.display_name }}</em>{% else %}{{ saint.display_name }}{% endif %}{% endmacro %}
