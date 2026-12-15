@@ -89,6 +89,7 @@ def make_fixture_site(tmp_root, lang="en", saint_texts=None, collection_texts=No
                 "id": "normal-saint",
                 "name": "Saint Normal",
                 "status": "saint",
+                "source": "https://example.org/normal",
                 "era_and_role": "Another test saint",
                 "features": {
                     "age_and_build": "",
@@ -259,6 +260,22 @@ class TestHungarianVersion(unittest.TestCase):
 
         self.assertIn('<em lang="en">', render_saint("xss-saint"))
         self.assertNotIn('<em lang="en">', render_saint("normal-saint"))
+
+    def test_untranslated_source_link_alone_does_not_show_the_en_badge(self):
+        """The source link is never shown as text, so only visible fields may carry the EN badge."""
+        with tempfile.TemporaryDirectory() as tmp:
+            site = make_fixture_site(
+                tmp, lang="hu",
+                saint_texts={"normal-saint": {"name": "Normál Szent", "era_and_role": "egy másik szent"}},
+            )
+            saint = site.saint_by_id("normal-saint")
+            self.assertEqual(saint["fallback"], ["source"])
+            ctx = build.build_saint_context(site, saint, has_webp=False, t=self.t)
+            page = build.make_page("T", "D", "hu/saints/normal-saint/", [], "og/hu/x.jpg", "alt", lang="hu")
+            html = self.env.get_template("saint.html").render(
+                site=pages.base_site_dict(site) | {"google_site_verification": ""}, page=page, **ctx,
+            )
+        self.assertNotIn("fallback-badge", html)
 
     def test_untranslated_saint_falls_back_to_english(self):
         saint = self.site.saint_by_id("xss-saint")

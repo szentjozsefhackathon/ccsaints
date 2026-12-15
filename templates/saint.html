@@ -6,8 +6,8 @@
 {% from "partials/_ai_notice.html" import ai_notice %}
 {% block breadcrumb %}{{ breadcrumb(breadcrumb_items) }}{% endblock %}
 {% block content %}
-<h1{% if 'name' in saint.fallback %} lang="en"{% endif %}>{{ saint_name(saint) }}{% if saint.fallback %} <span class="fallback-badge" title="{{ t('fallback.title') }}">EN</span>{% endif %}</h1>
-<p{% if 'era_and_role' in saint.fallback %} lang="en"{% endif %}>{{ t("saint.intro_one" if rendered_count == 1 else "saint.intro_other", name=saint.name, era=saint.era_and_role, count=rendered_count) }}</p>
+<h1{% if 'name' in saint.fallback %} lang="en"{% endif %}>{{ saint_name(saint) }}{% if 'name' in saint.fallback %} <span class="fallback-badge" title="{{ t('fallback.title') }}">EN</span>{% endif %}</h1>
+<p{% if 'era_and_role' in saint.fallback %} lang="en"{% endif %}>{{ t("saint.intro_one" if rendered_count == 1 else "saint.intro_other", name=saint.name, era=saint.era_and_role, count=rendered_count) }}{% if 'era_and_role' in saint.fallback %} <span class="fallback-badge" title="{{ t('fallback.title') }}">EN</span>{% endif %}</p>
 {{ ai_notice() }}
 {% if saint.source %}
 <!--<p class="source">Source: <a href="{{ saint.source }}">{{ saint.source }}</a></p>-->
@@ -16,7 +16,7 @@
 {% if saint.recognition %}
 <div class="recognition-box">
   <h2>{{ t("saint.recognition_h2") }}</h2>
-  <p{% if 'recognition' in saint.fallback %} lang="en"{% endif %}>{{ saint.recognition }}</p>
+  <p{% if 'recognition' in saint.fallback %} lang="en"{% endif %}>{{ saint.recognition }}{% if 'recognition' in saint.fallback %} <span class="fallback-badge" title="{{ t('fallback.title') }}">EN</span>{% endif %}</p>
 </div>
 {% endif %}
 
