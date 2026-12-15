@@ -62,6 +62,19 @@ image attached, or open a pull request that adds the PNG under
 `images/<collection>/<saint-id>.png` and the matching `renders` entry in
 `data/saints.json`. See `.github/pull_request_template.md` for the checklist.
 
+A submit-render issue turns into a pull request by itself
+(`.github/workflows/render-issue.yml`, `tools/render_from_issue.py`): the image
+is downloaded from the GitHub upload, a JPG is converted to PNG, the size and
+ratio are checked, and `images/<collection>/<saint-id>.png` is added or
+overwritten on a `render/issue-<N>` branch. Merging the pull request accepts the
+render and closes the issue; closing it without merging rejects the render and
+closes the issue as not planned (`render-issue-closed.yml`). If the saint is not
+in the data yet or the image is unusable, the bot comments on the issue instead.
+Editing the issue re-runs the check and updates the pull request. The repository
+setting *Settings → Actions → General → Allow GitHub Actions to create and
+approve pull requests* must be on. Pull requests opened by the bot do not start
+`pr-check.yml`; the workflow builds the site itself instead.
+
 Image rules: PNG, 3:4 portrait, at least 1024 px on the longer side, named
 `<saint-id>.png`, in the folder of its collection. Original images are never
 modified or recompressed by the build.

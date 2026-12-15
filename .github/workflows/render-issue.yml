@@ -1,0 +1,81 @@
+name: Render issue to pull request
+
+# A "[Render] ..." issue (the submit-render form) becomes a pull request that adds or
+# replaces images/<collection>/<saint-id>.png. Merging the PR closes the issue ("Closes #N");
+# closing the PR unmerged closes it too (render-issue-closed.yml).
+
+on:
+  issues:
+    types: [opened, edited]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: Issue number to process again
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: render-issue-${{ github.event.issue.number || inputs.issue_number }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, '[Render]')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number || inputs.issue_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      # The issue body is untrusted: fetch it into a file, never put it into a shell command.
+      - name: Fetch the issue body
+        run: gh issue view "$ISSUE" --json body --jq .body > "$RUNNER_TEMP/issue.md"
+
+      - name: Create the image from the issue
+        id: render
+        continue-on-error: true
+        run: >
+          python3 tools/render_from_issue.py
+          --issue-file "$RUNNER_TEMP/issue.md"
+          --issue-number "$ISSUE"
+          --pr-body-file "$RUNNER_TEMP/pr-body.md"
+          --comment-file "$RUNNER_TEMP/comment.md"
+          --title-file "$RUNNER_TEMP/title.txt"
+
+      - name: Tell the contributor what is wrong
+        if: steps.render.outcome == 'failure'
+        run: gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
+
+      - name: Build the site to check the new image
+        if: steps.render.outcome == 'success'
+        run: python3 tools/build.py
+
+      - name: Open or update the pull request
+        if: steps.render.outcome == 'success'
+        run: |
+          branch="render/issue-$ISSUE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add images
+          if git diff --cached --quiet; then
+            gh issue comment "$ISSUE" --body "This image is identical to the one already in the repository, so there is nothing to change."
+            exit 0
+          fi
+          git commit -m "$(cat "$RUNNER_TEMP/title.txt")" -m "Submitted in #$ISSUE"
+          git push --force origin "$branch"
+          if gh pr view "$branch" --json number > /dev/null 2>&1; then
+            gh pr edit "$branch" --title "$(cat "$RUNNER_TEMP/title.txt")" --body-file "$RUNNER_TEMP/pr-body.md"
+          else
+            gh pr create --head "$branch" --base "${{ github.event.repository.default_branch }}" \
+              --title "$(cat "$RUNNER_TEMP/title.txt")" --body-file "$RUNNER_TEMP/pr-body.md" --label submission
+          fi

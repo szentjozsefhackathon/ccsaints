@@ -1,0 +1,25 @@
+name: Close render issue with its pull request
+
+# Merging closes the issue by itself ("Closes #N" in the PR body). This handles the other
+# answer: a render pull request that is closed without merging rejects the submission.
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  issues: write
+
+jobs:
+  close-issue:
+    if: github.event.pull_request.merged == false && startsWith(github.event.pull_request.head.ref, 'render/issue-')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HEAD_REF: ${{ github.event.pull_request.head.ref }}
+    steps:
+      - name: Close the issue as not planned
+        run: |
+          issue="${HEAD_REF#render/issue-}"
+          gh issue close "$issue" --repo "${{ github.repository }}" --reason "not planned" \
+            --comment "This render was not accepted, so the pull request was closed without merging."
