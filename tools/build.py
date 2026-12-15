@@ -593,6 +593,7 @@ def main():
             collections_doc, saints_doc, REPO_ROOT, lang=code,
             saint_texts=i18n.load_saint_texts(DATA_DIR, code),
             collection_texts=i18n.load_collection_texts(DATA_DIR, code),
+            attribute_texts=i18n.load_attribute_texts(DATA_DIR, code),
         )
         site.languages = [{"code": l["code"], "name": l["name"]} for l in langs]
         site.og_locale = lang["og_locale"]

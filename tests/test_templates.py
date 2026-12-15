@@ -16,7 +16,7 @@ XSS_NAME = "Saint <script>alert(1)</script>"
 DATA = os.path.join(os.path.dirname(__file__), "..", "data")
 
 
-def make_fixture_site(tmp_root, lang="en", saint_texts=None, collection_texts=None):
+def make_fixture_site(tmp_root, lang="en", saint_texts=None, collection_texts=None, attribute_texts=None):
     os.makedirs(os.path.join(tmp_root, "images", "byzantine"))
     os.makedirs(os.path.join(tmp_root, "images", "cartoon"))
     write_png(os.path.join(tmp_root, "images", "byzantine", "xss-saint.png"), 300, 400)
@@ -91,6 +91,7 @@ def make_fixture_site(tmp_root, lang="en", saint_texts=None, collection_texts=No
                 "status": "saint",
                 "source": "https://example.org/normal",
                 "era_and_role": "Another test saint",
+                "recognition": ["rosary", "sunflower"],
                 "features": {
                     "age_and_build": "",
                     "hair": "",
@@ -106,6 +107,7 @@ def make_fixture_site(tmp_root, lang="en", saint_texts=None, collection_texts=No
     return pages.Site(
         collections_doc, saints_doc, tmp_root, lang=lang,
         saint_texts=saint_texts or {}, collection_texts=collection_texts or {},
+        attribute_texts=attribute_texts or {},
     )
 
 
@@ -260,6 +262,32 @@ class TestHungarianVersion(unittest.TestCase):
 
         self.assertIn('<em lang="en">', render_saint("xss-saint"))
         self.assertNotIn('<em lang="en">', render_saint("normal-saint"))
+
+    def render_normal_saint(self, lang, attribute_texts):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = make_fixture_site(tmp, lang=lang, attribute_texts=attribute_texts)
+            t = i18n.load_translator(DATA, lang)
+            saint = site.saint_by_id("normal-saint")
+            ctx = build.build_saint_context(site, saint, has_webp=False, t=t)
+            page = build.make_page("T", "D", f"{lang}/saints/normal-saint/", [], "og/x.jpg", "alt", lang=lang)
+            env = build.make_jinja_env(lang=lang, translator=t)
+            return env.get_template("saint.html").render(
+                site=pages.base_site_dict(site) | {"google_site_verification": ""}, page=page, **ctx,
+            )
+
+    def test_recognition_terms_come_from_the_shared_dictionary(self):
+        html = self.render_normal_saint("hu", {"rosary": "rózsafüzér"})
+        self.assertIn("rózsafüzér", html)
+        # The untranslated term stays English and is marked in italics; the translated one is plain.
+        box = re.search(r'<div class="recognition-box">.*?</div>', html, re.S).group(0)
+        self.assertRegex(box, r'<em lang="en" title="[^"]*">sunflower</em>')
+        self.assertNotIn(">rosary</em>", box)
+        self.assertNotIn("fallback-badge", box)  # the missing term is marked in italics, not with a badge
+
+    def test_english_page_shows_the_terms_without_marking(self):
+        html = self.render_normal_saint("en", {})
+        self.assertIn("rosary, sunflower", html)
+        self.assertNotIn("<em lang=\"en\"", html)
 
     def test_untranslated_source_link_alone_does_not_show_the_en_badge(self):
         """The source link is never shown as text, so only visible fields may carry the EN badge."""

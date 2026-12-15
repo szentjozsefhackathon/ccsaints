@@ -4,7 +4,7 @@ import json
 import os
 
 I18N_DIR = "i18n"
-TRANSLATABLE_SAINT_FIELDS = ["name", "era_and_role", "source", "recognition"]
+TRANSLATABLE_SAINT_FIELDS = ["name", "era_and_role", "source"]
 TRANSLATABLE_COLLECTION_FIELDS = ["title", "short_title", "description"]
 ALLOWED_LANG_SAINT_KEYS = set(TRANSLATABLE_SAINT_FIELDS)
 ALLOWED_LANG_COLLECTION_KEYS = set(TRANSLATABLE_COLLECTION_FIELDS)
@@ -61,6 +61,31 @@ def load_collection_texts(data_dir, lang):
     if not os.path.isfile(path):
         return {}
     return read_json(path)["collections"]
+
+
+def load_attribute_texts(data_dir, lang):
+    """The shared term dictionary of one language: {English term: translation}."""
+    path = _i18n_path(data_dir, f"attributes.{lang}.json")
+    if not os.path.isfile(path):
+        return {}
+    return read_json(path)["attributes"]
+
+
+def recognition_terms(saints_doc):
+    """Every distinct recognition term used by any saint, sorted."""
+    return sorted({term for s in saints_doc["saints"] for term in s.get("recognition", [])}, key=str.lower)
+
+
+def localize_terms(terms, translations, is_default):
+    """[{"text", "fallback"}] for a saint's recognition terms; untranslated ones keep the English text."""
+    items = []
+    for term in terms:
+        translated = translations.get(term)
+        if translated and not is_default:
+            items.append({"text": translated, "fallback": False})
+        else:
+            items.append({"text": term, "fallback": not is_default})
+    return items
 
 
 class Translator:
@@ -157,6 +182,17 @@ def validate_i18n(data_dir, saints_doc, collections_doc, langs):
         else:
             warnings.append(f"saints.{code}.json is missing: every saint falls back to {default}")
 
+        attributes_path = _i18n_path(data_dir, f"attributes.{code}.json")
+        if os.path.isfile(attributes_path):
+            known_terms = set(recognition_terms(saints_doc))
+            for term, text in load_attribute_texts(data_dir, code).items():
+                label = f"attributes.{code}.json"
+                if term not in known_terms:
+                    # Harmless leftover (e.g. a saint's term was reworded): flag it, never stop the build.
+                    warnings.append(f"{label}: '{term}' is translated but no saint uses it")
+                elif not isinstance(text, str) or not text.strip():
+                    errors.append(f"{label}: '{term}' must be a non-empty string")
+
         cols_path = _i18n_path(data_dir, f"collections.{code}.json")
         if os.path.isfile(cols_path):
             texts = load_collection_texts(data_dir, code)
@@ -171,11 +207,15 @@ def coverage(saints_doc, collections_doc, langs, data_dir):
     """One row per language: how many saints and collections have each translatable field."""
     default = default_language(langs)
     saints = saints_doc["saints"]
+    terms = recognition_terms(saints_doc)
     rows = []
     for lang in langs:
         code = lang["code"]
         is_default = code == default
         texts = {} if is_default else load_saint_texts(data_dir, code)
+        term_texts = {} if is_default else load_attribute_texts(data_dir, code)
+        missing_terms = [] if is_default else [t for t in terms if not term_texts.get(t)]
+        unused_terms = sorted(set(term_texts) - set(terms), key=str.lower)
         coll_texts = {} if is_default else load_collection_texts(data_dir, code)
         saint_fields = {}
         for field in TRANSLATABLE_SAINT_FIELDS:
@@ -201,5 +241,9 @@ def coverage(saints_doc, collections_doc, langs, data_dir):
             "collections_total": len(collections),
             "collections_translated": collections_translated,
             "missing_saints": [s["id"] for s in saints if not (is_default or s["id"] in texts)],
+            "terms_total": len(terms),
+            "terms_translated": len(terms) - len(missing_terms),
+            "missing_terms": missing_terms,
+            "unused_terms": unused_terms,
         })
     return rows

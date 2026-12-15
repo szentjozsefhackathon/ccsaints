@@ -21,8 +21,10 @@ the style stays consistent across saints.
   correct status word — "Saint", "Blessed" or "Venerable"), `status`,
   `source` (a link supporting the name and status, when known),
   `era_and_role`, optional `native_name` (the name in the saint's own language,
-  shown in brackets) and optional `recognition` (a short list for recognising
-  the saint in a picture), `features` (the appearance description every prompt is
+  shown in brackets) and optional `recognition` (a list of 2-5 short English
+  terms that identify the saint in a picture, such as `"sunflower"` or
+  `"white choir mantle"`: no positions like "in hand", and the same wording
+  wherever the same thing appears), `features` (the appearance description every prompt is
   built from) and `renders` (one entry per collection the saint already has
   a portrait in: `file` and `prompt`).
 
@@ -113,9 +115,14 @@ Prompts and `data/saints.json` stay English; translations live in
 
 - `languages.json` — the language list; exactly one language is the default.
 - `ui.<lang>.json` — interface strings, keyed like `nav.contribute`.
-- `saints.<lang>.json` — per saint id: `name`, `era_and_role`, `recognition`
-  (and `source`). A missing entry or field falls back to English, marked with
-  `lang="en"` and an "EN" badge.
+- `saints.<lang>.json` — per saint id: `name`, `era_and_role` (and `source`).
+  A missing entry or field falls back to English, marked with `lang="en"` and
+  an "EN" badge.
+- `attributes.<lang>.json` — the shared dictionary of recognition terms:
+  `{"attributes": {"<English term>": "<translation>"}}`. Each term is
+  translated once and used by every saint that has it. A missing term shows
+  the English text in italics; a translated term that no saint uses is
+  reported as a warning (build, tests and `i18n_report.py`) but never fails.
 - `collections.<lang>.json` — collection `title`, `short_title`, `description`.
 
 To add a translation, use the

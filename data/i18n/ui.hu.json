@@ -70,7 +70,7 @@
     "suggest.missing_here_after": ".",
     "suggest.send_details": "Először egy rövid leírásra van szükségünk: egy JSON-objektumra, az alábbi szerkezetben.",
     "suggest.ai_intro": "Másold ezt a promptot egy AI-asszisztensnek, és cseréld le a szögletes zárójeles nevet. Utána nézd át az eredményt, és az attribútumokat írd át magad, mert az AI gyakran túl általánosra írja őket.",
-    "suggest.ai_prompt": "Egy CCSaints-bejegyzést készítesz. Készíts egyetlen JSON-objektumot az alábbi szentről, pontosan a végén látható szerkezetben. Csak a JSON-t add vissza.\n\nSzent: [teljes név a Saint, Blessed vagy Venerable státuszszóval]\n\nSzabályok:\n- name: a státuszszóval kezdődjön, amely egyezik a status mezővel. Az Egyház saját besorolását kövesd.\n- status: pontosan egy ezek közül: saint, blessed, venerable.\n- source: egy https:// link a Vatikántól, egy egyházmegyétől vagy megbízható életrajzi oldaltól. Ne találj ki linket.\n- era_and_role: egy rövid sor: származás, szerep és évek.\n- features: csak a megjelenés, sosem a művészeti stílus. Konkrét részletek valódi, ismert festményekről.\n- attributes: 2-4 tárgy, amelyet ez a szent a legismertebb ábrázolásokon ténylegesen tart vagy visel. Legyenek ennek a szentnek sajátosak, ne általános elemek, mint egy kereszt vagy egy glória.\n- hair és facial_hair: a valódi ábrázolások szerint; ha nincs szakáll, a facial_hair legyen none.\n- Angolul írj, saját szavaiddal. A szent nem lehet élő személy.\n- native_name és recognition opcionális; csak akkor add meg, ha biztos vagy benne.\n\nSzerkezet:\n",
+    "suggest.ai_prompt": "Egy CCSaints-bejegyzést készítesz. Készíts egyetlen JSON-objektumot az alábbi szentről, pontosan a végén látható szerkezetben. Csak a JSON-t add vissza.\n\nSzent: [teljes név a Saint, Blessed vagy Venerable státuszszóval]\n\nSzabályok:\n- name: a státuszszóval kezdődjön, amely egyezik a status mezővel. Az Egyház saját besorolását kövesd.\n- status: pontosan egy ezek közül: saint, blessed, venerable.\n- source: egy https:// link a Vatikántól, egy egyházmegyétől vagy megbízható életrajzi oldaltól. Ne találj ki linket.\n- era_and_role: egy rövid sor: származás, szerep és évek.\n- features: csak a megjelenés, sosem a művészeti stílus. Konkrét részletek valódi, ismert festményekről.\n- attributes: 2-4 tárgy, amelyet ez a szent a legismertebb ábrázolásokon ténylegesen tart vagy visel. Legyenek ennek a szentnek sajátosak, ne általános elemek, mint egy kereszt vagy egy glória.\n- hair és facial_hair: a valódi ábrázolások szerint; ha nincs szakáll, a facial_hair legyen none.\n- Angolul írj, saját szavaiddal. A szent nem lehet élő személy.\n- native_name (szöveg) és recognition opcionális; csak akkor add meg, ha biztos vagy benne. A recognition 2-5 rövid angol kifejezésből álló lista arról, ami ezt a szentet első pillantásra azonosítja (például \"sunflower\", \"white choir mantle\"), helyviszony nélkül (nem \"in hand\", nem \"behind her\").\n\nSzerkezet:\n",
     "suggest.th_field": "Mező",
     "suggest.th_write": "Mit írj ide",
     "suggest.th_example": "Példa",
@@ -119,10 +119,11 @@
     "translations.col_complete": "Teljesen lefordított szentek",
     "translations.col_name": "Név",
     "translations.col_era": "Származás és szerep",
-    "translations.col_recognition": "Felismerés",
+    "translations.col_recognition": "Felismerési kifejezések",
     "translations.col_collections": "Gyűjtemények",
     "translations.default_note": "alapértelmezett",
     "translations.missing_h2": "fordítás nélküli szentek",
+    "translations.missing_terms_h2": "fordítás nélküli felismerési kifejezések",
     "translations.none_missing": "Minden le van fordítva.",
     "translations.add_button": "Fordítás hozzáadása",
     "seo.home.title": "CCSaints – Szabad Creative Commons (CC0) szentportrék",
@@ -176,6 +177,6 @@
     "field.attributes.label": "2–4 tárgy, amelyet a szent tart, visel vagy hagyományosan mutat, soronként egy",
     "field.attributes.rule": "Minden sor rövid főnévi szerkezet.",
     "field.recognition.label": "Hogyan ismerhető fel a szent a képen, opcionális",
-    "field.recognition.rule": "3–5 rövid elem, vesszővel elválasztva. Ha üresen hagyod, kimarad."
+    "field.recognition.rule": "2–5 rövid kifejezésből álló lista: csak az, ami ezt a szentet azonosítja, helyviszony nélkül (nem „a kezében”). Ha kihagyod, kimarad."
   }
 }

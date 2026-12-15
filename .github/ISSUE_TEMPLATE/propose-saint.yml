@@ -14,7 +14,8 @@ body:
            the [Contribute page](https://szentjozsefhackathon.github.io/ccsaints/contribute/#new-saint)
            (the fields are `name`, `status`, `source`, `era_and_role` and `features`
            with `age_and_build`, `hair`, `facial_hair`, `expression`, `vestments`, `attributes`;
-           optional: `native_name`, `recognition`). Give it a reliable source and ask for English text
+           optional: `native_name`, and `recognition` as a list of 2-5 short terms such as
+           "sunflower" or "white choir mantle"). Give it a reliable source and ask for English text
            that describes **appearance only**, never an art style.
         2. **Read it through and decide the attributes yourself.** AI often misses here: the
            2-4 `attributes` must be specific to this saint (what he or she is really shown

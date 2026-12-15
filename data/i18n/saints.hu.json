@@ -2,303 +2,243 @@
   "saints": {
     "laszlo-batthyany-strattmann": {
       "name": "Boldog Batthyány-Strattmann László",
-      "era_and_role": "magyar főnemes és orvos, 1870–1931",
-      "recognition": "fehér orvosi köpeny, sztetoszkóp a nyakában, faragott rózsafüzér összekulcsolt kezében"
+      "era_and_role": "magyar főnemes és orvos, 1870–1931"
     },
     "elizabeth-of-hungary": {
       "name": "Árpád-házi Szent Erzsébet",
-      "era_and_role": "Árpád-házi magyar királyi hercegnő, ferences harmadrendi, 1207–1231",
-      "recognition": "fehér fátyol kis arany korona alatt, sötétvörös palást, rózsák és kenyér a palástban"
+      "era_and_role": "Árpád-házi magyar királyi hercegnő, ferences harmadrendi, 1207–1231"
     },
     "teresa-of-calcutta": {
       "name": "Kalkuttai Szent Teréz",
-      "era_and_role": "albániai születésű, a kalkuttai Szeretet Misszionáriusainak alapítója, 1910–1997",
-      "recognition": "kék csíkos fehér szári a fején, kis feszület a vállán, rózsafüzér a derekán"
+      "era_and_role": "albániai születésű, a kalkuttai Szeretet Misszionáriusainak alapítója, 1910–1997"
     },
     "mary-mother-of-god": {
       "name": "Szűz Mária, Isten Anyja",
-      "era_and_role": "Jézus Krisztus anyja, a Theotokos, akit 431-ben az efezusi zsinat Isten Anyjának nyilvánított",
-      "recognition": "mélyvörös, arannyal szegett maforion, Gyermek Jézus a karjában, arany csillag mindkét vállán és a homlokán"
+      "era_and_role": "Jézus Krisztus anyja, a Theotokos, akit 431-ben az efezusi zsinat Isten Anyjának nyilvánított"
     },
     "basil-the-great": {
       "name": "Nagy Szent Vazul",
-      "era_and_role": "caesareai püspök, egyháztanító, a keleti szerzetesség megalapítója, kb. 329–379",
-      "recognition": "hosszú, hegyes fekete szakáll, kereszt mintás miseruha, evangéliumos könyv az egyik, áldás a másik kezében"
+      "era_and_role": "caesareai püspök, egyháztanító, a keleti szerzetesség megalapítója, kb. 329–379"
     },
     "gregory-nazianzen": {
       "name": "Nazianzoszi Szent Gergely",
-      "era_and_role": "konstantinápolyi érsek, egyháztanító, „a Teológus”, kb. 329–390",
-      "recognition": "bozontos fehér szakáll, ritkás fehér hajkoszorú, evangéliumos tekercs és püspöki pásztorbot"
+      "era_and_role": "konstantinápolyi érsek, egyháztanító, „a Teológus”, kb. 329–390"
     },
     "therese-of-lisieux": {
       "name": "Lisieux-i Szent Teréz (Kis Szent Teréz)",
-      "era_and_role": "francia kármelita apáca és egyháztanító, „a Kis Virág”, 1873–1897",
-      "recognition": "fehér fátyol, barna kármelita ruha, rózsaszín rózsacsokor, rózsákkal átfont kis feszület"
+      "era_and_role": "francia kármelita apáca és egyháztanító, „a Kis Virág”, 1873–1897"
     },
     "boldizsar-marton-father-marcell": {
       "name": "Tiszteletreméltó Marton Boldizsár (Marcell atya)",
-      "era_and_role": "magyar mezítlábas kármelita szerzetes, Mindszenty bíboros gyóntatóatyja, 1887–1966",
-      "recognition": "kerek drótkeretes szemüveg, sarutlan kármelita ruha, rózsafüzér, lelógó kis fakereszttel"
+      "era_and_role": "magyar mezítlábas kármelita szerzetes, Mindszenty bíboros gyóntatóatyja, 1887–1966"
     },
     "damien-of-molokai": {
       "name": "Molokai Szent Damján",
-      "era_and_role": "belga pap, a hawaii Molokai leprtelep misszionáriusa, 1840–1889",
-      "recognition": "kerek szemüveg, leprától megnagyobbodott orr és fül, kopott fekete reverenda, foltos szalmakalap, fapipa"
+      "era_and_role": "belga pap, a hawaii Molokai leprtelep misszionáriusa, 1840–1889"
     },
     "ladislaus-i-of-hungary": {
       "name": "Szent László király",
-      "era_and_role": "magyar király, a lovagkirály, a magyar lovagság védőszentje, 1040–1095, 1192-ben szentté avatták",
-      "recognition": "két ágra fésült szakáll, hermelinpalást páncél fölött, aranykorona, csatabárd a kezében"
+      "era_and_role": "magyar király, a lovagkirály, a magyar lovagság védőszentje, 1040–1095, 1192-ben szentté avatták"
     },
     "carlo-acutis": {
       "name": "Szent Carlo Acutis",
-      "era_and_role": "olasz tinédzser, az Eucharisztia híve, aki számítógépes tudását az eucharisztikus csodák online katalogizálására használta, 1991–2006, 2025-ben szentté avatták",
-      "recognition": "borzas sötét haj, sötétkék iskolai blézer, fából faragott rózsafüzér, kis arany szentségmutató"
+      "era_and_role": "olasz tinédzser, az Eucharisztia híve, aki számítógépes tudását az eucharisztikus csodák online katalogizálására használta, 1991–2006, 2025-ben szentté avatták"
     },
     "lorenzo-ruiz": {
       "name": "Szent Lorenzo Ruiz",
-      "era_and_role": "filippínó laikus, kalligráfus, férj és apa, az első filippínó szent, Nagaszakiban vértanúhalált halt, 1594–1637, 1987-ben szentté avatták",
-      "recognition": "fehér barong tagalog geometrikus mintás sávokkal, összekulcsolt kézre tekert rózsafüzér, zöld vértanúpálma"
+      "era_and_role": "filippínó laikus, kalligráfus, férj és apa, az első filippínó szent, Nagaszakiban vértanúhalált halt, 1594–1637, 1987-ben szentté avatták"
     },
     "francis-xavier": {
       "name": "Xavéri Szent Ferenc",
-      "era_and_role": "navarrai jezsuita misszionárius, a Jézus Társasága társalapítója, India és Japán apostola, 1506–1552, 1622-ben szentté avatták",
-      "recognition": "vékony, keskeny csíkokban hagyott szakáll, fekete jezsuita reverenda, magas gallérú fekete köpeny, mellére szorított feszület"
+      "era_and_role": "navarrai jezsuita misszionárius, a Jézus Társasága társalapítója, India és Japán apostola, 1506–1552, 1622-ben szentté avatták"
     },
     "ignatius-of-loyola": {
       "name": "Loyolai Szent Ignác",
-      "era_and_role": "baszk spanyol pap, a Jézus Társasága alapítója és első főgenerálisa, 1491–1556, 1622-ben szentté avatták",
-      "recognition": "jellegzetesen hosszú orr, rövid ősz szakáll, fekete négyszögletű biretta, arany IHS-monogramos könyv"
+      "era_and_role": "baszk spanyol pap, a Jézus Társasága alapítója és első főgenerálisa, 1491–1556, 1622-ben szentté avatták"
     },
     "philip-neri": {
       "name": "Néri Szent Fülöp",
-      "era_and_role": "firenzei pap Rómában, az Oratórium Kongregáció alapítója, az öröm és a humor szentje, 1515–1595, 1622-ben szentté avatták",
-      "recognition": "hosszú, teljes fehér szakáll, kopasz fejtető, fekete oratoriánus reverenda széles fehér gallérral, lángoló szív a kezében"
+      "era_and_role": "firenzei pap Rómában, az Oratórium Kongregáció alapítója, az öröm és a humor szentje, 1515–1595, 1622-ben szentté avatták"
     },
     "maria-magdolna-bodi": {
       "name": "Boldog Bódi Mária Magdolna",
-      "era_and_role": "magyar gyári munkás és laikus apostol, szűz és vértanú, 1921–1945, 2025-ben boldoggá avatták",
-      "recognition": "1940-es évekbeli magyar falusi ruha, kezét a biciklije kormányán nyugtatja, fehér liliom a mellén"
+      "era_and_role": "magyar gyári munkás és laikus apostol, szűz és vértanú, 1921–1945, 2025-ben boldoggá avatták"
     },
     "john-paul-ii": {
       "name": "Szent II. János Pál pápa",
-      "era_and_role": "lengyel pápa, Karol Wojtyła, 1978–2005 között pápa, a család és a fiatalok pápája, 1920–2005, 2014-ben szentté avatták",
-      "recognition": "fehér pápai reverenda és pileolus, magasan hátrahúzódó hajvonal, ezüst pásztorbot előredőlő Krisztus-alakkal"
+      "era_and_role": "lengyel pápa, Karol Wojtyła, 1978–2005 között pápa, a család és a fiatalok pápája, 1920–2005, 2014-ben szentté avatták"
     },
     "john-of-the-cross": {
       "name": "Keresztes Szent János",
-      "era_and_role": "spanyol mezítlábas kármelita szerzetes, misztikus költő és egyháztanító, Ávilai Szent Teréz társreformátora, 1542–1591, 1726-ban szentté avatták",
-      "recognition": "tonzúra, alig látható borosta, barna ruha fehér kármelita vállköpeny alatt, kis könyv tollal"
+      "era_and_role": "spanyol mezítlábas kármelita szerzetes, misztikus költő és egyháztanító, Ávilai Szent Teréz társreformátora, 1542–1591, 1726-ban szentté avatták"
     },
     "pedro-calungsod": {
       "name": "Szent Pedro Calungsod",
-      "era_and_role": "visayai filippínó tinédzser laikus katekéta és sekrestyés, jezsuita misszionárius segítője Guamon, 17 évesen vértanúhalált halt, 1654–1672, 2012-ben szentté avatták",
-      "recognition": "egyszerű fehér camisa ing, kis feszület zsinóron a mellén, sárgaréz csengő, zöld vértanúpálma"
+      "era_and_role": "visayai filippínó tinédzser laikus katekéta és sekrestyés, jezsuita misszionárius segítője Guamon, 17 évesen vértanúhalált halt, 1654–1672, 2012-ben szentté avatták"
     },
     "erasmus-of-formia": {
       "name": "Formiai Szent Erazmus",
-      "era_and_role": "olasz püspök Formiában, Diocletianus alatt vértanú, Szent Elmo néven ismert, a tengerészek védőszentje, † kb. 303",
-      "recognition": "mélyvörös, harang alakú kazula, egyszerű fehér püspöki mitra, kötéllel körbetekert fa csörlő"
+      "era_and_role": "olasz püspök Formiában, Diocletianus alatt vértanú, Szent Elmo néven ismert, a tengerészek védőszentje, † kb. 303"
     },
     "mary-star-of-the-sea": {
       "name": "Szűz Mária, a Tenger Csillaga",
-      "era_and_role": "Jézus Krisztus anyja, az ősi Stella Maris címen tisztelve, a tengerészek, hajósok és halászok védőszentje",
-      "recognition": "tengerkék palást, mezítláb a hullámokon állva, fénylő nyolcágú csillag a feje fölött, kis fahajó a kezében"
+      "era_and_role": "Jézus Krisztus anyja, az ősi Stella Maris címen tisztelve, a tengerészek, hajósok és halászok védőszentje"
     },
     "joseph-spouse-of-mary": {
       "name": "Szent József, Szűz Mária jegyese",
-      "era_and_role": "názáreti igaz férfi, Dávid házából, Szűz Mária jegyese és Jézus nevelőapja, az egyetemes Egyház és a jó halál védőszentje, 1. század",
-      "recognition": "okker tunika barna köpennyel, rövidre nyírt, őszülő szakáll, liliomot hajtó magas bot"
+      "era_and_role": "názáreti igaz férfi, Dávid házából, Szűz Mária jegyese és Jézus nevelőapja, az egyetemes Egyház és a jó halál védőszentje, 1. század"
     },
     "joseph-with-the-child-jesus": {
       "name": "Szent József a gyermek Jézussal",
-      "era_and_role": "názáreti igaz férfi, a gyermek Jézus gyöngéd nevelőapja, az Egyház és az apák védőszentje, 1. század",
-      "recognition": "okker tunika krémszínű köpennyel, közepes hosszúságú szakáll, a karján ülő Gyermek Jézus a szakállát húzogatja"
+      "era_and_role": "názáreti igaz férfi, a gyermek Jézus gyöngéd nevelőapja, az Egyház és az apák védőszentje, 1. század"
     },
     "joseph-the-worker": {
       "name": "Munkás Szent József",
-      "era_and_role": "názáreti ács, Mária férje és Jézus nevelőapja, a munkások és a becsületes munka védőszentje, 1. század",
-      "recognition": "nyers vászon munkásruha bőrkötény fölött, forgács a ruháján, fa gyalu, öve mögé dugott fűrész"
+      "era_and_role": "názáreti ács, Mária férje és Jézus nevelőapja, a munkások és a becsületes munka védőszentje, 1. század"
     },
     "brendan-the-navigator": {
       "name": "Hajós Szent Brendán",
-      "era_and_role": "ír szerzetes, clonferti apát, a Boldogok Szigetére tett legendás tengeri út hőse, a tengerészek és hajósok védőszentje, kb. 484–kb. 577",
-      "recognition": "kelta tonzúra hosszú fehér hajjal hátul, hosszú fehér szakáll, barna csuklyás köpeny, kis bőrcsónak a kezében"
+      "era_and_role": "ír szerzetes, clonferti apát, a Boldogok Szigetére tett legendás tengeri út hőse, a tengerészek és hajósok védőszentje, kb. 484–kb. 577"
     },
     "kinga-of-poland": {
       "name": "Szent Kinga",
-      "era_and_role": "magyar királyi hercegnő, IV. Béla lánya, lengyel nagyhercegné, később klarissza apáca és apátnő, a sóbányászok védőszentje, 13. század, 1999-ben szentté avatták",
-      "recognition": "szegényes klarissza ruha, kis arany hercegi koronácska a fátylán, durva sótömb arany gyűrűvel benne"
+      "era_and_role": "magyar királyi hercegnő, IV. Béla lánya, lengyel nagyhercegné, később klarissza apáca és apátnő, a sóbányászok védőszentje, 13. század, 1999-ben szentté avatták"
     },
     "john-vianney": {
       "name": "Vianney Szent János",
-      "era_and_role": "francia plébános Ars faluban, a Curé d'Ars, fáradhatatlan gyóntató, a plébánosok védőszentje, 1786–1859, 1925-ben szentté avatták",
-      "recognition": "vállig érő, hullámos fehér haj, böjttől beesett, sovány arc, kopott fekete reverenda, lila gyóntatóstóla"
+      "era_and_role": "francia plébános Ars faluban, a Curé d'Ars, fáradhatatlan gyóntató, a plébánosok védőszentje, 1786–1859, 1925-ben szentté avatták"
     },
     "mary-patroness-of-hungary": {
       "name": "Szűz Mária, Magyarok Nagyasszonya",
-      "era_and_role": "Jézus Krisztus anyja, a magyarok Nagyasszonya, Patrona Hungariae, akinek Szent István felajánlotta országát és koronáját",
-      "recognition": "Magyar Szent Korona a fején, aranyhímzéses vörös koronázási palást, Gyermek Jézus az egyik, jogar a másik karján"
+      "era_and_role": "Jézus Krisztus anyja, a magyarok Nagyasszonya, Patrona Hungariae, akinek Szent István felajánlotta országát és koronáját"
     },
     "ceferino-gimenez-malla": {
       "name": "Giménez Malla Boldog Ceferino",
-      "era_and_role": "spanyol cigány (roma) laikus, lókereskedő és katekéta, „El Pelé”, békeszerző és vértanú, az első boldoggá avatott roma, 1861–1936, 1997-ben boldoggá avatták",
-      "recognition": "sűrű ősz bajusz, 1930-as évekbeli sötét öltöny piros övvel, széles karimájú fekete kalap, rózsafüzér"
+      "era_and_role": "spanyol cigány (roma) laikus, lókereskedő és katekéta, „El Pelé”, békeszerző és vértanú, az első boldoggá avatott roma, 1861–1936, 1997-ben boldoggá avatták"
     },
     "teresa-benedicta-of-the-cross-edith-stein": {
       "name": "Keresztről Nevezett Szent Terézia Benedikta (Edith Stein)",
-      "era_and_role": "német–zsidó származású filozófus és kármelita apáca, Auschwitzban vértanúhalált halt, Európa társvédőszentje, 1891–1942",
-      "recognition": "barna kármelita ruha, sárga Dávid-csillag a mellén, hatalmas fakereszt öleli körül hátulról"
+      "era_and_role": "német–zsidó származású filozófus és kármelita apáca, Auschwitzban vértanúhalált halt, Európa társvédőszentje, 1891–1942"
     },
     "charles-de-foucauld": {
       "name": "Szent Charles de Foucauld",
-      "era_and_role": "francia pap, remete és misszionárius a szaharai tuaregek között, 1858–1916, 2022-ben szentté avatták",
-      "recognition": "egyszerű fehér sivatagi köntös széles fekete övvel, kis hegyes szakáll, vörös szívkereszt a mellén"
+      "era_and_role": "francia pap, remete és misszionárius a szaharai tuaregek között, 1858–1916, 2022-ben szentté avatták"
     },
     "bernadette-soubirous": {
       "name": "Lourdes-i Szent Bernadett",
-      "era_and_role": "francia látnok, a lourdes-i Mária-jelenések tanúja, a neversi Szeretet Nővérek tagja, 1844–1879, 1933-ban szentté avatták",
-      "recognition": "csíkos kendő és parasztruha szőtt vállkendővel, rózsafüzér két kézben emelve, kis égő gyertya"
+      "era_and_role": "francia látnok, a lourdes-i Mária-jelenések tanúja, a neversi Szeretet Nővérek tagja, 1844–1879, 1933-ban szentté avatták"
     },
     "sara-salkahazi": {
       "name": "Boldog Salkaházi Sára",
-      "era_and_role": "magyar újságíró, a Szociális Testvérek Társaságának nővére és vértanú, zsidók bújtatásáért 1944-ben megölték, 2006-ban boldoggá avatták",
-      "recognition": "kerek drótkeretes szemüveg, egyszerű szürke ruha fehér gallérral, ovális érem galambbal láncon"
+      "era_and_role": "magyar újságíró, a Szociális Testvérek Társaságának nővére és vértanú, zsidók bújtatásáért 1944-ben megölték, 2006-ban boldoggá avatták"
     },
     "teresa-of-avila": {
       "name": "Ávilai Szent Teréz",
-      "era_and_role": "spanyol kármelita apáca, misztikus, író és reformer, a mezítlábas kármeliták alapítója, egyháztanító, 1515–1582, 1622-ben szentté avatták",
-      "recognition": "barna kármelita ruha fehér kórus-köpennyel, könyv és toll, fehér galamb a válla közelében, hatalmas napraforgó a háta mögött"
+      "era_and_role": "spanyol kármelita apáca, misztikus, író és reformer, a mezítlábas kármeliták alapítója, egyháztanító, 1515–1582, 1622-ben szentté avatták"
     },
     "josephine-bakhita": {
       "name": "Szent Josephine Bakhita",
-      "era_and_role": "szudáni születésű egykori rabszolga és kanosszai nővér, az emberkereskedelem áldozatainak védőszentje, kb. 1869–1947, 2000-ben szentté avatták",
-      "recognition": "sötét bőr, fekete kanosszai ruha rüschös rozettás fátyollal, összetört vaslánc a kezében"
+      "era_and_role": "szudáni születésű egykori rabszolga és kanosszai nővér, az emberkereskedelem áldozatainak védőszentje, kb. 1869–1947, 2000-ben szentté avatták"
     },
     "elizabeth-ann-seton": {
       "name": "Szent Elizabeth Ann Seton",
-      "era_and_role": "amerikai születésű özvegy, öt gyermek anyja és katolikus hitre tért, a Szent József Jótékony Nővérek alapítója, az amerikai katolikus iskolarendszer megalapítója, 1774–1821, 1975-ben szentté avatták",
-      "recognition": "fekete redőzött sapka fátyol helyett, egyszerű fekete özvegyi ruha köpennyel, könyv a kezében, gyermekek a közelében"
+      "era_and_role": "amerikai születésű özvegy, öt gyermek anyja és katolikus hitre tért, a Szent József Jótékony Nővérek alapítója, az amerikai katolikus iskolarendszer megalapítója, 1774–1821, 1975-ben szentté avatták"
     },
     "benedetta-bianchi-porro": {
       "name": "Boldog Benedetta Bianchi Porro",
-      "era_and_role": "olasz laikus és orvostanhallgató, akit ritka, progresszív idegbetegség (von Recklinghausen-kór) bénított meg, 1936–1964, 2019-ben boldoggá avatták",
-      "recognition": "1950-es évekbeli sötét kardigán fehér blúz fölött, gyöngyös fülbevaló, nyitott orvosi tankönyv, egyszerű fa mankó"
+      "era_and_role": "olasz laikus és orvostanhallgató, akit ritka, progresszív idegbetegség (von Recklinghausen-kór) bénított meg, 1936–1964, 2019-ben boldoggá avatták"
     },
     "angela-salawa": {
       "name": "Boldog Salawa Angéla",
-      "era_and_role": "lengyel cseléd, aki az első világháború alatt krakkói önkéntes ápolónő lett, harmadrendi ferences és a háztartási alkalmazottak védőszentje, 1881–1922, 1991-ben boldoggá avatták",
-      "recognition": "sötétzöld blúz magas állógallérral, nagy fehér horgolt kendő, rózsafüzér összekulcsolt kézben"
+      "era_and_role": "lengyel cseléd, aki az első világháború alatt krakkói önkéntes ápolónő lett, harmadrendi ferences és a háztartási alkalmazottak védőszentje, 1881–1922, 1991-ben boldoggá avatták"
     },
     "hedwig-of-poland": {
       "name": "Lengyelországi Szent Hedvig (Jadwiga)",
-      "era_and_role": "magyar születésű anjou hercegnő, koronázott lengyel király, a krakkói egyetem teológiai karának alapítója, 1373–1399, 1997-ben szentté avatták",
-      "recognition": "magas gótikus aranykorona, kék hermelinszegélyű palást arany liliomokkal, egyszerű fa gömb és jogar"
+      "era_and_role": "magyar születésű anjou hercegnő, koronázott lengyel király, a krakkói egyetem teológiai karának alapítója, 1373–1399, 1997-ben szentté avatták"
     },
     "hedwig-of-silesia": {
       "name": "Sziléziai Szent Hedvig",
-      "era_and_role": "sziléziai és nagy-lengyelországi hercegnő, ciszterci szerzetesek pártfogója és aszkéta, 1174–1243, 1267-ben szentté avatták",
-      "recognition": "szürkésbarna ciszterci ruha, mezítláb, egy pár bőrcipő az egyik kezében, kis kőtemplom-modell a másik karján"
+      "era_and_role": "sziléziai és nagy-lengyelországi hercegnő, ciszterci szerzetesek pártfogója és aszkéta, 1174–1243, 1267-ben szentté avatták"
     },
     "stephen-i-of-hungary": {
       "name": "Szent István király",
-      "era_and_role": "Magyarország első keresztény királya és az állam megalapítója, 975–1038, 1083-ban szentté avatták",
-      "recognition": "Magyar Szent Korona ferdén álló kereszttel, aranyhímzéses koronázási palást, kettős keresztes aranygömb az egyik, jogar a másik kezében"
+      "era_and_role": "Magyarország első keresztény királya és az állam megalapítója, 975–1038, 1083-ban szentté avatták"
     },
     "emeric-of-hungary": {
       "name": "Szent Imre herceg",
-      "era_and_role": "Árpád-házi koronaherceg, Szent István fia, az ifjúság védőszentje, kb. 1007–1031, 1083-ban szentté avatták",
-      "recognition": "nyitott arany hercegi korona, hermelinbélelt karmazsin köpeny kék tunika fölött, fehér Madonna-liliomok magas szára a kezében"
+      "era_and_role": "Árpád-házi koronaherceg, Szent István fia, az ifjúság védőszentje, kb. 1007–1031, 1083-ban szentté avatták"
     },
     "margaret-of-hungary": {
-      "name": "Magyarországi Szent Margit",
-      "era_and_role": "Árpád-házi királyi hercegnő és dominikánus apáca a Nyúlszigeten, 1242–1270, 1943-ban szentté avatták",
-      "recognition": "fehér dominikánus ruha fekete köpennyel és fátyollal, kis arany korona a fátylán, fehér liliomcsokor"
+      "name": "Árpád-házi Szent Margit",
+      "era_and_role": "Árpád-házi királyi hercegnő és dominikánus apáca a Nyúlszigeten, 1242–1270, 1943-ban szentté avatták"
     },
     "irene-of-hungary": {
       "name": "Magyarországi Szent Piroska (Irén)",
-      "era_and_role": "Árpád-házi királyi hercegnő, Szent László lánya, bizánci császárné és szerzetesi alapító, 1088–1134",
-      "recognition": "két vastag vöröses-szőke fonat keretezi az arcát, lila-arany bizánci ruha ékköves gallérral, magas arany bizánci korona"
+      "era_and_role": "Árpád-házi királyi hercegnő, Szent László lánya, bizánci császárné és szerzetesi alapító, 1088–1134"
     },
     "margaret-of-scotland": {
       "name": "Skóciai Szent Margit",
-      "era_and_role": "magyar származású angolszász hercegnő, a magyar királyi udvarban nevelkedett, Skócia királynéja, 1045–1093, 1250-ben szentté avatták",
-      "recognition": "egyszerű arany korona fehér fátyol felett, karmazsin köpeny kelta kapoccsal, kivilágított evangéliumoskönyv nyitva a kezében"
+      "era_and_role": "magyar származású angolszász hercegnő, a magyar királyi udvarban nevelkedett, Skócia királynéja, 1045–1093, 1250-ben szentté avatták"
     },
     "gerard-of-csanad": {
       "name": "Csanádi Szent Gellért",
-      "era_and_role": "velencei benedek-rendi szerzetes, Szent Imre nevelője, a csanádi első püspök és Magyarország protomártírja, kb. 977–1046, 1083-ban szentté avatták",
-      "recognition": "hosszú, lobogó ezüstfehér szakáll a mellkasig, vörös-arany román stílusú püspöki miseruha és mitra, kézirat a kezében"
+      "era_and_role": "velencei benedek-rendi szerzetes, Szent Imre nevelője, a csanádi első püspök és Magyarország protomártírja, kb. 977–1046, 1083-ban szentté avatták"
     },
     "adalbert-of-prague": {
       "name": "Prágai Szent Adalbert",
-      "era_and_role": "cseh misszionárius püspök, aki megerősítette Szent István keresztségét, Magyarország, Lengyelország és Csehország társvédőszentje, kb. 956–997, 999-ben szentté avatták",
-      "recognition": "fekete keresztekkel díszített fehér pallium, karmazsin-arany miseruha, püspöki mitra, keresztbe tett lándzsák és evezőlapát a pásztorbot mellett"
+      "era_and_role": "cseh misszionárius püspök, aki megerősítette Szent István keresztségét, Magyarország, Lengyelország és Csehország társvédőszentje, kb. 956–997, 999-ben szentté avatták"
     },
     "maurus-of-pecs": {
       "name": "Pécsi Szent Mór",
-      "era_and_role": "első magyar származású benedek-rendi szerzetes, pannonhalmi apát és pécsi püspök, a legkorábbi magyar szentlegendák írója, kb. 1000–kb. 1075, 1970-ben szentté avatták",
-      "recognition": "egyszerű fekete benedek-rendi szerzetesi ruha és csuklya, ezüstszürke szakáll, pergamentekercs és toll, egyszerű fa pásztorbot"
+      "era_and_role": "első magyar származású benedek-rendi szerzetes, pannonhalmi apát és pécsi püspök, a legkorábbi magyar szentlegendák írója, kb. 1000–kb. 1075, 1970-ben szentté avatták"
     },
     "zoerard-andrew": {
       "name": "Szent Zoerard-András",
-      "era_and_role": "lengyel születésű benedek-rendi remete a Magyar Királyságban (Zobor és Nyitra), szélsőséges aszkézisáról ismert, kb. 980–kb. 1010, 1083-ban szentté avatták",
-      "recognition": "durva szövésű remetetunika kötélövvel, mezítláb, nehéz vasláncú bűnbánati öv a derekán, kis fakereszt"
+      "era_and_role": "lengyel születésű benedek-rendi remete a Magyar Királyságban (Zobor és Nyitra), szélsőséges aszkézisáról ismert, kb. 980–kb. 1010, 1083-ban szentté avatták"
     },
     "benedict-of-skalka": {
       "name": "Skalkai Szent Benedek",
-      "era_and_role": "Szent Zoerard-András tanítványa, benedek-rendi remete és vértanú a trencséni Skalka-hegyen, † kb. 1012, 1083-ban szentté avatták",
-      "recognition": "sötétbarna benedek-rendi remeteruha vállra eresztett csuklyával, mezítláb, zöld vértanúpálma, kis fakereszt és durva kötél"
+      "era_and_role": "Szent Zoerard-András tanítványa, benedek-rendi remete és vértanú a trencséni Skalka-hegyen, † kb. 1012, 1083-ban szentté avatták"
     },
     "mark-krizin": {
       "name": "Szent Križin Márk (Kőrösi Márk)",
-      "era_and_role": "horvát–magyar egyházmegyei pap, Esztergom kanonokja, a kassai vértanúk egyike, 1589–1619, 1995-ben szentté avatták",
-      "recognition": "fekete 17. századi reverenda csipkés szegélyű miseinggel és fekete birettával, kis aranyozott pyxis vagy kehely"
+      "era_and_role": "horvát–magyar egyházmegyei pap, Esztergom kanonokja, a kassai vértanúk egyike, 1589–1619, 1995-ben szentté avatták"
     },
     "stephen-pongracz": {
       "name": "Szent Pongrácz István",
-      "era_and_role": "erdélyi születésű magyar jezsuita pap, a kassai vértanúk egyike, 1582–1619, 1995-ben szentté avatták",
-      "recognition": "felfelé kunkorodó 17. századi bajusz kis pehelyszakállal, egyszerű fekete jezsuita reverenda és köpeny, kis sárgaréz feszület"
+      "era_and_role": "erdélyi születésű magyar jezsuita pap, a kassai vértanúk egyike, 1582–1619, 1995-ben szentté avatták"
     },
     "melchior-grodziecki": {
       "name": "Szent Grodziecki Menyhért",
-      "era_and_role": "sziléziai–lengyel jezsuita pap, aki Magyarországon szolgált, a kassai vértanúk egyike, 1584–1619, 1995-ben szentté avatták",
-      "recognition": "gondosan ápolt világosbarna bajusz és rövid, tömör szakáll, fekete 17. századi jezsuita reverenda fehér miseinggel, zöld vértanúpálma"
+      "era_and_role": "sziléziai–lengyel jezsuita pap, aki Magyarországon szolgált, a kassai vértanúk egyike, 1584–1619, 1995-ben szentté avatták"
     },
     "gisela-of-hungary": {
       "name": "Boldog Gizella",
-      "era_and_role": "bajor hercegnő, I. István felesége, az első megkoronázott magyar királyné, benedek-rendi pártfogó, kb. 980–kb. 1059, 1975-ben boldoggá avatták",
-      "recognition": "a magyar koronázási palástot idéző aranyhímzéses királyi köpeny, arany korona a fátyla felett, kis kőtemplom-modell"
+      "era_and_role": "bajor hercegnő, I. István felesége, az első megkoronázott magyar királyné, benedek-rendi pártfogó, kb. 980–kb. 1059, 1975-ben boldoggá avatták"
     },
     "eusebius-of-esztergom": {
       "name": "Boldog Esztergomi Özséb",
-      "era_and_role": "esztergomi kanonok és a pilisi Szent Pál Remete Rend (pálosok) magyar alapítója, kb. 1200–1270",
-      "recognition": "fehér pálos remeteruha és skapuláré fehér csuklyával, puha ezüstfehér szakáll, egyszerű fa remetebot és kereszt"
+      "era_and_role": "esztergomi kanonok és a pilisi Szent Pál Remete Rend (pálosok) magyar alapítója, kb. 1200–1270"
     },
     "helen-of-hungary": {
       "name": "Magyarországi Boldog Ilona",
-      "era_and_role": "13. századi magyar dominikánus priorissza Veszprémben, Szent Margit lelki tanítója, † kb. 1270",
-      "recognition": "fehér dominikánus ruha és skapuláré fekete köpeny és fátyol alatt, nyitott imakönyv vagy zsoltároskönyv a kezében"
+      "era_and_role": "13. századi magyar dominikánus priorissza Veszprémben, Szent Margit lelki tanítója, † kb. 1270"
     },
     "jolenta-of-poland": {
       "name": "Boldog Jolán (Árpád-házi Jolán)",
-      "era_and_role": "Árpád-házi királyi hercegnő, IV. Béla lánya, nagy-lengyelországi hercegnő és klarissza apáca, 1235–1298, 1827-ben boldoggá avatták",
-      "recognition": "barna klarissza ruha fehér övvel, kis arany hercegi korona a fátylán, kenyér és kis ezüstpohár"
+      "era_and_role": "Árpád-házi királyi hercegnő, IV. Béla lánya, nagy-lengyelországi hercegnő és klarissza apáca, 1235–1298, 1827-ben boldoggá avatták"
     },
     "maurice-csak": {
       "name": "Boldog Csák Móric",
-      "era_and_role": "magyar nemes, aki dominikánus laikus testvérként élt Pannonhalmán és Győrben, alázatáról és imádságáról ismert, kb. 1270–1336, 1902-ben boldoggá avatták",
-      "recognition": "egyszerű fehér dominikánus tunika és skapuláré fekete köpennyel, egyszerű szerzetesi tonzúra, fa rózsafüzér a kezében"
+      "era_and_role": "magyar nemes, aki dominikánus laikus testvérként élt Pannonhalmán és Győrben, alázatáról és imádságáról ismert, kb. 1270–1336, 1902-ben boldoggá avatták"
     },
     "vilmos-apor": {
       "name": "Boldog Apor Vilmos",
-      "era_and_role": "magyar nemes, győri püspök, aki 1945-ben vértanúhalált halt, miközben nőket és gyermekeket védett, 1892–1945, 1997-ben boldoggá avatták",
-      "recognition": "kis lila pileolus, fekete püspöki reverenda lila szegéllyel, arany mellkereszt, a győri székesegyház sziluettje a háttérben"
+      "era_and_role": "magyar nemes, győri püspök, aki 1945-ben vértanúhalált halt, miközben nőket és gyermekeket védett, 1892–1945, 1997-ben boldoggá avatták"
     },
     "theodore-romzha": {
       "name": "Boldog Romzsa Tódor",
-      "era_and_role": "görögkatolikus munkácsi püspök a Kárpátaljai Ruténiában, aki 1947-ben hitéért vértanúhalált halt, 1911–1947, 2001-ben boldoggá avatták",
-      "recognition": "hosszú, lobogó fekete szakáll a mellkasig, sötét keleti katolikus reverenda, díszes panagia-medál láncon, zöld vértanúpálma"
+      "era_and_role": "görögkatolikus munkácsi püspök a Kárpátaljai Ruténiában, aki 1947-ben hitéért vértanúhalált halt, 1911–1947, 2001-ben boldoggá avatták"
     },
     "janos-brenner": {
       "name": "Boldog Brenner János",

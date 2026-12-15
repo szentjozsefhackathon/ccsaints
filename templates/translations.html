@@ -23,7 +23,7 @@
       <td>{{ row.saints_complete }} / {{ row.saints_total }}</td>
       <td>{{ row.saint_fields.name }} / {{ row.saints_total }}</td>
       <td>{{ row.saint_fields.era_and_role }} / {{ row.saints_total }}</td>
-      <td>{{ row.saint_fields.recognition }} / {{ row.saints_total }}</td>
+      <td>{{ row.terms_translated }} / {{ row.terms_total }}</td>
       <td>{{ row.collections_translated }} / {{ row.collections_total }}</td>
     </tr>
     {% endfor %}
@@ -34,6 +34,12 @@
 <h2>{{ row.name }}: {{ t("translations.missing_h2") }}</h2>
 {% if row.missing_saints %}
 <p>{{ row.missing_saints | join(", ") }}</p>
+{% else %}
+<p>{{ t("translations.none_missing") }}</p>
+{% endif %}
+<h2>{{ row.name }}: {{ t("translations.missing_terms_h2") }}</h2>
+{% if row.missing_terms %}
+<p lang="en">{{ row.missing_terms | join(", ") }}</p>
 {% else %}
 <p>{{ t("translations.none_missing") }}</p>
 {% endif %}

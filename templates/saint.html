@@ -16,7 +16,7 @@
 {% if saint.recognition %}
 <div class="recognition-box">
   <h2>{{ t("saint.recognition_h2") }}</h2>
-  <p{% if 'recognition' in saint.fallback %} lang="en"{% endif %}>{{ saint.recognition }}{% if 'recognition' in saint.fallback %} <span class="fallback-badge" title="{{ t('fallback.title') }}">EN</span>{% endif %}</p>
+  <p>{% for item in saint.recognition %}{% if item.fallback %}<em lang="en" title="{{ t('fallback.title') }}">{{ item.text }}</em>{% else %}{{ item.text }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>
 </div>
 {% endif %}
 

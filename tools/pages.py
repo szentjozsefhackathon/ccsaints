@@ -91,8 +91,8 @@ SAINT_FIELDS = [
     {
         "id": "recognition",
         "label": "How to recognise the saint in a picture, optional",
-        "example": "white sari with blue stripes, small crucifix on the shoulder, rosary at the waist",
-        "rule": "3-5 short items, comma separated. Leave empty to skip.",
+        "example": "[\"white sari with blue stripes\", \"crucifix\", \"rosary\"]",
+        "rule": "A list of 2-5 short terms: only what identifies this saint, without positions like \"in hand\". Leave out to skip.",
     },
 ]
 
@@ -123,7 +123,7 @@ class Site:
     """The enriched content of data/collections.json + data/saints.json in one language (section 5)."""
 
     def __init__(self, collections_doc, saints_doc, repo_root, lang=DEFAULT_LANG,
-                 saint_texts=None, collection_texts=None):
+                 saint_texts=None, collection_texts=None, attribute_texts=None):
         self.repo_root = repo_root
         self.lang = lang
         self.is_default = lang == DEFAULT_LANG
@@ -132,6 +132,7 @@ class Site:
         self.shared_rules = collections_doc["shared_rules"]
         saint_texts = saint_texts or {}
         collection_texts = collection_texts or {}
+        attribute_texts = attribute_texts or {}
 
         self.collections = OrderedDict()
         for key, col in collections_doc["collections"].items():
@@ -164,7 +165,7 @@ class Site:
                 "status": raw["status"],
                 "source": values.get("source"),
                 "era_and_role": values["era_and_role"],
-                "recognition": values.get("recognition"),
+                "recognition": i18n.localize_terms(raw.get("recognition", []), attribute_texts, self.is_default),
                 "features": raw["features"],
                 "renders": {},
                 "fallback": fallback,

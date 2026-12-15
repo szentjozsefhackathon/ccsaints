@@ -134,8 +134,18 @@ class ParseIssueBodyTest(unittest.TestCase):
         )
 
     def test_optional_fields_pass_through(self):
-        saint = add_saint.saint_from_json_text(json.dumps(dict(SAMPLE_SAINT, recognition="brown habit, stigmata")))
-        self.assertEqual(saint["recognition"], "brown habit, stigmata")
+        saint = add_saint.saint_from_json_text(
+            json.dumps(dict(SAMPLE_SAINT, recognition=["brown habit", " stigmata "]))
+        )
+        self.assertEqual(saint["recognition"], ["brown habit", "stigmata"])
+
+    def test_recognition_must_be_a_short_list_of_distinct_terms(self):
+        self.bad(recognition="brown habit, stigmata")   # the old comma text is no longer accepted
+        self.bad(recognition=["only one"])
+        self.bad(recognition=["a", "b", "c", "d", "e", "f"])
+        self.bad(recognition=["same", "same"])
+        self.bad(recognition=["fine", ""])
+        self.bad(recognition=["fine", 3])
 
     def bad(self, **changes):
         data = json.loads(json.dumps(SAMPLE_SAINT))
@@ -255,7 +265,9 @@ class InteractiveFlowTest(unittest.TestCase):
             "- wooden cross in the other hand",
             "",
             "Francesco d'Assisi",
-            "brown habit, small bird, wooden cross",
+            "brown habit",
+            "small bird",
+            "",
         ])
         with patch("builtins.input", lambda *a: next(answers)):
             saint = add_saint.saint_from_interactive()
@@ -265,7 +277,7 @@ class InteractiveFlowTest(unittest.TestCase):
             ["small brown bird on one hand", "wooden cross in the other hand"],
         )
         self.assertEqual(saint["native_name"], "Francesco d'Assisi")
-        self.assertEqual(saint["recognition"], "brown habit, small bird, wooden cross")
+        self.assertEqual(saint["recognition"], ["brown habit", "small bird"])
 
     def test_optional_fields_are_omitted_when_empty(self):
         saint = add_saint.build_saint(

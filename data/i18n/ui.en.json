@@ -70,7 +70,7 @@
     "suggest.missing_here_after": ".",
     "suggest.send_details": "We need a short description first: one JSON object, in the structure below.",
     "suggest.ai_intro": "Copy this prompt into an AI assistant and replace the bracketed name. Then read the result through and fix the attributes yourself, because AI often makes them too generic.",
-    "suggest.ai_prompt": "You are helping write an entry for CCSaints. Make one JSON object for the saint named below, in exactly the structure shown at the end. Output only the JSON.\n\nSaint: [full name with the status word Saint, Blessed or Venerable]\n\nRules:\n- name: starts with the status word that matches status. Use the Church's own recognition.\n- status: exactly one of saint, blessed, venerable.\n- source: one https:// link from the Vatican, a diocese or a reputable biography. Do not invent links.\n- era_and_role: one short line with origin, role and years.\n- features: appearance only, never an art style. Use concrete details from real, well-known portraits.\n- attributes: 2 to 4 items this saint is really shown holding or wearing in the best-known portraits. They must be specific to this saint, not generic items such as a cross or a halo.\n- hair and facial_hair: as in real portraits; write none for facial_hair if there is none.\n- Write in English, in your own words. The saint must not be living.\n- native_name and recognition are optional; add them only if you are sure.\n\nStructure:\n",
+    "suggest.ai_prompt": "You are helping write an entry for CCSaints. Make one JSON object for the saint named below, in exactly the structure shown at the end. Output only the JSON.\n\nSaint: [full name with the status word Saint, Blessed or Venerable]\n\nRules:\n- name: starts with the status word that matches status. Use the Church's own recognition.\n- status: exactly one of saint, blessed, venerable.\n- source: one https:// link from the Vatican, a diocese or a reputable biography. Do not invent links.\n- era_and_role: one short line with origin, role and years.\n- features: appearance only, never an art style. Use concrete details from real, well-known portraits.\n- attributes: 2 to 4 items this saint is really shown holding or wearing in the best-known portraits. They must be specific to this saint, not generic items such as a cross or a halo.\n- hair and facial_hair: as in real portraits; write none for facial_hair if there is none.\n- Write in English, in your own words. The saint must not be living.\n- native_name (text) and recognition are optional; add them only if you are sure. recognition is a list of 2 to 5 short terms for what identifies this saint at a glance (for example \"sunflower\", \"white choir mantle\"), without positions such as \"in hand\" or \"behind her\".\n\nStructure:\n",
     "suggest.th_field": "Field",
     "suggest.th_write": "What to write",
     "suggest.th_example": "Example",
@@ -119,10 +119,11 @@
     "translations.col_complete": "Saints fully translated",
     "translations.col_name": "Name",
     "translations.col_era": "Origin and role",
-    "translations.col_recognition": "Recognition",
+    "translations.col_recognition": "Recognition terms",
     "translations.col_collections": "Collections",
     "translations.default_note": "default",
     "translations.missing_h2": "saints without a translation",
+    "translations.missing_terms_h2": "recognition terms without a translation",
     "translations.none_missing": "Everything is translated.",
     "translations.add_button": "Add a translation",
     "seo.home.title": "CCSaints – Free Creative Commons (CC0) Saint Portraits",
@@ -176,6 +177,6 @@
     "field.attributes.label": "2-4 items held, worn or traditionally shown, one per line",
     "field.attributes.rule": "Each line a short noun phrase.",
     "field.recognition.label": "How to recognise the saint in a picture, optional",
-    "field.recognition.rule": "3-5 short items, comma separated. Leave empty to skip."
+    "field.recognition.rule": "A list of 2-5 short terms: only what identifies this saint, without positions like \"in hand\". Leave out to skip."
   }
 }

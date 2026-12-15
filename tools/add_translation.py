@@ -30,12 +30,40 @@ def translation_from_issue_body(text):
         "name": add_saint.field_value(sections, "Translated name with the status word").strip(),
         "era_and_role": add_saint.field_value(sections, "Origin, role and years (translated)").strip(),
     }
-    recognition = add_saint.field_value(
-        sections, "How to recognise the saint in a picture (translated), optional", required=False
-    ).strip()
-    if recognition:
-        entry["recognition"] = recognition
-    return lang, saint_id, entry
+    return lang, saint_id, entry, terms_from_issue_body(sections)
+
+
+def terms_from_issue_body(sections):
+    """{English term: translation} from the optional 'English term = translation' lines."""
+    text = add_saint.field_value(
+        sections, "Recognition terms (translated), one 'English term = translation' per line, optional",
+        required=False,
+    )
+    terms = {}
+    for line in text.splitlines():
+        line = add_saint.strip_bullet(line)
+        if not line:
+            continue
+        english, separator, translated = line.partition("=")
+        if not separator or not english.strip() or not translated.strip():
+            raise TranslationError(f"not an 'English term = translation' line: {line!r}")
+        terms[english.strip()] = translated.strip()
+    return terms
+
+
+def apply_terms(data_dir, lang, terms):
+    """Merge translated recognition terms into attributes.<lang>.json (the keys stay sorted)."""
+    saints_doc = sitedata.load_json(os.path.join(data_dir, "saints.json"))
+    known = set(i18n.recognition_terms(saints_doc))
+    unknown = sorted(set(terms) - known)
+    if unknown:
+        raise TranslationError(f"not a recognition term of any saint: {', '.join(unknown)}")
+    path = os.path.join(data_dir, "i18n", f"attributes.{lang}.json")
+    merged = i18n.load_attribute_texts(data_dir, lang)
+    merged.update(terms)
+    ordered = dict(sorted(merged.items(), key=lambda kv: kv[0].lower()))
+    i18n.write_i18n_json(path, {"attributes": ordered})
+    return path
 
 
 def apply_translation(data_dir, lang, saint_id, entry):
@@ -50,9 +78,6 @@ def apply_translation(data_dir, lang, saint_id, entry):
     by_id = {s["id"]: s for s in saints_doc["saints"]}
     if saint_id not in by_id:
         raise TranslationError(f"unknown saint id {saint_id!r}")
-    if "recognition" in entry and not by_id[saint_id].get("recognition"):
-        raise TranslationError(f"{saint_id} has no English recognition, so no translation is added for it")
-
     path = os.path.join(data_dir, "i18n", f"saints.{lang}.json")
     doc = {"saints": {}}
     if os.path.isfile(path):
@@ -67,13 +92,17 @@ def main(argv=None):
     parser.add_argument("--from-issue", metavar="FILE", required=True, help="body of a translate-saint issue")
     args = parser.parse_args(argv)
     with open(args.from_issue, encoding="utf-8") as f:
-        lang, saint_id, entry = translation_from_issue_body(f.read())
+        text = f.read()
     try:
-        path = apply_translation(DATA, lang, saint_id, entry)
+        lang, saint_id, entry, terms = translation_from_issue_body(text)
+        paths = [apply_translation(DATA, lang, saint_id, entry)]
+        if terms:
+            paths.append(apply_terms(DATA, lang, terms))
     except (TranslationError, add_saint.AddSaintError, i18n.I18nError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-    print(f"wrote {os.path.relpath(path, REPO)}")
+    for path in paths:
+        print(f"wrote {os.path.relpath(path, REPO)}")
     return 0
 
 

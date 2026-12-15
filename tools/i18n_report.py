@@ -18,7 +18,7 @@ def render(rows, ui_counts):
     lines = [
         "## Translation coverage",
         "",
-        "| Language | UI strings | Saints fully translated | Name | Origin and role | Recognition | Collections |",
+        "| Language | UI strings | Saints fully translated | Name | Origin and role | Recognition terms | Collections |",
         "|---|---|---|---|---|---|---|",
     ]
     for row in rows:
@@ -29,14 +29,25 @@ def render(rows, ui_counts):
         lines.append(
             f"| {label} | {ui_done}/{ui_total} | {row['saints_complete']}/{total} "
             f"| {fields['name']}/{total} | {fields['era_and_role']}/{total} "
-            f"| {fields['recognition']}/{total} "
+            f"| {row['terms_translated']}/{row['terms_total']} "
             f"| {row['collections_translated']}/{row['collections_total']} |"
         )
     lines.append("")
     for row in rows:
-        if row["default"] or not row["missing_saints"]:
+        if row["default"]:
             continue
-        lines.append(f"Saints without a {row['code']} translation: {len(row['missing_saints'])}")
+        if row["missing_saints"]:
+            lines.append(f"Saints without a {row['code']} translation: {len(row['missing_saints'])}")
+        if row["missing_terms"]:
+            lines.append(
+                f"Recognition terms without a {row['code']} translation: {len(row['missing_terms'])}"
+                f" ({', '.join(row['missing_terms'][:10])}{', ...' if len(row['missing_terms']) > 10 else ''})"
+            )
+        if row["unused_terms"]:
+            lines.append(
+                f"Warning: {len(row['unused_terms'])} translated {row['code']} term(s) that no saint uses: "
+                + ", ".join(row["unused_terms"])
+            )
     return "\n".join(lines) + "\n"
 
 

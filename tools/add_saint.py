@@ -69,8 +69,25 @@ def parse_attributes(text):
     return [line for line in lines if line]
 
 
+MIN_RECOGNITION, MAX_RECOGNITION = 2, 5
+
+
+def clean_recognition(recognition):
+    """The optional recognition terms as a clean list; [] when there are none."""
+    if recognition is None or recognition == []:
+        return []
+    if (not isinstance(recognition, list) or not all(isinstance(t, str) and t.strip() for t in recognition)):
+        raise AddSaintError("recognition must be a list of short non-empty texts")
+    terms = [t.strip() for t in recognition]
+    if not MIN_RECOGNITION <= len(terms) <= MAX_RECOGNITION:
+        raise AddSaintError(f"recognition must have {MIN_RECOGNITION}-{MAX_RECOGNITION} terms, not {len(terms)}")
+    if len(set(terms)) != len(terms):
+        raise AddSaintError("recognition terms must be different from each other")
+    return terms
+
+
 def build_saint(name, status, source, era_and_role, age_and_build, hair,
-                 facial_hair, expression, vestments, attributes, native_name="", recognition=""):
+                 facial_hair, expression, vestments, attributes, native_name="", recognition=None):
     if status not in VALID_STATUSES:
         raise AddSaintError(f"invalid status {status!r}: must be one of {VALID_STATUSES}")
     if not source:
@@ -98,8 +115,9 @@ def build_saint(name, status, source, era_and_role, age_and_build, hair,
         "source": source.strip(),
         "era_and_role": era_and_role.strip(),
     })
-    if recognition.strip():
-        saint["recognition"] = recognition.strip()
+    terms = clean_recognition(recognition)
+    if terms:
+        saint["recognition"] = terms
     saint["features"] = {
         "age_and_build": age_and_build.strip(),
         "hair": hair.strip(),
@@ -202,12 +220,9 @@ def saint_from_json_text(text):
         raise AddSaintError(
             f"features.attributes must be a list of {MIN_ATTRIBUTES}-{MAX_ATTRIBUTES} non-empty texts"
         )
-    optional = {}
-    for key in ("native_name", "recognition"):
-        value = data.get(key, "")
-        if not isinstance(value, str):
-            raise AddSaintError(f"{key} must be a text")
-        optional[key] = value
+    native_name = data.get("native_name", "")
+    if not isinstance(native_name, str):
+        raise AddSaintError("native_name must be a text")
     saint = build_saint(
         _text(data["name"], "name"),
         _text(data["status"], "status").strip().lower(),
@@ -219,7 +234,7 @@ def saint_from_json_text(text):
         _text(features["expression"], "features.expression"),
         _text(features["vestments"], "features.vestments"),
         [a.strip() for a in attributes],
-        native_name=optional["native_name"], recognition=optional["recognition"],
+        native_name=native_name, recognition=data.get("recognition"),
     )
     given_id = data.get("id", "")
     if given_id and given_id != saint["id"]:
@@ -259,7 +274,7 @@ def saint_from_interactive():
     vestments = prompt("Clothing as in the best-known portraits")
     attributes = prompt_lines("2-4 items held, worn or traditionally shown")
     native_name = prompt("Name in the saint's own language or time (optional, Enter to skip)")
-    recognition = prompt("How to recognise the saint in a picture (optional, 3-5 items, Enter to skip)")
+    recognition = prompt_lines("How to recognise the saint in a picture (optional, 2-5 short terms, empty line to skip)")
     return build_saint(
         name, status, source, era_and_role, age_and_build, hair,
         facial_hair, expression, vestments, attributes,

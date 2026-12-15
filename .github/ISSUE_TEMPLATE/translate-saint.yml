@@ -1,5 +1,5 @@
 name: Translate a saint
-description: Add or improve the translation of a saint's name, origin and recognition texts
+description: Add or improve the translation of a saint's name and origin, and of the shared recognition terms
 title: "[Translation] "
 labels: ["translation"]
 body:
@@ -40,9 +40,12 @@ body:
     validations:
       required: true
   - type: textarea
-    id: recognition
+    id: terms
     attributes:
-      label: How to recognise the saint in a picture (translated), optional
-      description: 3-5 short items, comma separated. Only if the English version has a recognition line.
+      label: Recognition terms (translated), one 'English term = translation' per line, optional
+      description: The terms are shared by all saints, so each one is translated once. See the list of missing terms on the Translations page.
+      placeholder: |
+        rosary = rózsafüzér
+        white choir mantle = fehér kórusköpeny
     validations:
       required: false

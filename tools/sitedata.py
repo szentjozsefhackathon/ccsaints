@@ -144,6 +144,14 @@ def validate(collections_doc, saints_doc, repo_root, issue_form_path):
         if not isinstance(attributes, list):
             errors.append(f"saints.json: saint '{sid}' features.attributes is not a list")
 
+        # recognition is optional; when present it is a list of short non-empty terms.
+        recognition = saint.get("recognition")
+        if recognition is not None and (
+            not isinstance(recognition, list)
+            or not all(isinstance(t, str) and t.strip() for t in recognition)
+        ):
+            errors.append(f"saints.json: saint '{sid}' recognition is not a list of non-empty texts")
+
     # Render existence lives on disk, not in saints.json: every PNG inside a
     # collection's folder must be named after a known saint id (section 21:
     # the image file is the single source of truth for "is it rendered").

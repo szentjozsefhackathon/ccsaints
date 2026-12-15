@@ -5,6 +5,7 @@ import re
 import sys
 import tempfile
 import unittest
+import warnings
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
 import i18n  # noqa: E402
@@ -99,15 +100,95 @@ class TestI18nContent(unittest.TestCase):
             texts = i18n.load_saint_texts(DATA, lang["code"])
             self.assertEqual(sorted(set(texts) - saint_ids), [], f"{lang['code']} has unknown saint ids")
 
-    def test_translated_recognition_only_where_english_has_one(self):
-        """A translation of a field the English record lacks would be shown for nothing; keep them in step."""
-        by_id = {s["id"]: s for s in self.saints_doc["saints"]}
+    def test_recognition_is_a_short_list_of_distinct_terms(self):
+        for saint in self.saints_doc["saints"]:
+            terms = saint.get("recognition")
+            if terms is None:
+                continue
+            with self.subTest(saint=saint["id"]):
+                self.assertIsInstance(terms, list)
+                self.assertTrue(2 <= len(terms) <= 5, terms)
+                self.assertEqual(len(set(terms)), len(terms))
+                self.assertTrue(all(isinstance(t, str) and t.strip() == t and t for t in terms))
+
+    def test_saint_translation_files_no_longer_carry_recognition(self):
         for lang in self.langs:
             if lang.get("default"):
                 continue
             for saint_id, entry in i18n.load_saint_texts(DATA, lang["code"]).items():
-                if "recognition" in entry:
-                    self.assertTrue(by_id[saint_id].get("recognition"), f"{saint_id}: no English recognition")
+                self.assertNotIn("recognition", entry, saint_id)
+
+    def test_unused_attribute_translations_are_reported_but_never_fail(self):
+        """A translated term that no saint uses is dead weight (or a typo): shown as a warning only."""
+        used = set(i18n.recognition_terms(self.saints_doc))
+        for lang in self.langs:
+            if lang.get("default"):
+                continue
+            unused = sorted(set(i18n.load_attribute_texts(DATA, lang["code"])) - used)
+            if unused:
+                warnings.warn(
+                    f"attributes.{lang['code']}.json has {len(unused)} translation(s) nobody uses: {', '.join(unused)}"
+                )
+
+    def test_hungarian_has_every_recognition_term(self):
+        row = next(r for r in i18n.coverage(self.saints_doc, self.collections_doc, self.langs, DATA) if r["code"] == "hu")
+        self.assertEqual(row["missing_terms"], [])
+        self.assertEqual(row["terms_translated"], row["terms_total"])
+        self.assertGreater(row["terms_total"], 100)
+
+
+class TestRecognitionTerms(unittest.TestCase):
+    SAINTS = {"saints": [
+        {"id": "a", "recognition": ["rosary", "sunflower"]},
+        {"id": "b", "recognition": ["rosary", "crown"]},
+        {"id": "c"},
+    ]}
+    LANGS = [
+        {"code": "en", "name": "English", "default": True},
+        {"code": "xx", "name": "Test"},
+    ]
+
+    def test_terms_are_distinct_and_sorted(self):
+        self.assertEqual(i18n.recognition_terms(self.SAINTS), ["crown", "rosary", "sunflower"])
+
+    def test_localize_terms_marks_missing_translations(self):
+        items = i18n.localize_terms(["rosary", "crown"], {"rosary": "rózsafüzér"}, False)
+        self.assertEqual(items, [
+            {"text": "rózsafüzér", "fallback": False},
+            {"text": "crown", "fallback": True},
+        ])
+
+    def test_default_language_is_never_a_fallback(self):
+        items = i18n.localize_terms(["rosary"], {"rosary": "ignored"}, True)
+        self.assertEqual(items, [{"text": "rosary", "fallback": False}])
+
+    def write_fixture(self, tmp, attributes):
+        os.makedirs(os.path.join(tmp, "i18n"))
+        i18n.write_i18n_json(os.path.join(tmp, "i18n", "ui.en.json"), {"strings": {"k": "v"}})
+        i18n.write_i18n_json(os.path.join(tmp, "i18n", "attributes.xx.json"), {"attributes": attributes})
+
+    def test_coverage_counts_terms(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.write_fixture(tmp, {"rosary": "R"})
+            rows = {r["code"]: r for r in i18n.coverage(self.SAINTS, {"collections": {}}, self.LANGS, tmp)}
+        self.assertEqual((rows["xx"]["terms_translated"], rows["xx"]["terms_total"]), (1, 3))
+        self.assertEqual(rows["xx"]["missing_terms"], ["crown", "sunflower"])
+        self.assertEqual(rows["en"]["terms_translated"], 3)
+
+    def test_unused_term_translation_is_only_a_warning(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.write_fixture(tmp, {"rosary": "R", "ghost": "X"})
+            errors, warnings_ = i18n.validate_i18n(tmp, self.SAINTS, {"collections": {}}, self.LANGS)
+            rows = {r["code"]: r for r in i18n.coverage(self.SAINTS, {"collections": {}}, self.LANGS, tmp)}
+        self.assertEqual(errors, [])
+        self.assertTrue(any("'ghost' is translated but no saint uses it" in w for w in warnings_))
+        self.assertEqual(rows["xx"]["unused_terms"], ["ghost"])
+
+    def test_empty_term_translation_is_an_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.write_fixture(tmp, {"rosary": " "})
+            errors, _warnings = i18n.validate_i18n(tmp, self.SAINTS, {"collections": {}}, self.LANGS)
+        self.assertTrue(any("'rosary' must be a non-empty string" in e for e in errors))
 
 
 class TestValidationCatchesBadFixtures(unittest.TestCase):
@@ -163,16 +244,21 @@ Kalkuttai Szent Teréz
 
 albániai születésű misszionárius, 1910–1997
 
-### How to recognise the saint in a picture (translated), optional
+### Recognition terms (translated), one 'English term = translation' per line, optional
 
 _No response_
 """
+    TERMS_ISSUE = ISSUE.replace(
+        "_No response_",
+        "- sunflower = napraforgó\nrosary=rózsafüzér\n\n",
+    )
 
     def test_parses_issue_and_writes_translation(self):
         import add_translation  # noqa: E402
-        lang, saint_id, entry = add_translation.translation_from_issue_body(self.ISSUE)
+        lang, saint_id, entry, terms = add_translation.translation_from_issue_body(self.ISSUE)
         self.assertEqual((lang, saint_id), ("hu", "teresa-of-calcutta"))
-        self.assertNotIn("recognition", entry)  # "_No response_" means no value
+        self.assertNotIn("recognition", entry)
+        self.assertEqual(terms, {})  # "_No response_" means no value
         with tempfile.TemporaryDirectory() as tmp:
             os.makedirs(os.path.join(tmp, "i18n"))
             i18n.write_i18n_json(os.path.join(tmp, "i18n", "languages.json"), {"languages": [
@@ -191,6 +277,30 @@ _No response_
                 add_translation.apply_translation(tmp, "en", saint_id, entry)
             with self.assertRaises(add_translation.TranslationError):
                 add_translation.apply_translation(tmp, "hu", "ghost", entry)
+
+    def test_terms_are_parsed_and_merged_sorted(self):
+        import add_translation  # noqa: E402
+        *_, terms = add_translation.translation_from_issue_body(self.TERMS_ISSUE)
+        self.assertEqual(terms, {"sunflower": "napraforgó", "rosary": "rózsafüzér"})
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "i18n"))
+            sitedata.write_saints_json(os.path.join(tmp, "saints.json"), [
+                {"id": "t", "name": "Saint T", "status": "saint", "source": "https://example.org",
+                 "era_and_role": "x", "recognition": ["rosary", "sunflower", "crown"],
+                 "features": {"age_and_build": "", "hair": "", "facial_hair": "", "expression": "",
+                              "vestments": "", "attributes": []}},
+            ])
+            i18n.write_i18n_json(os.path.join(tmp, "i18n", "attributes.hu.json"), {"attributes": {"crown": "korona"}})
+            path = add_translation.apply_terms(tmp, "hu", terms)
+            self.assertEqual(list(i18n.read_json(path)["attributes"]), ["crown", "rosary", "sunflower"])
+            with self.assertRaises(add_translation.TranslationError):
+                add_translation.apply_terms(tmp, "hu", {"ghost": "szellem"})
+
+    def test_bad_terms_line_is_an_error(self):
+        import add_translation  # noqa: E402
+        bad = self.ISSUE.replace("_No response_", "just a line without equals")
+        with self.assertRaises(add_translation.TranslationError):
+            add_translation.translation_from_issue_body(bad)
 
 
 if __name__ == "__main__":

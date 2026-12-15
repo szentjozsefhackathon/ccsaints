@@ -542,7 +542,11 @@ General rules shown under the table: describe **appearance only**, never an art 
   language; only the generated share images (`og/`) are.
 - Prompts and the saint's `features` stay English in every language, because
   they are the image-model input. The interface, saint names, origin/role,
-  recognition texts and collection titles are translatable.
+  collection titles are translatable, and so are the saint's `recognition`
+  terms: `recognition` is a list of short English terms in `saints.json`, and
+  each term is translated once in the shared dictionary
+  `data/i18n/attributes.<lang>.json` (a missing term shows the English text in
+  italics).
 - A missing translation is never a build error: the English text is shown,
   marked `lang="en"` with an "EN" badge. Unknown saint ids or UI keys in a
   translation file **are** build errors, so typos are caught.
