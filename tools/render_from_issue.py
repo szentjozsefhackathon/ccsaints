@@ -77,8 +77,10 @@ def download(url):
         )
     request = urllib.request.Request(url, headers={"User-Agent": "ccsaints-render-bot"})
     with urllib.request.urlopen(request, timeout=60) as response:
-        if not is_allowed_url(response.geturl()):
-            raise RenderIssueError("The image link redirects away from GitHub, which is not allowed.")
+        # GitHub user uploads redirect to a signed file host (e.g. S3), so only the final
+        # scheme is checked here; the starting link is what must be a GitHub upload.
+        if not response.geturl().startswith("https://"):
+            raise RenderIssueError("The image was redirected to a non-https address, which is not allowed.")
         data = response.read(MAX_DOWNLOAD_BYTES + 1)
     if len(data) > MAX_DOWNLOAD_BYTES:
         raise RenderIssueError("The image is larger than 25 MB.")

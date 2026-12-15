@@ -48,6 +48,14 @@ class TestUrls(unittest.TestCase):
         with self.assertRaises(rfi.RenderIssueError):
             rfi.extract_image_url("_No response_")
 
+    def test_private_user_upload_link_is_accepted(self):
+        url = (
+            "https://private-user-images.githubusercontent.com/145334/738713624-33b46535.jpeg"
+            "?jwt=abc.def.ghi"
+        )
+        self.assertTrue(rfi.is_allowed_url(url))
+        self.assertEqual(rfi.extract_image_url(f"![x]({url})"), url)
+
     def test_only_github_hosts_over_https(self):
         self.assertTrue(rfi.is_allowed_url(URL))
         self.assertTrue(rfi.is_allowed_url("https://objects.githubusercontent.com/a.png"))
