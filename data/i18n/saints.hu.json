@@ -299,6 +299,10 @@
     "thomas-more": {
       "name": "Morus Szent Tamás",
       "era_and_role": "angol jogász és tudós, az Utópia szerzője, Anglia lordkancellárja, VIII. Henrik egyházfői címének elutasítása miatt lefejezték, 1478–1535, 1935-ben avatták szentté, az ügyvédek és a politikusok védőszentje"
+    },
+    "thomas-aquinas": {
+      "name": "Aquinói Szent Tamás",
+      "era_and_role": "olasz domonkos szerzetes, teológus és filozófus, a Summa Theologiae szerzője, egyháztanító (az „angyali doktor”), kb. 1225–1274, 1323-ban avatták szentté, a diákok és a katolikus iskolák védőszentje"
     }
   }
 }

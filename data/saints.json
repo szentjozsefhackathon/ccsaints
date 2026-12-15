@@ -1734,6 +1734,32 @@
           "a small headsman's axe held in the other hand"
         ]
       }
+    },
+    {
+      "id": "thomas-aquinas",
+      "name": "Saint Thomas Aquinas",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Thomas_Aquinas",
+      "era_and_role": "Italian Dominican friar, theologian and philosopher, author of the Summa Theologiae and Doctor of the Church (the Angelic Doctor), c. 1225–1274, canonized 1323, patron of students and Catholic schools",
+      "recognition": [
+        "large powerful build",
+        "golden sun on chest",
+        "white Dominican habit",
+        "black cappa",
+        "white dove"
+      ],
+      "features": {
+        "age_and_build": "man of about 48, strikingly tall and very large-framed, broad-shouldered and heavy-set with great physical strength and a stately, erect bearing, with a large head on a thick neck and a broad, full, calm face with a high forehead, a heavy chin and a healthy golden complexion like ripe wheat",
+        "hair": "large head with a high receding hairline and a thinning, partly bald crown within a broad monastic tonsure, the remaining short dark-brown hair cut close above the ears",
+        "facial_hair": "none, clean-shaven",
+        "expression": "calm, absorbed, deeply thoughtful gaze under heavy lowered eyelids, with a gentle, peaceful half-smile, the look of a mind at rest in contemplation",
+        "vestments": "Dominican habit: a coarse white wool tunic and scapular under a black hooded cappa (cloak), tied with a plain leather belt",
+        "attributes": [
+          "a radiant golden sun with straight rays on his chest",
+          "a large book (the Summa Theologiae) held in one hand",
+          "a small white dove (the Holy Spirit) near his ear"
+        ]
+      }
     }
   ]
 }
