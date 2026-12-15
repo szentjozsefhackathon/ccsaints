@@ -1683,6 +1683,31 @@
           "a bishop's crosier with a gold crook held in the other hand"
         ]
       }
+    },
+    {
+      "id": "stephen-the-protomartyr",
+      "name": "Saint Stephen the Protomartyr",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Saint_Stephen",
+      "era_and_role": "Jerusalem deacon and the first Christian martyr, stoned c. AD 34–36, patron of deacons and stonemasons",
+      "recognition": [
+        "gold laurel wreath",
+        "stones",
+        "red deacon's dalmatic",
+        "clerical tonsure"
+      ],
+      "features": {
+        "age_and_build": "slender young man of about 30 with a smooth, luminous, angelic face (Acts 6:15), a high forehead, large bright eyes, and a straight nose",
+        "hair": "short, thick, curly dark-brown hair with a small round clerical tonsure shaved at the crown",
+        "facial_hair": "none",
+        "expression": "radiant, serene gaze lifted slightly upward, calm and forgiving, with a faint peaceful smile",
+        "vestments": "deacon's vestments: a deep red dalmatic with gold-embroidered borders over a white alb, and a narrow white stole worn diagonally over the left shoulder",
+        "attributes": [
+          "a golden laurel-wreath crown held in one hand (his name Stephanos means 'crown')",
+          "three rough grey stones resting on his shoulder",
+          "a small closed gold-bound book of the Gospels held in the other hand"
+        ]
+      }
     }
   ]
 }
