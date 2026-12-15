@@ -822,7 +822,7 @@
     },
     {
       "id": "irene-of-hungary",
-      "name": "Saint Irene of Hungary (Piroska)",
+      "name": "Saint Irene of Hungary",
       "status": "saint",
       "source": "https://en.wikipedia.org/wiki/Irene_of_Hungary",
       "era_and_role": "Árpád-dynasty princess of Hungary, daughter of Saint Ladislaus I, Byzantine Empress, and monastic founder, 1088–1134",
@@ -860,7 +860,7 @@
     },
     {
       "id": "gerard-of-csanad",
-      "name": "Saint Gerard of Csanád (Szent Gellért)",
+      "name": "Saint Gerard of Csanád",
       "status": "saint",
       "source": "https://www.britannica.com/biography/Saint-Gerard-of-Csanad",
       "era_and_role": "Venetian Benedictine monk, tutor of Saint Emeric, first Bishop of Csanád, and protomartyr of Hungary, c. 977–1046, canonized 1083",
@@ -897,7 +897,7 @@
     },
     {
       "id": "maurus-of-pecs",
-      "name": "Saint Maurus of Pécs (Szent Mór)",
+      "name": "Saint Maurus of Pécs",
       "status": "saint",
       "source": "https://en.wikipedia.org/wiki/Maurus_of_P%C3%A9cs",
       "era_and_role": "First native Hungarian Benedictine monk, Abbot of Pannonhalma, Bishop of Pécs, and early Hungarian hagiographer, c. 1000–c. 1075, canonized 1970",
@@ -954,7 +954,7 @@
     },
     {
       "id": "mark-krizin",
-      "name": "Saint Mark Križin (Kőrösi Márk)",
+      "name": "Saint Mark Križin",
       "status": "saint",
       "source": "https://www.britannica.com/biography/Martyrs-of-Kosice",
       "era_and_role": "Croatian-Hungarian diocesan priest, Canon of Esztergom, and one of the three Martyrs of Košice, 1589–1619, canonized 1995",
@@ -973,7 +973,7 @@
     },
     {
       "id": "stephen-pongracz",
-      "name": "Saint Stephen Pongrácz (Pongrácz István)",
+      "name": "Saint Stephen Pongrácz",
       "status": "saint",
       "source": "https://en.wikipedia.org/wiki/Stephen_Pongracz",
       "era_and_role": "Hungarian Jesuit priest from Transylvania and one of the three Martyrs of Košice, 1582–1619, canonized 1995",
@@ -992,7 +992,7 @@
     },
     {
       "id": "melchior-grodziecki",
-      "name": "Saint Melchior Grodziecki (Grodecz Menyhért)",
+      "name": "Saint Melchior Grodziecki",
       "status": "saint",
       "source": "https://en.wikipedia.org/wiki/Melchior_Grodziecki",
       "era_and_role": "Silesian-Polish Jesuit priest ministering in Hungary and one of the three Martyrs of Košice, 1584–1619, canonized 1995",
@@ -1010,7 +1010,7 @@
     },
     {
       "id": "gisela-of-hungary",
-      "name": "Blessed Gisela of Hungary (Boldog Gizella)",
+      "name": "Blessed Gisela of Hungary",
       "status": "blessed",
       "source": "https://hu.wikipedia.org/wiki/Magyar_koron%C3%A1z%C3%A1si_pal%C3%A1st",
       "era_and_role": "Bavarian princess, first crowned Queen Consort of Hungary as wife of King Stephen I, and Benedictine patron, c. 980–c. 1059, beatified 1975",
@@ -1029,7 +1029,7 @@
     },
     {
       "id": "eusebius-of-esztergom",
-      "name": "Blessed Eusebius of Esztergom (Boldog Özséb)",
+      "name": "Blessed Eusebius of Esztergom",
       "status": "blessed",
       "source": "https://hu.wikipedia.org/wiki/P%C3%A1los_rend",
       "era_and_role": "Canon of Esztergom and founder of the Hungarian Order of Saint Paul the First Hermit (Paulines) in the Pilis hills, c. 1200–1270",
@@ -1048,7 +1048,7 @@
     },
     {
       "id": "helen-of-hungary",
-      "name": "Blessed Helen of Hungary (Magyarországi Boldog Ilona)",
+      "name": "Blessed Helen of Hungary",
       "status": "blessed",
       "source": "https://mecenatura.mediatanacs.hu/adatlap/1003/Magyar_szentek_es_boldogok",
       "era_and_role": "13th-century Hungarian Dominican prioress at Veszprém and spiritual teacher of Saint Margaret of Hungary, d. c. 1270",
@@ -1066,7 +1066,7 @@
     },
     {
       "id": "jolenta-of-poland",
-      "name": "Blessed Jolenta of Poland (Árpád-házi Boldog Jolán)",
+      "name": "Blessed Jolenta of Poland",
       "status": "blessed",
       "source": "https://mecenatura.mediatanacs.hu/adatlap/1003/Magyar_szentek_es_boldogok",
       "era_and_role": "Árpád-dynasty princess of Hungary, daughter of King Béla IV, Duchess of Greater Poland, and Poor Clare nun, 1235–1298, beatified 1827",
@@ -1085,7 +1085,7 @@
     },
     {
       "id": "maurice-csak",
-      "name": "Blessed Maurice Csák (Boldog Csák Móric)",
+      "name": "Blessed Maurice Csák",
       "status": "blessed",
       "source": "https://hu.wikipedia.org/wiki/Magyar_szentek_%C3%A9s_boldogok_list%C3%A1ja",
       "era_and_role": "Hungarian nobleman turned Dominican lay brother in Pannonhalma and Győr, known for humility and prayer, c. 1270–1336, beatified 1902",
@@ -1104,7 +1104,7 @@
     },
     {
       "id": "vilmos-apor",
-      "name": "Blessed Vilmos Apor (Boldog Apor Vilmos)",
+      "name": "Blessed Vilmos Apor",
       "status": "blessed",
       "source": "https://www.mindszentyalapitvany.hu/szentte-avatas/magyar-boldogok/boldog-apor-vilmos-puspok-es-vertanu",
       "era_and_role": "Hungarian nobleman and Bishop of Győr martyred in 1945 while sheltering women and children, 1892–1945, beatified 1997",
@@ -1122,7 +1122,7 @@
     },
     {
       "id": "theodore-romzha",
-      "name": "Blessed Theodore Romzha (Boldog Romzsa Tódor)",
+      "name": "Blessed Theodore Romzha",
       "status": "blessed",
       "source": "https://www.karpataljainepfoiskola.hu/romzsa-todor-tisztelete/",
       "era_and_role": "Greek Catholic Bishop of Mukachevo in Carpathian Ruthenia martyred for his faith in 1947, 1911–1947, beatified 2001",
@@ -1141,7 +1141,7 @@
     },
     {
       "id": "janos-brenner",
-      "name": "Blessed János Brenner (Boldog Brenner János)",
+      "name": "Blessed János Brenner",
       "status": "blessed",
       "source": "https://brennerjanos.hu/kepek",
       "era_and_role": "Hungarian Cistercian novice and young diocesan parish curate martyred at age 26 while carrying the Eucharist to a sick person in 1957, 1931–1957, beatified 2018",
@@ -1159,7 +1159,7 @@
     },
     {
       "id": "zoltan-meszlenyi",
-      "name": "Blessed Zoltán Meszlényi (Boldog Meszlényi Zoltán)",
+      "name": "Blessed Zoltán Meszlényi",
       "status": "blessed",
       "source": "https://www.magyarszentektemploma.hu/060_magyar_szentek_es_boldogok_tisztelete/index.html",
       "era_and_role": "Hungarian auxiliary bishop of Esztergom and martyr of the communist era who died in Kistarcsa internment camp in 1951, 1892–1951, beatified 2009",
@@ -1177,7 +1177,7 @@
     },
     {
       "id": "szilard-bogdanffy",
-      "name": "Blessed Szilárd Bogdánffy (Boldog Bogdánffy Szilárd)",
+      "name": "Blessed Szilárd Bogdánffy",
       "status": "blessed",
       "source": "https://hu.wikipedia.org/wiki/Bogd%C3%A1nffy_Szil%C3%A1rd",
       "era_and_role": "Hungarian-born Roman Catholic bishop of Oradea (Nagyvárad) secretly consecrated in 1949 and martyred in prison in 1953, 1911–1953, beatified 2010",
@@ -1196,7 +1196,7 @@
     },
     {
       "id": "janos-scheffler",
-      "name": "Blessed János Scheffler (Boldog Scheffler János)",
+      "name": "Blessed János Scheffler",
       "status": "blessed",
       "source": "https://hu.wikipedia.org/wiki/Scheffler_J%C3%A1nos",
       "era_and_role": "Hungarian-born Roman Catholic Bishop of Satu Mare (Szatmár) and Oradea (Nagyvárad), martyred in Jilava prison in 1952, 1887–1952, beatified 2011",
@@ -1215,7 +1215,7 @@
     },
     {
       "id": "charles-iv-of-hungary",
-      "name": "Blessed Charles IV of Hungary (Boldog IV. Károly)",
+      "name": "Blessed Charles IV of Hungary",
       "status": "blessed",
       "source": "https://hu.wikipedia.org/wiki/Magyar_koron%C3%A1z%C3%A1si_pal%C3%A1st",
       "era_and_role": "Last King of Hungary (crowned in 1916) and Archduke of Austria, devoted to peace and Christian family life, 1887–1922, beatified 2004",
@@ -1250,7 +1250,7 @@
     },
     {
       "id": "aron-marton",
-      "name": "Áron Márton (Márton Áron)",
+      "name": "Venerable Áron Márton",
       "status": "venerable",
       "source": "https://martinus.hu/hu/kozlemeny/mindszenty-szabadon-bemutattak-a-magyarorszagi-mindszenty-alapitvany-ket-j-k-tetet-budapesten",
       "era_and_role": "Transylvanian Hungarian Roman Catholic Bishop of Alba Iulia (Gyulafehérvár) renowned for moral courage and defense of human dignity, 1896–1980",
@@ -1268,7 +1268,7 @@
     },
     {
       "id": "istvan-kaszap",
-      "name": "István Kaszap (Kaszap István)",
+      "name": "Venerable István Kaszap",
       "status": "venerable",
       "source": "https://hu.wikipedia.org/wiki/Kaszap_Istv%C3%A1n",
       "era_and_role": "Hungarian Jesuit scholastic and novice in Szeged and Budapest, junior gymnastics champion and scout leader known for cheerful devotion before his early death at age 19, 1916–1935",
@@ -1286,7 +1286,7 @@
     },
     {
       "id": "sandor-balint",
-      "name": "Sándor Bálint (Bálint Sándor)",
+      "name": "Venerable Sándor Bálint",
       "status": "venerable",
       "source": "https://www.mindszentyalapitvany.hu/alapitvany/alapitonk/szovegtar/valogatott-szakirodalom",
       "era_and_role": "Hungarian folklorist and ethnographer from Szeged who documented Hungarian sacred folk traditions and devotions, 1904–1980",

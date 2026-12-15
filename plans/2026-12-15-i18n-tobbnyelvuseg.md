@@ -191,9 +191,10 @@ hiányzik.
 
 ### 6. fázis — magyar tartalom
 
-- [ ] A 71 szent magyar fordítása (`name`, `era_and_role`, `source`, `recognition`)
-      — adagolva. Most 30/71; a 31–71. hiányzik, és a `recognition` a 11 angolul
-      hiányzó szentnél sem lett kitöltve.
+- [x] A 71 szent magyar fordítása (`name`, `era_and_role`, `recognition`) — kész:
+      71/71 név és származás; a `recognition` ott van, ahol az angolban is (60/71).
+      A `source` továbbra sincs lefordítva (nincs ellenőrzött magyar link). Nem
+      nyelvész ellenőrizte.
 - [x] A négy kollekció magyar címe és leírása (`data/i18n/collections.hu.json`).
 
 ### 7. fázis — külső fordítás-beküldés
@@ -208,6 +209,13 @@ hiányzik.
 - [x] Hiányzó névfordítás dőlttel: `templates/partials/_name.html` makró, a
       szent-oldal `<h1>`-je és a kártyák ezt használják; teszt:
       `test_untranslated_name_is_marked_and_translated_name_is_not`.
+
+- [x] Magyar zárójeles nevek kivétele az angol `name` mezőből (21 szent, pl.
+      „Blessed Maurice Csák” a korábbi „(Boldog Csák Móric)” helyett). A magyar
+      nevek a `saints.hu.json`-ban vannak. Döntés: **nincs `native_name`
+      mező**, a magyar név a fordítás dolga. Ugyanitt a három venerable
+      (Áron Márton, István Kaszap, Sándor Bálint) nevéből hiányzott a státuszszó,
+      ezt is pótoltuk.
 
 ## Nyitott kérdések
 
@@ -227,8 +235,8 @@ Lezárt kérdések (a döntés a Döntések közt van rögzítve):
 
 ## Teendők a felhasználónál
 
-- A magyar 31–71. szent fordítása (6. fázis), és a 71 AI-generált `recognition`
-  szöveg átnézése.
+- A 71 AI-generált `recognition` szöveg és a magyar fordítás átnézése (a
+  fordítás megvan, de nyelvész nem ellenőrizte).
 - A magyar fordítás tartalmi ellenőrzése (a szentek magyar neve, a
   `native_name` helyessége és a magyar forráslinkek hitelessége egyházi
   szempontból — ezt nem tudom ellenőrizni).
