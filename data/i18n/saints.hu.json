@@ -1,0 +1,124 @@
+{
+  "saints": {
+    "laszlo-batthyany-strattmann": {
+      "name": "Boldog Batthyány-Strattmann László",
+      "recognition": "fehér orvosi köpeny, sztetoszkóp a nyakában, faragott rózsafüzér összekulcsolt kezében"
+    },
+    "elizabeth-of-hungary": {
+      "name": "Árpád-házi Szent Erzsébet",
+      "recognition": "fehér fátyol kis arany korona alatt, sötétvörös palást, rózsák és kenyér a palástban"
+    },
+    "teresa-of-calcutta": {
+      "name": "Kalkuttai Szent Teréz",
+      "recognition": "kék csíkos fehér szári a fején, kis feszület a vállán, rózsafüzér a derekán"
+    },
+    "mary-mother-of-god": {
+      "name": "Szűz Mária, Isten Anyja",
+      "recognition": "mélyvörös, arannyal szegett maforion, Gyermek Jézus a karjában, arany csillag mindkét vállán és a homlokán"
+    },
+    "basil-the-great": {
+      "name": "Nagy Szent Vazul",
+      "recognition": "hosszú, hegyes fekete szakáll, kereszt mintás miseruha, evangéliumos könyv az egyik, áldás a másik kezében"
+    },
+    "gregory-nazianzen": {
+      "name": "Nazianzoszi Szent Gergely",
+      "recognition": "bozontos fehér szakáll, ritkás fehér hajkoszorú, evangéliumos tekercs és püspöki pásztorbot"
+    },
+    "therese-of-lisieux": {
+      "name": "Lisieux-i Szent Teréz (Kis Szent Teréz)",
+      "recognition": "fehér fátyol, barna kármelita ruha, rózsaszín rózsacsokor, rózsákkal átfont kis feszület"
+    },
+    "boldizsar-marton-father-marcell": {
+      "name": "Tiszteletreméltó Marton Boldizsár (Marcell atya)",
+      "recognition": "kerek drótkeretes szemüveg, sarutlan kármelita ruha, rózsafüzér, lelógó kis fakereszttel"
+    },
+    "damien-of-molokai": {
+      "name": "Molokai Szent Damján",
+      "recognition": "kerek szemüveg, leprától megnagyobbodott orr és fül, kopott fekete reverenda, foltos szalmakalap, fapipa"
+    },
+    "ladislaus-i-of-hungary": {
+      "name": "Szent László király",
+      "recognition": "két ágra fésült szakáll, hermelinpalást páncél fölött, aranykorona, csatabárd a kezében"
+    },
+    "carlo-acutis": {
+      "name": "Szent Carlo Acutis",
+      "recognition": "borzas sötét haj, sötétkék iskolai blézer, fából faragott rózsafüzér, kis arany szentségmutató"
+    },
+    "lorenzo-ruiz": {
+      "name": "Szent Lorenzo Ruiz",
+      "recognition": "fehér barong tagalog geometrikus mintás sávokkal, összekulcsolt kézre tekert rózsafüzér, zöld vértanúpálma"
+    },
+    "francis-xavier": {
+      "name": "Xavéri Szent Ferenc",
+      "recognition": "vékony, keskeny csíkokban hagyott szakáll, fekete jezsuita reverenda, magas gallérú fekete köpeny, mellére szorított feszület"
+    },
+    "ignatius-of-loyola": {
+      "name": "Loyolai Szent Ignác",
+      "recognition": "jellegzetesen hosszú orr, rövid ősz szakáll, fekete négyszögletű biretta, arany IHS-monogramos könyv"
+    },
+    "philip-neri": {
+      "name": "Néri Szent Fülöp",
+      "recognition": "hosszú, teljes fehér szakáll, kopasz fejtető, fekete oratoriánus reverenda széles fehér gallérral, lángoló szív a kezében"
+    },
+    "maria-magdolna-bodi": {
+      "name": "Boldog Bódi Mária Magdolna",
+      "recognition": "1940-es évekbeli magyar falusi ruha, kezét a biciklije kormányán nyugtatja, fehér liliom a mellén"
+    },
+    "john-paul-ii": {
+      "name": "Szent II. János Pál pápa",
+      "recognition": "fehér pápai reverenda és pileolus, magasan hátrahúzódó hajvonal, ezüst pásztorbot előredőlő Krisztus-alakkal"
+    },
+    "john-of-the-cross": {
+      "name": "Keresztes Szent János",
+      "recognition": "tonzúra, alig látható borosta, barna ruha fehér kármelita vállköpeny alatt, kis könyv tollal"
+    },
+    "pedro-calungsod": {
+      "name": "Szent Pedro Calungsod",
+      "recognition": "egyszerű fehér camisa ing, kis feszület zsinóron a mellén, sárgaréz csengő, zöld vértanúpálma"
+    },
+    "erasmus-of-formia": {
+      "name": "Formiai Szent Erazmus",
+      "recognition": "mélyvörös, harang alakú kazula, egyszerű fehér püspöki mitra, kötéllel körbetekert fa csörlő"
+    },
+    "mary-star-of-the-sea": {
+      "name": "Szűz Mária, a Tenger Csillaga",
+      "recognition": "tengerkék palást, mezítláb a hullámokon állva, fénylő nyolcágú csillag a feje fölött, kis fahajó a kezében"
+    },
+    "joseph-spouse-of-mary": {
+      "name": "Szent József, Szűz Mária jegyese",
+      "recognition": "okker tunika barna köpennyel, rövidre nyírt, őszülő szakáll, liliomot hajtó magas bot"
+    },
+    "joseph-with-the-child-jesus": {
+      "name": "Szent József a gyermek Jézussal",
+      "recognition": "okker tunika krémszínű köpennyel, közepes hosszúságú szakáll, a karján ülő Gyermek Jézus a szakállát húzogatja"
+    },
+    "joseph-the-worker": {
+      "name": "Munkás Szent József",
+      "recognition": "nyers vászon munkásruha bőrkötény fölött, forgács a ruháján, fa gyalu, öve mögé dugott fűrész"
+    },
+    "brendan-the-navigator": {
+      "name": "Hajós Szent Brendán",
+      "recognition": "kelta tonzúra hosszú fehér hajjal hátul, hosszú fehér szakáll, barna csuklyás köpeny, kis bőrcsónak a kezében"
+    },
+    "kinga-of-poland": {
+      "name": "Szent Kinga",
+      "recognition": "szegényes klarissza ruha, kis arany hercegi koronácska a fátylán, durva sótömb arany gyűrűvel benne"
+    },
+    "john-vianney": {
+      "name": "Arsi Szent János",
+      "recognition": "vállig érő, hullámos fehér haj, böjttől beesett, sovány arc, kopott fekete reverenda, lila gyóntatóstóla"
+    },
+    "mary-patroness-of-hungary": {
+      "name": "Magyarok Nagyasszonya",
+      "recognition": "Magyar Szent Korona a fején, aranyhímzéses vörös koronázási palást, Gyermek Jézus az egyik, jogar a másik karján"
+    },
+    "ceferino-gimenez-malla": {
+      "name": "Boldog Ceferino Giménez Malla",
+      "recognition": "sűrű ősz bajusz, 1930-as évekbeli sötét öltöny piros övvel, széles karimájú fekete kalap, rózsafüzér"
+    },
+    "teresa-benedicta-of-the-cross-edith-stein": {
+      "name": "Keresztről Nevezett Szent Terézia Benedikta (Edith Stein)",
+      "recognition": "barna kármelita ruha, sárga Dávid-csillag a mellén, hatalmas fakereszt öleli körül hátulról"
+    }
+  }
+}
