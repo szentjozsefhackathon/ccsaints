@@ -314,7 +314,6 @@
       "source": "https://www.britannica.com/biography/St-Ignatius-of-Loyola",
       "era_and_role": "Basque Spanish priest, founder and first Superior General of the Society of Jesus, 1491–1556, canonized 1622",
       "recognition": [
-        "long nose",
         "short grey beard",
         "black biretta",
         "book with IHS monogram"
@@ -1631,6 +1630,32 @@
           "a purple confessional stole folded neatly over his forearm (symbolizing his tireless ministry as a preacher and sought-after confessor)",
           "in his hand and not in his neck: a small blue-and-white devotional medallion or banner of Mary Most Holy Consolatrix ",
           "a small worn pocket notebook marked with the 'IHS' monogram tucked into his white Franciscan waist cord "
+        ]
+      }
+    },
+    {
+      "id": "lucy-of-syracuse",
+      "name": "Saint Lucy of Syracuse",
+      "status": "saint",
+      "source": "https://en.wikipedia.org/wiki/Saint_Lucy",
+      "era_and_role": "Sicilian noble virgin and martyr of Syracuse, patroness of the blind and of eyesight, c. 283–304, martyred under Diocletian",
+      "recognition": [
+        "candle wreath",
+        "long dark braid",
+        "dish with two eyes",
+        "martyr's palm",
+        "red sash"
+      ],
+      "features": {
+        "age_and_build": "slender young woman of about 20 with a smooth oval face, high forehead, warm olive Sicilian complexion, large clear dark almond-shaped eyes, and a straight delicate nose",
+        "hair": "distinctive long, thick dark-brown hair parted in the center and drawn back into one heavy braid that falls forward over her shoulder, with soft waves framing her temples, no veil, only the leafy wreath with small lit candles resting on top of her head",
+        "facial_hair": "none",
+        "expression": "serene, luminous and steady gaze with wide open eyes and a gentle, composed half-smile, calm despite her martyrdom",
+        "vestments": "late Roman-era dress: a long-sleeved warm-white tunic with a brick-red sash tied at the waist, and an olive-green mantle draped over her shoulders and fastened at the collar",
+        "attributes": [
+          "a wreath of green leaves worn on her head, holding four small lit white candles with tiny flames",
+          "a small gold dish held in one hand with two eyes resting on it",
+          "a green martyr's palm branch held in her other hand"
         ]
       }
     }
