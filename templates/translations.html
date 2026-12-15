@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "partials/_breadcrumb.html" import breadcrumb %}
+{% block breadcrumb %}{{ breadcrumb(breadcrumb_items) }}{% endblock %}
+{% block content %}
+<h1>{{ t("translations.h1") }}</h1>
+<p>{{ t("translations.intro") }}</p>
+
+<table class="model-table">
+  <thead>
+    <tr>
+      <th>{{ t("translations.col_lang") }}</th>
+      <th>{{ t("translations.col_complete") }}</th>
+      <th>{{ t("translations.col_name") }}</th>
+      <th>{{ t("translations.col_era") }}</th>
+      <th>{{ t("translations.col_recognition") }}</th>
+      <th>{{ t("translations.col_collections") }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.name }}{% if row.default %} <span class="hint">({{ t("translations.default_note") }})</span>{% endif %}</td>
+      <td>{{ row.saints_complete }} / {{ row.saints_total }}</td>
+      <td>{{ row.saint_fields.name }} / {{ row.saints_total }}</td>
+      <td>{{ row.saint_fields.era_and_role }} / {{ row.saints_total }}</td>
+      <td>{{ row.saint_fields.recognition }} / {{ row.saints_total }}</td>
+      <td>{{ row.collections_translated }} / {{ row.collections_total }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% for row in rows if not row.default %}
+<h2>{{ row.name }}: {{ t("translations.missing_h2") }}</h2>
+{% if row.missing_saints %}
+<p>{{ row.missing_saints | join(", ") }}</p>
+{% else %}
+<p>{{ t("translations.none_missing") }}</p>
+{% endif %}
+{% endfor %}
+
+<p><a class="btn" href="{{ translate_issue_url }}">{{ t("translations.add_button") }}</a></p>
+{% endblock %}

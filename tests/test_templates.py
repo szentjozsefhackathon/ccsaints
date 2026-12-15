@@ -8,13 +8,15 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
 from pngutil import write_png  # noqa: E402
 import build  # noqa: E402
+import i18n  # noqa: E402
 import pages  # noqa: E402
 import seo  # noqa: E402
 
 XSS_NAME = "Saint <script>alert(1)</script>"
+DATA = os.path.join(os.path.dirname(__file__), "..", "data")
 
 
-def make_fixture_site(tmp_root):
+def make_fixture_site(tmp_root, lang="en", saint_texts=None, collection_texts=None):
     os.makedirs(os.path.join(tmp_root, "images", "byzantine"))
     os.makedirs(os.path.join(tmp_root, "images", "cartoon"))
     write_png(os.path.join(tmp_root, "images", "byzantine", "xss-saint.png"), 300, 400)
@@ -100,15 +102,19 @@ def make_fixture_site(tmp_root):
         ]
     }
 
-    return pages.Site(collections_doc, saints_doc, tmp_root)
+    return pages.Site(
+        collections_doc, saints_doc, tmp_root, lang=lang,
+        saint_texts=saint_texts or {}, collection_texts=collection_texts or {},
+    )
 
 
 class TestTemplates(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls._tmp = tempfile.TemporaryDirectory()
+        cls.t = i18n.load_translator(DATA, "en")
         cls.site = make_fixture_site(cls._tmp.name)
-        cls.env = build.make_jinja_env()
+        cls.env = build.make_jinja_env(translator=cls.t)
         cls.site_dict = pages.base_site_dict(cls.site)
         cls.site_dict["google_site_verification"] = ""
 
@@ -135,7 +141,7 @@ class TestTemplates(unittest.TestCase):
 
     def test_home_page(self):
         ctx = build.build_home_context(self.site, has_webp=False)
-        page = build.make_page(seo.HOME_TITLE, seo.HOME_DESCRIPTION, "", [], "og/home.jpg", "alt")
+        page = build.make_page(seo.home_title(self.t), seo.home_description(self.t), "", [], "og/home.jpg", "alt")
         html = self.render("home.html", page=page, **ctx)
         self.assert_one_h1(html, "home")
         self.assert_no_unescaped_script(html, "home")
@@ -143,8 +149,7 @@ class TestTemplates(unittest.TestCase):
 
     def test_collection_page_escapes_and_has_one_h1(self):
         for key in self.site.collections:
-            ctx = build.build_collection_context(self.site, key, has_webp=False)
-            col = self.site.collections[key]
+            ctx = build.build_collection_context(self.site, key, has_webp=False, t=self.t)
             page = build.make_page("Title", "Description", f"collections/{key}/", [], "og/x.jpg", "alt")
             html = self.render("collection.html", page=page, **ctx)
             self.assert_one_h1(html, f"collection:{key}")
@@ -153,27 +158,29 @@ class TestTemplates(unittest.TestCase):
 
     def test_saint_page_escapes_and_has_one_h1(self):
         for saint in self.site.saints:
-            ctx = build.build_saint_context(self.site, saint, has_webp=False)
+            ctx = build.build_saint_context(self.site, saint, has_webp=False, t=self.t)
             page = build.make_page("Title", "Description", f"saints/{saint['id']}/", [], "og/x.jpg", "alt")
             html = self.render("saint.html", page=page, **ctx)
             self.assert_one_h1(html, f"saint:{saint['id']}")
             self.assert_internal_links_use_base_path(html, f"saint:{saint['id']}")
         xss_saint = self.site.saint_by_id("xss-saint")
-        ctx = build.build_saint_context(self.site, xss_saint, has_webp=False)
+        ctx = build.build_saint_context(self.site, xss_saint, has_webp=False, t=self.t)
         page = build.make_page("Title", "Description", "saints/xss-saint/", [], "og/x.jpg", "alt")
         html = self.render("saint.html", page=page, **ctx)
         self.assert_no_unescaped_script(html, "saint:xss-saint")
 
     def test_contribute_page(self):
-        ctx = build.build_contribute_context(self.site)
-        page = build.make_page(seo.CONTRIBUTE_TITLE, seo.CONTRIBUTE_DESCRIPTION, "contribute/", [], "og/contribute.jpg", "alt")
+        ctx = build.build_contribute_context(self.site, self.t)
+        page = build.make_page(seo.contribute_title(self.t), seo.contribute_description(self.t),
+                               "contribute/", [], "og/contribute.jpg", "alt")
         html = self.render("contribute.html", page=page, **ctx)
         self.assert_one_h1(html, "contribute")
         self.assert_no_unescaped_script(html, "contribute")
         self.assert_internal_links_use_base_path(html, "contribute")
 
     def test_404_page(self):
-        page = build.make_page(seo.NOT_FOUND_TITLE, seo.NOT_FOUND_DESCRIPTION, "404.html", [], "assets/social-default.png", "alt")
+        page = build.make_page(seo.not_found_title(self.t), seo.not_found_description(self.t),
+                               "404.html", [], "assets/social-default.png", "alt")
         html = self.render("404.html", page=page)
         self.assert_one_h1(html, "404")
 
@@ -181,13 +188,50 @@ class TestTemplates(unittest.TestCase):
         xss_saint = self.site.saint_by_id("xss-saint")
         jsonld_list = [{"@type": "Thing", "name": xss_saint["name"]}]
         page = build.make_page("Title", "Description", "saints/xss-saint/", jsonld_list, "og/x.jpg", "alt")
-        ctx = build.build_saint_context(self.site, xss_saint, has_webp=False)
+        ctx = build.build_saint_context(self.site, xss_saint, has_webp=False, t=self.t)
         html = self.render("saint.html", page=page, **ctx)
         self.assertNotIn("</script><script>alert(1)</script>", html)
         match = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
         self.assertIsNotNone(match)
         parsed = json.loads(match.group(1))
         self.assertEqual(parsed["name"], XSS_NAME)
+
+
+class TestHungarianVersion(unittest.TestCase):
+    """The Hungarian variant uses the same templates with translated strings and its own URL prefix."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = tempfile.TemporaryDirectory()
+        cls.t = i18n.load_translator(DATA, "hu")
+        cls.site = make_fixture_site(
+            cls._tmp.name, lang="hu",
+            saint_texts={"normal-saint": {"name": "Normál Szent"}},
+        )
+        cls.env = build.make_jinja_env(lang="hu", translator=cls.t)
+        cls.site_dict = pages.base_site_dict(cls.site)
+        cls.site_dict["google_site_verification"] = ""
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    def test_home_page_is_hungarian(self):
+        ctx = build.build_home_context(self.site, has_webp=False)
+        page = build.make_page(seo.home_title(self.t), seo.home_description(self.t), "hu/", [], "og/hu/home.jpg", "alt",
+                               lang="hu")
+        html = self.env.get_template("home.html").render(site=self.site_dict, page=page, **ctx)
+        self.assertIn('<html lang="hu"', html)
+        self.assertIn("szabad Creative Commons portréi", html)
+        self.assertIn("Normál Szent", html)
+
+    def test_untranslated_saint_falls_back_to_english(self):
+        saint = self.site.saint_by_id("xss-saint")
+        self.assertTrue(saint["fallback"])
+        ctx = build.build_saint_context(self.site, saint, has_webp=False, t=self.t)
+        page = build.make_page("Title", "Description", "hu/saints/xss-saint/", [], "og/hu/x.jpg", "alt", lang="hu")
+        html = self.env.get_template("saint.html").render(site=self.site_dict, page=page, **ctx)
+        self.assertIn(self.t.t("fallback.title"), html)
 
 
 if __name__ == "__main__":

@@ -5,11 +5,18 @@
 {% from "partials/_ai_notice.html" import ai_notice %}
 {% block breadcrumb %}{{ breadcrumb(breadcrumb_items) }}{% endblock %}
 {% block content %}
-<h1>{{ saint.name }}</h1>
-<p>Free CC0 portraits of {{ saint.name }}, {{ saint.era_and_role }}, made with AI image generation. Available in {{ rendered_count }} collection{{ "s" if rendered_count != 1 else "" }}.</p>
+<h1{% if 'name' in saint.fallback %} lang="en"{% endif %}>{{ saint.display_name }}{% if saint.fallback %} <span class="fallback-badge" title="{{ t('fallback.title') }}">EN</span>{% endif %}</h1>
+<p{% if 'era_and_role' in saint.fallback %} lang="en"{% endif %}>{{ t("saint.intro_one" if rendered_count == 1 else "saint.intro_other", name=saint.name, era=saint.era_and_role, count=rendered_count) }}</p>
 {{ ai_notice() }}
 {% if saint.source %}
 <!--<p class="source">Source: <a href="{{ saint.source }}">{{ saint.source }}</a></p>-->
+{% endif %}
+
+{% if saint.recognition %}
+<div class="recognition-box">
+  <h2>{{ t("saint.recognition_h2") }}</h2>
+  <p{% if 'recognition' in saint.fallback %} lang="en"{% endif %}>{{ saint.recognition }}</p>
+</div>
 {% endif %}
 
 <div class="grid">
@@ -19,15 +26,16 @@
 </div>
 
 <div class="details-box">
-  <h2>Saint-specific details</h2>
+  <h2>{{ t("saint.details_h2") }}</h2>
+  <p class="hint">{{ t("saint.prompt_english_note") }}</p>
   <dl>
-    <dt>Age and build</dt><dd>{{ saint.features.age_and_build }}</dd>
-    <dt>Hair</dt><dd>{{ saint.features.hair }}</dd>
-    <dt>Facial hair</dt><dd>{{ saint.features.facial_hair }}</dd>
-    <dt>Expression</dt><dd>{{ saint.features.expression }}</dd>
-    <dt>Vestments</dt><dd>{{ saint.features.vestments }}</dd>
+    <dt>{{ t("feature.age_and_build") }}</dt><dd>{{ saint.features.age_and_build }}</dd>
+    <dt>{{ t("feature.hair") }}</dt><dd>{{ saint.features.hair }}</dd>
+    <dt>{{ t("feature.facial_hair") }}</dt><dd>{{ saint.features.facial_hair }}</dd>
+    <dt>{{ t("feature.expression") }}</dt><dd>{{ saint.features.expression }}</dd>
+    <dt>{{ t("feature.vestments") }}</dt><dd>{{ saint.features.vestments }}</dd>
     {% if saint.features.attributes %}
-    <dt>Attributes</dt>
+    <dt>{{ t("feature.attributes") }}</dt>
     <dd>
       <ul>
         {% for a in saint.features.attributes %}<li>{{ a }}</li>{% endfor %}

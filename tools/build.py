@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the static site into _site/ (PROJECT_PLAN.md section 7)."""
+"""Build the static site into _site/ (PROJECT_PLAN.md section 7), once per language."""
 
 import json
 import os
@@ -30,6 +30,7 @@ if not os.environ.get("CCSAINTS_FORCE_NO_PILLOW"):
     except ImportError:
         HAS_PILLOW = False
 
+import i18n  # noqa: E402
 import pages  # noqa: E402
 import promptlib  # noqa: E402
 import seo  # noqa: E402
@@ -44,18 +45,19 @@ ASSETS_DIR = os.path.join(REPO_ROOT, "assets")
 ISSUE_FORM_PATH = os.path.join(REPO_ROOT, ".github", "ISSUE_TEMPLATE", "submit-render.yml")
 OUTPUT_DIR = os.path.join(REPO_ROOT, "_site")
 SOCIAL_DEFAULT_REL = "assets/social-default.png"
-FALLBACK_OG_ALT = "CCSaints — free Creative Commons CC0 saint portraits"
+TRANSLATE_ISSUE_URL = f"{pages.REPO_URL}/issues/new?template=translate-saint.yml"
 
 
 # ---------------------------------------------------------------------------
-# Jinja environment
+# Jinja environment (one per language, so url() and t() are bound to it)
 # ---------------------------------------------------------------------------
 
 def jsonld_filter(obj):
     return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
 
 
-def make_jinja_env():
+def make_jinja_env(lang=pages.DEFAULT_LANG, translator=None):
+    translator = translator or i18n.load_translator(DATA_DIR, lang)
     env = jinja2.Environment(
         loader=jinja2.FileSystemLoader(TEMPLATES_DIR),
         autoescape=jinja2.select_autoescape(["html", "xml"]),
@@ -63,9 +65,12 @@ def make_jinja_env():
         trim_blocks=True,
         lstrip_blocks=True,
     )
-    env.filters["url"] = lambda path="": pages.url(path)
+    env.filters["url"] = lambda path="": pages.url(path, lang)
+    env.filters["asset"] = lambda path="": pages.asset(path)
     env.filters["absurl"] = lambda path="": pages.absurl(path)
     env.filters["jsonld"] = jsonld_filter
+    env.globals["t"] = translator.t
+    env.globals["lang"] = lang
     return env
 
 
@@ -100,13 +105,24 @@ def lastmod_for(paths):
 # Page metadata helper
 # ---------------------------------------------------------------------------
 
-def make_page(title, description, path, jsonld_list, og_image_path, og_alt, robots=None, og_type="website"):
+def site_dict_for(site):
+    """Site-wide template variables for one language version."""
+    site_dict = pages.base_site_dict(site)
+    site_dict["google_site_verification"] = GOOGLE_SITE_VERIFICATION
+    return site_dict
+
+
+def make_page(title, description, path, jsonld_list, og_image_path, og_alt, robots=None, og_type="website",
+              lang=pages.DEFAULT_LANG, alternates=None, og_locale="en_US"):
     robots = robots or "index,follow,max-image-preview:large"
     mime = "image/jpeg" if og_image_path.endswith(".jpg") else "image/png"
     return {
         "title": title,
         "description": description,
         "path": path,
+        "canonical_url": pages.absurl(path, lang),
+        "x_default_url": pages.absurl(path),
+        "alternates": alternates or [],
         "robots": robots,
         "og": {
             "image_path": og_image_path,
@@ -115,6 +131,7 @@ def make_page(title, description, path, jsonld_list, og_image_path, og_alt, robo
             "alt": og_alt,
             "type": og_type,
             "mime": mime,
+            "locale": og_locale,
         },
         "jsonld": jsonld_list,
     }
@@ -172,7 +189,7 @@ def build_home_context(site, has_webp):
     return {"collections": collections_list, "saints": saints_list, "has_webp": has_webp}
 
 
-def build_collection_context(site, key, has_webp):
+def build_collection_context(site, key, has_webp, t):
     col = site.collections[key]
     # Rendered saints first, then missing ones; alphabetical by name within
     # each group. `id` is the slugified name without its status word, so
@@ -194,20 +211,21 @@ def build_collection_context(site, key, has_webp):
         "reference": site.reference_info(key),
         "has_webp": has_webp,
         "has_missing_here": has_missing_here,
-        "saint_fields": pages.SAINT_FIELDS,
-        "breadcrumb_items": [("Home", pages.url("")), (col["title"], pages.url(f"collections/{key}/"))],
+        "saint_fields": localized_saint_fields(t),
+        "breadcrumb_items": [(t("nav.home"), pages.url("", site.lang)), (col["title"], pages.url(f"collections/{key}/", site.lang))],
     }
 
 
-def build_saint_context(site, saint, has_webp):
+def build_saint_context(site, saint, has_webp, t):
     sections = []
     eager_assigned = False
+    english = site.english(saint)
     for key, col in site.collections.items():
         render = saint["renders"].get(key)
         prompt_text = site.prompt_for(saint, key)
         negative_text = site.negative_for(saint, key)
         if render is None:
-            issue_url, omitted = pages.submit_issue_url(saint, col, prompt_text)
+            issue_url, omitted = pages.submit_issue_url(english, col, prompt_text)
         else:
             issue_url, omitted = None, False
         lazy = True
@@ -232,11 +250,23 @@ def build_saint_context(site, saint, has_webp):
         "rendered_count": len(saint["renders"]),
         "aspect_ratio": site.shared_rules["aspect_ratio"],
         "has_webp": has_webp,
-        "breadcrumb_items": [("Home", pages.url("")), (saint["name"], pages.url(f"saints/{saint['id']}/"))],
+        "breadcrumb_items": [(t("nav.home"), pages.url("", site.lang)), (saint["name"], pages.url(f"saints/{saint['id']}/", site.lang))],
     }
 
 
-def build_contribute_context(site):
+def localized_saint_fields(t):
+    fields = []
+    for f in pages.SAINT_FIELDS:
+        fields.append({
+            "id": f["id"],
+            "label": t(f"field.{f['id']}.label"),
+            "example": f["example"],
+            "rule": t(f"field.{f['id']}.rule"),
+        })
+    return fields
+
+
+def build_contribute_context(site, t):
     models = [
         {
             "title": col["title"],
@@ -249,9 +279,9 @@ def build_contribute_context(site):
         col = site.collections[key]
         missing.append(
             {
-                "saint_name": saint["name"],
+                "saint_name": saint["display_name"],
                 "collection_title": col["title"],
-                "dialog_url": pages.url(f"saints/{saint['id']}/") + f"#dlg-{key}",
+                "dialog_url": pages.url(f"saints/{saint['id']}/", site.lang) + f"#dlg-{key}",
             }
         )
     skeleton = {
@@ -274,29 +304,39 @@ def build_contribute_context(site):
         "missing": missing,
         "aspect_ratio": site.shared_rules["aspect_ratio"],
         "min_long_side": site.shared_rules["min_long_side"],
-        "saint_fields": pages.SAINT_FIELDS,
+        "saint_fields": localized_saint_fields(t),
         "saint_skeleton_json": json.dumps(skeleton, indent=2),
     }
 
 
+def build_translations_context(rows, t, lang):
+    return {
+        "rows": rows,
+        "translate_issue_url": TRANSLATE_ISSUE_URL,
+        "breadcrumb_items": [(t("nav.home"), pages.url("", lang)), (t("translations.h1"), pages.url("translations/", lang))],
+    }
+
+
 # ---------------------------------------------------------------------------
-# Social images (section 9.8)
+# Social images (section 9.8), one set per language
 # ---------------------------------------------------------------------------
 
-def generate_social_images(site, warnings):
-    """Returns dict: page key -> relative og image path (e.g. "og/home.jpg")."""
+def og_rel(lang, name):
+    if lang == pages.DEFAULT_LANG:
+        return f"og/{name}"
+    return f"og/{lang}/{name}"
+
+
+def generate_social_images(site, t, warnings, cache):
+    """Returns dict: page key -> relative og image path for this language."""
     og_paths = {}
     if not HAS_PILLOW:
-        warnings.append("Pillow is not installed: social images were skipped, using assets/social-default.png")
         return og_paths
-
-    cache_path = os.path.join(OUTPUT_DIR, "og", ".hashes.json")
-    cache = socialimage.load_cache(cache_path)
 
     def src_path(collection_key, render):
         return os.path.join(REPO_ROOT, site.collections[collection_key]["folder"], render["file"])
 
-    # Home: first render of each collection, then more up to 8.
+    lang = site.lang
     home_sources = []
     seen = set()
     for key in site.collections:
@@ -313,31 +353,30 @@ def generate_social_images(site, warnings):
                 home_sources.append(src_path(key, s["renders"][key]))
                 seen.add(token)
 
-    out = os.path.join(OUTPUT_DIR, "og", "home.jpg")
-    socialimage.render_cached(cache, "home", home_sources, "CCSaints", "Saint portrait collections", out)
-    og_paths["home"] = "og/home.jpg"
+    out = os.path.join(OUTPUT_DIR, og_rel(lang, "home.jpg"))
+    socialimage.render_cached(cache, f"home:{lang}", home_sources, t("og.home.line1"), t("og.home.line2"), out)
+    og_paths["home"] = og_rel(lang, "home.jpg")
 
-    out = os.path.join(OUTPUT_DIR, "og", "contribute.jpg")
-    socialimage.render_cached(cache, "contribute", home_sources, "Contribute", "Contribute free CC0 saint portraits", out)
-    og_paths["contribute"] = "og/contribute.jpg"
+    out = os.path.join(OUTPUT_DIR, og_rel(lang, "contribute.jpg"))
+    socialimage.render_cached(cache, f"contribute:{lang}", home_sources, t("og.contribute.line1"), t("og.contribute.line2"), out)
+    og_paths["contribute"] = og_rel(lang, "contribute.jpg")
 
     for key, col in site.collections.items():
         rendered = site.saints_with_render(key)
         sources = [src_path(key, s["renders"][key]) for s in rendered]
-        line2 = f"{len(rendered)} saints · made with {col['model']['name']}"
-        out = os.path.join(OUTPUT_DIR, "og", "collections", f"{key}.jpg")
-        socialimage.render_cached(cache, f"collection:{key}", sources, col["title"], line2, out)
-        og_paths[f"collection:{key}"] = f"og/collections/{key}.jpg"
+        line2 = t("og.collection.line2", count=len(rendered), model=col["model"]["name"])
+        out = os.path.join(OUTPUT_DIR, og_rel(lang, f"collections/{key}.jpg"))
+        socialimage.render_cached(cache, f"collection:{key}:{lang}", sources, col["title"], line2, out)
+        og_paths[f"collection:{key}"] = og_rel(lang, f"collections/{key}.jpg")
 
     for saint in site.saints:
         sources = [src_path(key, saint["renders"][key]) for key in saint["renders"]]
         short_titles = [site.collections[key]["short_title"] for key in saint["renders"]]
-        line2 = " · ".join(short_titles) if short_titles else "Portrait wanted"
-        out = os.path.join(OUTPUT_DIR, "og", "saints", f"{saint['id']}.jpg")
-        socialimage.render_cached(cache, f"saint:{saint['id']}", sources, saint["name"], line2, out)
-        og_paths[f"saint:{saint['id']}"] = f"og/saints/{saint['id']}.jpg"
+        line2 = " · ".join(short_titles) if short_titles else t("og.saint.empty")
+        out = os.path.join(OUTPUT_DIR, og_rel(lang, f"saints/{saint['id']}.jpg"))
+        socialimage.render_cached(cache, f"saint:{saint['id']}:{lang}", sources, saint["display_name"], line2, out)
+        og_paths[f"saint:{saint['id']}"] = og_rel(lang, f"saints/{saint['id']}.jpg")
 
-    socialimage.save_cache(cache_path, cache)
     return og_paths
 
 
@@ -362,6 +401,168 @@ def generate_webp_thumbnails(site):
 
 
 # ---------------------------------------------------------------------------
+# Per-language pages
+# ---------------------------------------------------------------------------
+
+def page_alternates(langs, path):
+    return [
+        {
+            "lang": lang["code"],
+            "name": lang["name"],
+            "href": pages.url(path, lang["code"]),
+            "abs": pages.absurl(path, lang["code"]),
+        }
+        for lang in langs
+    ]
+
+
+def language_pages(site, t, langs, has_webp, og_paths, coverage_rows, default_lang):
+    """Returns (rendered_pages, page_meta) for one language; output paths are relative to the language root."""
+    lang = site.lang
+    site_dict = site_dict_for(site)
+
+    def og_for(page_key):
+        return og_paths.get(page_key, SOCIAL_DEFAULT_REL)
+
+    def alt(path):
+        return page_alternates(langs, path)
+
+    rendered = []
+    meta = []
+    site_title = seo.home_title(t)
+    site_desc = seo.home_description(t)
+
+    home_ctx = build_home_context(site, has_webp)
+    home_jsonld = [seo.website_jsonld(t, lang), seo.organization_jsonld()]
+    page = make_page(site_title, site_desc, "", home_jsonld, og_for("home"), t("og.home.alt"),
+                     lang=lang, alternates=alt(""), og_locale=site.og_locale)
+    rendered.append(("home.html", "index.html", {**home_ctx, "site": site_dict, "page": page}))
+    meta.append(("/", site_title, site_desc))
+
+    for key, col in site.collections.items():
+        ctx = build_collection_context(site, key, has_webp, t)
+        title = seo.collection_title(t, col["short_title"])
+        description = seo.collection_description(t, col["short_title"], col["rendered_count"], col["total_count"], col["model"]["name"])
+        path = f"collections/{key}/"
+        jsonld_list = [
+            seo.collection_page_jsonld(t, site, col),
+            seo.breadcrumb_jsonld([(t("nav.home"), ""), (col["title"], path)], lang),
+        ]
+        alt_text = t("og.collection.alt", title=col["title"])
+        page = make_page(title, description, path, jsonld_list, og_for(f"collection:{key}"), alt_text,
+                         lang=lang, alternates=alt(path), og_locale=site.og_locale)
+        rendered.append(("collection.html", f"collections/{key}/index.html", {**ctx, "site": site_dict, "page": page}))
+        meta.append((f"/collections/{key}/", title, description))
+
+    for saint in site.saints:
+        ctx = build_saint_context(site, saint, has_webp, t)
+        short_titles = [site.collections[k]["short_title"] for k in saint["renders"]]
+        title = seo.saint_title(t, saint["name"])
+        description = seo.saint_description(t, saint["name"], saint["era_and_role"], short_titles)
+        path = f"saints/{saint['id']}/"
+        jsonld_list = seo.saint_image_objects(t, site, saint) + [
+            seo.breadcrumb_jsonld([(t("nav.home"), ""), (saint["name"], path)], lang)
+        ]
+        alt_text = t("og.saint.alt", name=saint["display_name"])
+        page = make_page(title, description, path, jsonld_list, og_for(f"saint:{saint['id']}"), alt_text,
+                         lang=lang, alternates=alt(path), og_locale=site.og_locale)
+        rendered.append(("saint.html", f"saints/{saint['id']}/index.html", {**ctx, "site": site_dict, "page": page}))
+        meta.append((f"/saints/{saint['id']}/", title, description))
+
+    ctx = build_contribute_context(site, t)
+    contribute_title = seo.contribute_title(t)
+    contribute_desc = seo.contribute_description(t)
+    jsonld_list = [
+        seo.webpage_jsonld(contribute_title, contribute_desc, lang),
+        seo.breadcrumb_jsonld([(t("nav.home"), ""), (t("nav.contribute"), "contribute/")], lang),
+    ]
+    page = make_page(contribute_title, contribute_desc, "contribute/", jsonld_list, og_for("contribute"),
+                     t("og.contribute.alt"), lang=lang, alternates=alt("contribute/"), og_locale=site.og_locale)
+    rendered.append(("contribute.html", "contribute/index.html", {**ctx, "site": site_dict, "page": page}))
+    meta.append(("/contribute/", contribute_title, contribute_desc))
+
+    tr_title = seo.translations_title(t)
+    tr_desc = seo.translations_description(t)
+    tr_ctx = build_translations_context(coverage_rows, t, lang)
+    page = make_page(tr_title, tr_desc, "translations/", [
+        seo.webpage_jsonld(tr_title, tr_desc, lang),
+        seo.breadcrumb_jsonld([(t("nav.home"), ""), (t("translations.h1"), "translations/")], lang),
+    ], SOCIAL_DEFAULT_REL, t("og.contribute.alt"), lang=lang, alternates=alt("translations/"), og_locale=site.og_locale)
+    rendered.append(("translations.html", "translations/index.html", {**tr_ctx, "site": site_dict, "page": page}))
+    meta.append(("/translations/", tr_title, tr_desc))
+
+    return rendered, meta
+
+
+def check_meta(meta, label, errors):
+    seen_titles = {}
+    seen_descriptions = {}
+    for path, title, description in meta:
+        where = f"[{label}] {path}"
+        if len(title) > seo.MAX_TITLE:
+            errors.append(f"{where}: title is {len(title)} characters, over the {seo.MAX_TITLE} limit")
+        if len(description) > seo.MAX_DESC:
+            errors.append(f"{where}: description is {len(description)} characters, over the {seo.MAX_DESC} limit")
+        if len(description) < seo.MIN_DESC:
+            print(f"WARNING: {where}: description is only {len(description)} characters, below the recommended {seo.MIN_DESC}")
+        if title in seen_titles:
+            errors.append(f"{where}: title duplicates the title of {seen_titles[title]}")
+        seen_titles[title] = path
+        if description in seen_descriptions:
+            errors.append(f"{where}: description duplicates the description of {seen_descriptions[description]}")
+        seen_descriptions[description] = path
+
+
+def sitemap_entries(site, langs, t):
+    """Sitemap entries for one language's pages, each with its hreflang alternates."""
+    lang = site.lang
+    lastmod_data = [os.path.join(DATA_DIR, "collections.json"), os.path.join(DATA_DIR, "saints.json")]
+    entries = []
+
+    def entry(path, lastmod_paths, images):
+        return {
+            "loc": pages.absurl(path, lang),
+            "lastmod": lastmod_for(lastmod_paths),
+            "images": images,
+            "alternates": [{"lang": a["lang"], "href": a["abs"]} for a in page_alternates(langs, path)],
+        }
+
+    entries.append(entry("", lastmod_data, []))
+    for key, col in site.collections.items():
+        rendered = site.saints_with_render(key)
+        image_files = [os.path.join(REPO_ROOT, col["folder"], s["renders"][key]["file"]) for s in rendered]
+        entries.append(entry(
+            f"collections/{key}/",
+            lastmod_data + image_files,
+            [
+                {
+                    "loc": pages.absurl(f"images/{key}/{s['renders'][key]['file']}"),
+                    "title": seo.image_alt(t, s, col),
+                }
+                for s in rendered
+            ],
+        ))
+    for saint in site.saints:
+        image_files = [
+            os.path.join(REPO_ROOT, site.collections[k]["folder"], saint["renders"][k]["file"]) for k in saint["renders"]
+        ]
+        entries.append(entry(
+            f"saints/{saint['id']}/",
+            [os.path.join(DATA_DIR, "saints.json")] + image_files,
+            [
+                {
+                    "loc": pages.absurl(f"images/{k}/{saint['renders'][k]['file']}"),
+                    "title": seo.image_alt(t, saint, site.collections[k]),
+                }
+                for k in saint["renders"]
+            ],
+        ))
+    entries.append(entry("contribute/", lastmod_data, []))
+    entries.append(entry("translations/", lastmod_data, []))
+    return entries
+
+
+# ---------------------------------------------------------------------------
 # Main build
 # ---------------------------------------------------------------------------
 
@@ -372,18 +573,36 @@ def main():
     collections_doc, saints_doc = sitedata.load_data(DATA_DIR)
     errors, data_warnings = sitedata.validate(collections_doc, saints_doc, REPO_ROOT, ISSUE_FORM_PATH)
     warnings.extend(data_warnings)
+    langs = i18n.load_languages(DATA_DIR)
+    i18n_errors, i18n_warnings = i18n.validate_i18n(DATA_DIR, saints_doc, collections_doc, langs)
+    errors.extend(i18n_errors)
+    warnings.extend(i18n_warnings)
     if errors:
         for e in errors:
             print(f"ERROR: {e}", file=sys.stderr)
         sys.exit(1)
 
-    site = pages.Site(collections_doc, saints_doc, REPO_ROOT)
+    default = i18n.default_language(langs)
+    sites = {}
+    translators = {}
+    for lang in langs:
+        code = lang["code"]
+        translators[code] = i18n.load_translator(DATA_DIR, code)
+        site = pages.Site(
+            collections_doc, saints_doc, REPO_ROOT, lang=code,
+            saint_texts=i18n.load_saint_texts(DATA_DIR, code),
+            collection_texts=i18n.load_collection_texts(DATA_DIR, code),
+        )
+        site.languages = [{"code": l["code"], "name": l["name"]} for l in langs]
+        site.og_locale = lang["og_locale"]
+        sites[code] = site
+    default_site = sites[default]
+    coverage_rows = i18n.coverage(saints_doc, collections_doc, langs, DATA_DIR)
 
     if os.path.isdir(OUTPUT_DIR):
         shutil.rmtree(OUTPUT_DIR)
     os.makedirs(OUTPUT_DIR)
 
-    # Copy assets/
     if os.path.isdir(ASSETS_DIR):
         shutil.copytree(ASSETS_DIR, os.path.join(OUTPUT_DIR, "assets"))
 
@@ -409,12 +628,12 @@ def main():
                 "assets/social-default.png is missing and Pillow is not installed, so it could not be generated (TODO(owner))."
             )
 
-    # Copy original PNGs unchanged
+    # Original PNGs are shared by every language: copied once.
     images_processed = 0
-    for key, col in site.collections.items():
+    for key, col in default_site.collections.items():
         dst_dir = os.path.join(OUTPUT_DIR, "images", key)
         os.makedirs(dst_dir, exist_ok=True)
-        for saint in site.saints_with_render(key):
+        for saint in default_site.saints_with_render(key):
             render = saint["renders"][key]
             src = os.path.join(REPO_ROOT, col["folder"], render["file"])
             shutil.copy2(src, os.path.join(dst_dir, render["file"]))
@@ -422,166 +641,74 @@ def main():
 
     has_webp = HAS_PILLOW
     if HAS_PILLOW:
-        generate_webp_thumbnails(site)
+        generate_webp_thumbnails(default_site)
     else:
         warnings.append("Pillow is not installed: using the original PNGs, no WebP thumbnails were generated.")
 
-    og_paths = generate_social_images(site, warnings)
+    cache = socialimage.load_cache(os.path.join(OUTPUT_DIR, "og", ".hashes.json")) if HAS_PILLOW else {}
+    og_by_lang = {}
+    for code, site in sites.items():
+        og_by_lang[code] = generate_social_images(site, translators[code], warnings, cache) if HAS_PILLOW else {}
+    if HAS_PILLOW:
+        socialimage.save_cache(os.path.join(OUTPUT_DIR, "og", ".hashes.json"), cache)
 
-    def og_for(page_key):
-        return og_paths.get(page_key, SOCIAL_DEFAULT_REL)
+    meta_errors = []
+    rendered_all = {}
+    for code, site in sites.items():
+        rendered, meta = language_pages(
+            site, translators[code], langs, has_webp, og_by_lang[code], coverage_rows, default,
+        )
+        check_meta(meta, code, meta_errors)
+        rendered_all[code] = rendered
 
-    env = make_jinja_env()
-    site_dict = pages.base_site_dict(site)
-    site_dict["google_site_verification"] = GOOGLE_SITE_VERIFICATION
-
-    rendered_pages = []  # (template_name, out_rel_path, context)
-    page_meta = []  # (path, title, description) for duplicate/length checks
-
-    # --- Home ---
-    home_ctx = build_home_context(site, has_webp)
-    home_jsonld = [seo.website_jsonld(), seo.organization_jsonld()]
-    home_page = make_page(seo.HOME_TITLE, seo.HOME_DESCRIPTION, "", home_jsonld, og_for("home"), FALLBACK_OG_ALT)
-    rendered_pages.append(("home.html", "index.html", {**home_ctx, "site": site_dict, "page": home_page}))
-    page_meta.append(("/", seo.HOME_TITLE, seo.HOME_DESCRIPTION))
-
-    # --- Collections ---
-    for key, col in site.collections.items():
-        ctx = build_collection_context(site, key, has_webp)
-        title = seo.collection_title(col["short_title"])
-        description = seo.collection_description(col["short_title"], col["rendered_count"], col["total_count"], col["model"]["name"])
-        jsonld_list = [seo.collection_page_jsonld(site, col), seo.breadcrumb_jsonld([("Home", ""), (col["title"], f"collections/{key}/")])]
-        alt = f"{col['title']} — free CC0 saint portraits"
-        page = make_page(title, description, f"collections/{key}/", jsonld_list, og_for(f"collection:{key}"), alt)
-        rendered_pages.append(("collection.html", f"collections/{key}/index.html", {**ctx, "site": site_dict, "page": page}))
-        page_meta.append((f"/collections/{key}/", title, description))
-
-    # --- Saints ---
-    for saint in site.saints:
-        ctx = build_saint_context(site, saint, has_webp)
-        short_titles = [site.collections[k]["short_title"] for k in saint["renders"]]
-        title = seo.saint_title(saint["name"])
-        description = seo.saint_description(saint["name"], saint["era_and_role"], short_titles)
-        jsonld_list = seo.saint_image_objects(site, saint) + [
-            seo.breadcrumb_jsonld([("Home", ""), (saint["name"], f"saints/{saint['id']}/")])
-        ]
-        alt = f"{saint['name']} — free CC0 saint portraits"
-        page = make_page(title, description, f"saints/{saint['id']}/", jsonld_list, og_for(f"saint:{saint['id']}"), alt)
-        rendered_pages.append(("saint.html", f"saints/{saint['id']}/index.html", {**ctx, "site": site_dict, "page": page}))
-        page_meta.append((f"/saints/{saint['id']}/", title, description))
-
-    # --- Contribute ---
-    ctx = build_contribute_context(site)
-    jsonld_list = [
-        seo.webpage_jsonld(seo.CONTRIBUTE_TITLE, seo.CONTRIBUTE_DESCRIPTION),
-        seo.breadcrumb_jsonld([("Home", ""), ("Contribute", "contribute/")]),
-    ]
-    page = make_page(seo.CONTRIBUTE_TITLE, seo.CONTRIBUTE_DESCRIPTION, "contribute/", jsonld_list, og_for("contribute"), FALLBACK_OG_ALT)
-    rendered_pages.append(("contribute.html", "contribute/index.html", {**ctx, "site": site_dict, "page": page}))
-    page_meta.append(("/contribute/", seo.CONTRIBUTE_TITLE, seo.CONTRIBUTE_DESCRIPTION))
-
-    # --- 404 ---
-    page = make_page(
-        seo.NOT_FOUND_TITLE, seo.NOT_FOUND_DESCRIPTION, "404.html", [], SOCIAL_DEFAULT_REL, FALLBACK_OG_ALT, robots="noindex,follow"
-    )
-    rendered_pages.append(("404.html", "404.html", {"site": site_dict, "page": page}))
-
-    # --- Title/description duplicate + length checks (section 9.2) ---
-    seen_titles = {}
-    seen_descriptions = {}
-    for path, title, description in page_meta:
-        if len(title) > seo.MAX_TITLE:
-            errors_total.append(f"{path}: title is {len(title)} characters, over the {seo.MAX_TITLE} limit")
-        if len(description) > seo.MAX_DESC:
-            errors_total.append(f"{path}: description is {len(description)} characters, over the {seo.MAX_DESC} limit")
-        if len(description) < seo.MIN_DESC:
-            warnings.append(f"{path}: description is only {len(description)} characters, below the recommended {seo.MIN_DESC}")
-        if title in seen_titles:
-            errors_total.append(f"{path}: title duplicates the title of {seen_titles[title]}")
-        seen_titles[title] = path
-        if description in seen_descriptions:
-            errors_total.append(f"{path}: description duplicates the description of {seen_descriptions[description]}")
-        seen_descriptions[description] = path
-
-    if errors_total:
-        for e in errors_total:
+    if meta_errors:
+        for e in meta_errors:
             print(f"ERROR: {e}", file=sys.stderr)
         sys.exit(1)
 
-    # --- Render HTML pages ---
     pages_written = 0
-    for template_name, out_rel_path, context in rendered_pages:
-        template = env.get_template(template_name)
-        html = template.render(**context)
-        out_path = os.path.join(OUTPUT_DIR, out_rel_path)
-        os.makedirs(os.path.dirname(out_path), exist_ok=True)
-        with open(out_path, "w", encoding="utf-8") as f:
-            f.write(html)
-        pages_written += 1
+    for code, rendered in rendered_all.items():
+        env = make_jinja_env(code, translators[code])
+        root = "" if code == default else f"{code}/"
+        for template_name, out_rel_path, context in rendered:
+            template = env.get_template(template_name)
+            html = template.render(**context)
+            out_path = os.path.join(OUTPUT_DIR, root + out_rel_path)
+            os.makedirs(os.path.dirname(out_path), exist_ok=True)
+            with open(out_path, "w", encoding="utf-8") as f:
+                f.write(html)
+            pages_written += 1
 
-    # --- SEO files: sitemap.xml, robots.txt, llms.txt ---
-    sitemap_entries = []
-
-    sitemap_entries.append(
-        {
-            "loc": pages.absurl(""),
-            "lastmod": lastmod_for([os.path.join(DATA_DIR, "collections.json"), os.path.join(DATA_DIR, "saints.json")]),
-            "images": [],
-        }
+    default_env = make_jinja_env(default, translators[default])
+    not_found_title = seo.not_found_title(translators[default].t)
+    not_found_desc = seo.not_found_description(translators[default].t)
+    not_found_page = make_page(
+        not_found_title, not_found_desc, "404.html", [], SOCIAL_DEFAULT_REL, "CCSaints", robots="noindex,follow",
+        lang=default, og_locale=default_site.og_locale,
     )
-    for key, col in site.collections.items():
-        rendered = site.saints_with_render(key)
-        image_files = [os.path.join(REPO_ROOT, col["folder"], s["renders"][key]["file"]) for s in rendered]
-        sitemap_entries.append(
-            {
-                "loc": pages.absurl(f"collections/{key}/"),
-                "lastmod": lastmod_for([os.path.join(DATA_DIR, "collections.json"), os.path.join(DATA_DIR, "saints.json")] + image_files),
-                "images": [
-                    {
-                        "loc": pages.absurl(f"images/{key}/{s['renders'][key]['file']}"),
-                        "title": seo.image_alt(s, col),
-                    }
-                    for s in rendered
-                ],
-            }
-        )
-    for saint in site.saints:
-        image_files = [
-            os.path.join(REPO_ROOT, site.collections[k]["folder"], saint["renders"][k]["file"]) for k in saint["renders"]
-        ]
-        sitemap_entries.append(
-            {
-                "loc": pages.absurl(f"saints/{saint['id']}/"),
-                "lastmod": lastmod_for([os.path.join(DATA_DIR, "saints.json")] + image_files),
-                "images": [
-                    {
-                        "loc": pages.absurl(f"images/{k}/{saint['renders'][k]['file']}"),
-                        "title": seo.image_alt(saint, site.collections[k]),
-                    }
-                    for k in saint["renders"]
-                ],
-            }
-        )
-    sitemap_entries.append(
-        {
-            "loc": pages.absurl("contribute/"),
-            "lastmod": lastmod_for([os.path.join(DATA_DIR, "collections.json"), os.path.join(DATA_DIR, "saints.json")]),
-            "images": [],
-        }
+    html = default_env.get_template("404.html").render(
+        site=site_dict_for(default_site), page=not_found_page,
     )
+    with open(os.path.join(OUTPUT_DIR, "404.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    pages_written += 1
 
-    sitemap_xml = env.get_template("sitemap.xml").render(entries=sitemap_entries)
+    sitemap_all = []
+    for code, site in sites.items():
+        sitemap_all.extend(sitemap_entries(site, langs, translators[code].t))
+    sitemap_xml = default_env.get_template("sitemap.xml").render(entries=sitemap_all)
     with open(os.path.join(OUTPUT_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap_xml)
 
-    robots_txt = env.get_template("robots.txt").render(sitemap_url=pages.absurl("sitemap.xml"))
+    robots_txt = default_env.get_template("robots.txt").render(sitemap_url=pages.absurl("sitemap.xml"))
     with open(os.path.join(OUTPUT_DIR, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(robots_txt)
 
-    llms_txt = env.get_template("llms.txt").render(
+    llms_txt = default_env.get_template("llms.txt").render(
         license_url=pages.LICENSE_URL,
         site_url=pages.SITE_URL,
-        collection_keys=", ".join(site.collections.keys()),
+        collection_keys=", ".join(default_site.collections.keys()),
+        languages=langs,
     )
     with open(os.path.join(OUTPUT_DIR, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(llms_txt)
@@ -594,6 +721,7 @@ def main():
         f.write(f"google-site-verification: {google_verification_file}\n")
 
     print(f"Pages written: {pages_written}")
+    print(f"Languages: {', '.join(sites.keys())}")
     print(f"Images processed: {images_processed}")
     print(f"Warnings: {len(warnings)}")
     for w in warnings:

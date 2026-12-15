@@ -37,10 +37,10 @@
         "reference_saint": "laszlo-batthyany-strattmann",
         "reference_note": "Attach the reference render as a STYLE reference only, so the new image matches the collection."
       },
-      "opening": "Simple 2D flat vector-style cartoon illustration",
-      "proportions": "cute stylized proportions with an oversized big head (1:2 head-to-body ratio), small compact shoulders and torso, simple rounded hands",
-      "style_prompt": "Clean uniform dark brown outlines, flat solid colour fills with minimal soft cel-shading, large expressive friendly eyes, simple minimal nose and gentle smile, clean approachable storybook aesthetic. Halo: a solid flat gold-yellow circle filling the whole disc behind the head, traced by a single outline of the exact same dark brown colour and thickness as every other outline in the illustration, crisp and flat, never a double ring, never a soft glow or blurred edge, identical on every saint.",
-      "negative": "photorealistic, painterly, oil painting, 3d render, gradient background, texture, border, text, realistic proportions"
+        "opening": "Simple 2D flat vector-style cartoon illustration",
+        "proportions": "cute stylized proportions with an oversized big head (1:2 head-to-body ratio), small compact shoulders and torso, simple rounded hands",
+        "style_prompt": "Clean uniform dark brown outlines, flat solid colour fills with minimal soft cel-shading, large expressive friendly eyes, simple minimal nose and gentle smile, clean approachable storybook aesthetic. Halo: a solid flat gold-yellow circle filling the whole disc behind the head, traced by a single outline of the exact same dark brown colour and thickness as every other outline in the illustration, crisp and flat, never a double ring, never a soft glow or blurred edge, identical on every saint.",
+        "negative": "photorealistic, painterly, oil painting, 3d render, gradient background, texture, border, text, realistic proportions"
     },
     "stained_glass": {
       "title": "Stained Glass Window",

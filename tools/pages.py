@@ -6,19 +6,17 @@ from collections import OrderedDict
 from urllib.parse import urlencode
 
 sys.path.insert(0, os.path.dirname(__file__))
+import i18n  # noqa: E402
 import promptlib  # noqa: E402
 import sitedata  # noqa: E402
 
 SITE_NAME = "CCSaints"
 SITE_URL = "https://szentjozsefhackathon.github.io/ccsaints"
 BASE_PATH = "/ccsaints/"
+DEFAULT_LANG = "en"
 UPSTREAM_REPO = "szentjozsefhackathon/ccsaints"
 REPO_URL = f"https://github.com/{UPSTREAM_REPO}"
 LICENSE_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
-LICENSE_SENTENCE = (
-    "Free to use under Creative Commons CC0 1.0: all CCSaints portraits, "
-    "data and code are in the public domain."
-)
 ISSUE_URL_LENGTH_GUARD = 6000
 
 # Section 8.8: single source of truth for the "describe a saint" field table,
@@ -29,6 +27,12 @@ SAINT_FIELDS = [
         "label": "Full name with the correct status word",
         "example": "Saint Teresa of Calcutta",
         "rule": "“Saint”, “Blessed” or “Venerable” must match the Church's recognition.",
+    },
+    {
+        "id": "native_name",
+        "label": "Name in the saint's own language or time, optional",
+        "example": "Kalkuttai Szent Teréz",
+        "rule": "Shown in brackets after the name. Leave empty when there is nothing to add.",
     },
     {
         "id": "status",
@@ -84,48 +88,85 @@ SAINT_FIELDS = [
         "example": "small wooden crucifix pinned on the left shoulder / plain rosary hanging from the waist",
         "rule": "Each line a short noun phrase.",
     },
+    {
+        "id": "recognition",
+        "label": "How to recognise the saint in a picture, optional",
+        "example": "white sari with blue stripes, small crucifix on the shoulder, rosary at the waist",
+        "rule": "3-5 short items, comma separated. Leave empty to skip.",
+    },
 ]
 
 
-def url(path=""):
-    """Root-relative link with BASE_PATH (section 3)."""
+def url(path="", lang=DEFAULT_LANG):
+    """Root-relative page link, prefixed with the language code unless it is the default (section 3)."""
+    prefix = "" if lang == DEFAULT_LANG else f"{lang}/"
+    return BASE_PATH + prefix + path.lstrip("/")
+
+
+def asset(path=""):
+    """Root-relative link to a file shared by every language (images, styles, social cards)."""
     return BASE_PATH + path.lstrip("/")
 
 
-def absurl(path=""):
+def absurl(path="", lang=DEFAULT_LANG):
     """Absolute link with SITE_URL (section 3)."""
-    path = path.lstrip("/")
+    prefix = "" if lang == DEFAULT_LANG else f"{lang}/"
+    path = prefix + path.lstrip("/")
     return f"{SITE_URL}/{path}" if path else f"{SITE_URL}/"
 
 
-class Site:
-    """The enriched content of data/collections.json + data/saints.json (section 5)."""
+def display_name(name, native_name):
+    return f"{name} ({native_name})" if native_name else name
 
-    def __init__(self, collections_doc, saints_doc, repo_root):
+
+class Site:
+    """The enriched content of data/collections.json + data/saints.json in one language (section 5)."""
+
+    def __init__(self, collections_doc, saints_doc, repo_root, lang=DEFAULT_LANG,
+                 saint_texts=None, collection_texts=None):
         self.repo_root = repo_root
+        self.lang = lang
+        self.is_default = lang == DEFAULT_LANG
+        self.languages = []
+        self.og_locale = "en_US"
         self.shared_rules = collections_doc["shared_rules"]
+        saint_texts = saint_texts or {}
+        collection_texts = collection_texts or {}
 
         self.collections = OrderedDict()
         for key, col in collections_doc["collections"].items():
             entry = dict(col)
             entry["key"] = key
+            values, fallback = i18n.localize_fields(
+                col, collection_texts.get(key, {}), i18n.TRANSLATABLE_COLLECTION_FIELDS, self.is_default
+            )
+            entry.update(values)
+            entry["fallback"] = fallback
             self.collections[key] = entry
 
+        self._raw = {s["id"]: s for s in saints_doc["saints"]}
+
         self.saints = []
-        # Newest-added first (saints.json order), so the homepage list and
-        # its thumbnails show the latest saints up front.
-        for saint in reversed(saints_doc["saints"]):
+        # Newest first: saints.json is append-only, so the last entry is the newest.
+        for raw in reversed(saints_doc["saints"]):
+            values, fallback = i18n.localize_fields(
+                raw, saint_texts.get(raw["id"], {}), i18n.TRANSLATABLE_SAINT_FIELDS, self.is_default
+            )
             enriched = {
-                "id": saint["id"],
-                "name": saint["name"],
-                "status": saint["status"],
-                "source": saint.get("source"),
-                "era_and_role": saint["era_and_role"],
-                "features": saint["features"],
+                "id": raw["id"],
+                "name": values["name"],
+                "native_name": raw.get("native_name"),
+                "display_name": display_name(values["name"], raw.get("native_name")),
+                "status": raw["status"],
+                "source": values.get("source"),
+                "era_and_role": values["era_and_role"],
+                "recognition": values.get("recognition"),
+                "features": raw["features"],
                 "renders": {},
+                "fallback": fallback,
             }
-            filename = f"{saint['id']}.png"
             for col_key, col in self.collections.items():
+                filename = f"{raw['id']}.png"
                 full_path = os.path.join(repo_root, col["folder"], filename)
                 if not os.path.isfile(full_path):
                     continue
@@ -139,6 +180,10 @@ class Site:
             col["total_count"] = len(self.saints)
             col["palette_display"] = promptlib.build_palette_sentence(col, self.shared_rules)
 
+    def english(self, saint):
+        """The canonical English record of a saint, used for prompts and the issue link."""
+        return self._raw[saint["id"]]
+
     def saint_by_id(self, saint_id):
         for s in self.saints:
             if s["id"] == saint_id:
@@ -149,10 +194,10 @@ class Site:
         return [s for s in self.saints if collection_key in s["renders"]]
 
     def prompt_for(self, saint, collection_key):
-        return promptlib.build_prompt(saint, self.collections[collection_key], self.shared_rules)
+        return promptlib.build_prompt(self.english(saint), self.collections[collection_key], self.shared_rules)
 
     def negative_for(self, saint, collection_key):
-        return promptlib.build_negative(self.collections[collection_key], saint)
+        return promptlib.build_negative(self.collections[collection_key], self.english(saint))
 
     def reference_info(self, collection_key):
         """The reference saint's render, if it has one, for the Add/Prompt dialog."""
@@ -167,7 +212,7 @@ class Site:
         return {
             "saint_id": ref_id,
             "name": ref_saint["name"],
-            "download_url": url(f"images/{collection_key}/{render['file']}"),
+            "download_url": asset(f"images/{collection_key}/{render['file']}"),
         }
 
     def missing_pairs(self):
@@ -215,18 +260,9 @@ def submit_issue_url(saint, collection, prompt_text):
     return full, True
 
 
-def status_label(status):
-    return status.capitalize()
-
-
-def feature_list(features):
-    """A readable list of attributes for the saint page paragraph (8.4)."""
-    return list(features.get("attributes") or [])
-
-
 def nav_collections(site):
     return [
-        {"key": key, "short_title": col["short_title"], "url": url(f"collections/{key}/")}
+        {"key": key, "short_title": col["short_title"], "url": url(f"collections/{key}/", site.lang)}
         for key, col in site.collections.items()
     ]
 
@@ -239,5 +275,8 @@ def base_site_dict(site):
         "repo_url": REPO_URL,
         "nav_collections": nav_collections(site),
         "license_url": LICENSE_URL,
-        "license_sentence": LICENSE_SENTENCE,
+        "lang": site.lang,
+        "html_lang": site.lang,
+        "og_locale": site.og_locale,
+        "languages": site.languages,
     }

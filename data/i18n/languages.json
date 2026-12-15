@@ -1,0 +1,15 @@
+{
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "og_locale": "en_US",
+      "default": true
+    },
+    {
+      "code": "hu",
+      "name": "Magyar",
+      "og_locale": "hu_HU"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ REQUIRED_SHARED_RULE_FIELDS = ["min_long_side", "aspect_ratio"]
 SAINT_ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 VALID_STATUSES = {"saint", "blessed", "venerable"}
 
-SAINT_KEY_ORDER = ["id", "name", "status", "source", "era_and_role", "recognition", "features"]
+SAINT_KEY_ORDER = ["id", "name", "native_name", "status", "source", "era_and_role", "recognition", "features"]
 FEATURE_KEY_ORDER = ["age_and_build", "hair", "facial_hair", "expression", "vestments", "attributes"]
 
 

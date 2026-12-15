@@ -70,7 +70,7 @@ def parse_attributes(text):
 
 
 def build_saint(name, status, source, era_and_role, age_and_build, hair,
-                 facial_hair, expression, vestments, attributes):
+                 facial_hair, expression, vestments, attributes, native_name="", recognition=""):
     if status not in VALID_STATUSES:
         raise AddSaintError(f"invalid status {status!r}: must be one of {VALID_STATUSES}")
     if not source:
@@ -86,21 +86,29 @@ def build_saint(name, status, source, era_and_role, age_and_build, hair,
     if not saint_id:
         raise AddSaintError(f"name {name!r} produced an empty id")
 
-    return {
+    saint = {
         "id": saint_id,
         "name": name.strip(),
+    }
+    # Optional fields are left out entirely when empty, so the record stays as it was before.
+    if native_name.strip():
+        saint["native_name"] = native_name.strip()
+    saint.update({
         "status": status,
         "source": source.strip(),
         "era_and_role": era_and_role.strip(),
-        "features": {
-            "age_and_build": age_and_build.strip(),
-            "hair": hair.strip(),
-            "facial_hair": facial_hair.strip(),
-            "expression": expression.strip(),
-            "vestments": vestments.strip(),
-            "attributes": attributes,
-        },
+    })
+    if recognition.strip():
+        saint["recognition"] = recognition.strip()
+    saint["features"] = {
+        "age_and_build": age_and_build.strip(),
+        "hair": hair.strip(),
+        "facial_hair": facial_hair.strip(),
+        "expression": expression.strip(),
+        "vestments": vestments.strip(),
+        "attributes": attributes,
     }
+    return saint
 
 
 def load_saints(path):
@@ -158,9 +166,12 @@ def saint_from_issue_body(text):
     vestments = field_value(sections, "Clothing as in the best-known portraits")
     attributes_text = field_value(sections, "2-4 items held, worn or traditionally shown, one per line")
     attributes = parse_attributes(attributes_text)
+    native_name = field_value(sections, "Name in the saint's own language or time, optional", required=False)
+    recognition = field_value(sections, "How to recognise the saint in a picture, optional", required=False)
     return build_saint(
         name, status, source, era_and_role, age_and_build, hair,
         facial_hair, expression, vestments, attributes,
+        native_name=native_name, recognition=recognition,
     )
 
 
@@ -190,9 +201,12 @@ def saint_from_interactive():
     expression = prompt("Typical expression")
     vestments = prompt("Clothing as in the best-known portraits")
     attributes = prompt_lines("2-4 items held, worn or traditionally shown")
+    native_name = prompt("Name in the saint's own language or time (optional, Enter to skip)")
+    recognition = prompt("How to recognise the saint in a picture (optional, 3-5 items, Enter to skip)")
     return build_saint(
         name, status, source, era_and_role, age_and_build, hair,
         facial_hair, expression, vestments, attributes,
+        native_name=native_name, recognition=recognition,
     )
 
 

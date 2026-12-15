@@ -239,6 +239,8 @@ class InteractiveFlowTest(unittest.TestCase):
             "- small brown bird on one hand",
             "- wooden cross in the other hand",
             "",
+            "Francesco d'Assisi",
+            "brown habit, small bird, wooden cross",
         ])
         with patch("builtins.input", lambda *a: next(answers)):
             saint = add_saint.saint_from_interactive()
@@ -247,6 +249,15 @@ class InteractiveFlowTest(unittest.TestCase):
             saint["features"]["attributes"],
             ["small brown bird on one hand", "wooden cross in the other hand"],
         )
+        self.assertEqual(saint["native_name"], "Francesco d'Assisi")
+        self.assertEqual(saint["recognition"], "brown habit, small bird, wooden cross")
+
+    def test_optional_fields_are_omitted_when_empty(self):
+        saint = add_saint.build_saint(
+            "Saint Test", "saint", "https://example.org/t", "x", "a", "b", "c", "d", "e", ["f"],
+        )
+        self.assertNotIn("native_name", saint)
+        self.assertNotIn("recognition", saint)
 
 
 class RealDataFileTest(unittest.TestCase):

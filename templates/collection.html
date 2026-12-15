@@ -7,10 +7,10 @@
 {% block breadcrumb %}{{ breadcrumb(breadcrumb_items) }}{% endblock %}
 {% block content %}
 <h1>{{ collection.title }}</h1>
-<p>A free Creative Commons (CC0) collection of {{ collection.total_count }} saint, blessed and venerable portraits in the {{ collection.title }} style, all made with {{ collection.model.name }}. {{ collection.rendered_count }} of {{ collection.total_count }} rendered.</p>
+<p>{{ t("collection.intro", total=collection.total_count, title=collection.title, model=collection.model.name, rendered=collection.rendered_count) }}</p>
 {{ ai_notice() }}
 
-<h2>All saints in this collection</h2>
+<h2>{{ t("collection.all_h2") }}</h2>
 <div class="grid">
   {% for item in cards %}
     {% if item.render %}
@@ -22,18 +22,19 @@
 </div>
 
 <div class="details-box">
-  <h2>Collection-specific details</h2>
+  <h2>{{ t("collection.details_h2") }}</h2>
   <dl>
-    <dt>Opening</dt><dd>{{ collection.opening }}</dd>
-    <dt>Proportions</dt><dd>{{ collection.proportions }}</dd>
-    <dt>Style prompt</dt><dd>{{ collection.style_prompt }}</dd>
-    <dt>Negative prompt</dt><dd>{{ collection.negative }}</dd>
-    <dt>Colour palette</dt><dd>{{ collection.palette_display }}</dd>
+    <dt>{{ t("detail.opening") }}</dt><dd>{{ collection.opening }}</dd>
+    <dt>{{ t("detail.proportions") }}</dt><dd>{{ collection.proportions }}</dd>
+    <dt>{{ t("detail.style_prompt") }}</dt><dd>{{ collection.style_prompt }}</dd>
+    <dt>{{ t("detail.negative") }}</dt><dd>{{ collection.negative }}</dd>
+    <dt>{{ t("detail.palette") }}</dt><dd>{{ collection.palette_display }}</dd>
     {% if reference %}
-    <dt>Reference</dt><dd><a href="{{ reference.download_url }}" download>{{ reference.name }}</a></dd>
+    <dt>{{ t("detail.reference") }}</dt><dd><a href="{{ reference.download_url }}" download>{{ reference.name }}</a></dd>
     {% endif %}
-    <dt>Model</dt><dd>{{ collection.model.name }} ({{ collection.model.provider }})</dd>
+    <dt>{{ t("detail.model") }}</dt><dd>{{ t("detail.model_value", name=collection.model.name, provider=collection.model.provider) }}</dd>
   </dl>
+  <p class="hint">{{ t("detail.prompt_english_note") }}</p>
 </div>
 
 {{ suggest_saint(false, has_missing_here, saint_fields) }}

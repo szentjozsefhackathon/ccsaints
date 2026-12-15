@@ -1,24 +1,26 @@
+{% from "partials/_lang_switcher.html" import lang_switcher %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.html_lang }}">
 {% include "partials/_head.html" %}
 <body>
 <header class="site-header">
   <a class="site-logo" href="{{ '' | url }}">{{ site.name }}</a>
-  <nav class="site-nav" aria-label="Primary">
+  <nav class="site-nav" aria-label="{{ t('nav.aria') }}">
     {% for c in site.nav_collections %}
     <a href="{{ c.url }}">{{ c.short_title }}</a>
     {% endfor %}
-    <a href="{{ 'contribute/' | url }}">Contribute</a>
-    <a href="{{ site.repo_url }}">GitHub</a>
+    <a href="{{ 'contribute/' | url }}">{{ t('nav.contribute') }}</a>
+    <a href="{{ site.repo_url }}">{{ t('nav.github') }}</a>
   </nav>
+  {{ lang_switcher(page.alternates) }}
 </header>
 <main id="main">
 {% block breadcrumb %}{% endblock %}
 {% block content %}{% endblock %}
 </main>
 <footer class="site-footer">
-  <p><a href="{{ site.license_url }}">{{ site.license_sentence }}</a></p>
-  <p><a href="{{ site.repo_url }}">Repository on GitHub</a> &middot; <a href="{{ '' | url }}#contribute">Add a missing portrait</a></p>
+  <p><a href="{{ site.license_url }}">{{ t('license.sentence') }}</a></p>
+  <p><a href="{{ site.repo_url }}">{{ t('footer.repo') }}</a> &middot; <a href="{{ '' | url }}#contribute">{{ t('footer.add_portrait') }}</a> &middot; <a href="{{ 'translations/' | url }}">{{ t('nav.translations') }}</a></p>
 </footer>
 </body>
 </html>

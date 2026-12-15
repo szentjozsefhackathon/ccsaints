@@ -9,3 +9,6 @@ URL patterns:
 - {{ site_url }}/collections/{key}/ - one collection ({{ collection_keys }})
 - {{ site_url }}/saints/{id}/ - one saint
 - {{ site_url }}/contribute/ - how to contribute a portrait
+- {{ site_url }}/translations/ - translation coverage
+
+Languages: {% for lang in languages %}{{ lang.name }} ({{ lang.code }}){% if not loop.last %}, {% endif %}{% endfor %}. English is the default and has no URL prefix; other languages use /{lang}/ (for example {{ site_url }}/hu/). Prompts are always English. Texts missing in a language fall back to English.

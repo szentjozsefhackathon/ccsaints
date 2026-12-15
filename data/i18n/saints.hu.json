@@ -2,122 +2,152 @@
   "saints": {
     "laszlo-batthyany-strattmann": {
       "name": "Boldog Batthyány-Strattmann László",
+      "era_and_role": "magyar főnemes és orvos, 1870–1931",
       "recognition": "fehér orvosi köpeny, sztetoszkóp a nyakában, faragott rózsafüzér összekulcsolt kezében"
     },
     "elizabeth-of-hungary": {
       "name": "Árpád-házi Szent Erzsébet",
+      "era_and_role": "Árpád-házi magyar királyi hercegnő, ferences harmadrendi, 1207–1231",
       "recognition": "fehér fátyol kis arany korona alatt, sötétvörös palást, rózsák és kenyér a palástban"
     },
     "teresa-of-calcutta": {
       "name": "Kalkuttai Szent Teréz",
+      "era_and_role": "albániai születésű, a kalkuttai Szeretet Misszionáriusainak alapítója, 1910–1997",
       "recognition": "kék csíkos fehér szári a fején, kis feszület a vállán, rózsafüzér a derekán"
     },
     "mary-mother-of-god": {
       "name": "Szűz Mária, Isten Anyja",
+      "era_and_role": "Jézus Krisztus anyja, a Theotokos, akit 431-ben az efezusi zsinat Isten Anyjának nyilvánított",
       "recognition": "mélyvörös, arannyal szegett maforion, Gyermek Jézus a karjában, arany csillag mindkét vállán és a homlokán"
     },
     "basil-the-great": {
       "name": "Nagy Szent Vazul",
+      "era_and_role": "caesareai püspök, egyháztanító, a keleti szerzetesség megalapítója, kb. 329–379",
       "recognition": "hosszú, hegyes fekete szakáll, kereszt mintás miseruha, evangéliumos könyv az egyik, áldás a másik kezében"
     },
     "gregory-nazianzen": {
       "name": "Nazianzoszi Szent Gergely",
+      "era_and_role": "konstantinápolyi érsek, egyháztanító, „a Teológus”, kb. 329–390",
       "recognition": "bozontos fehér szakáll, ritkás fehér hajkoszorú, evangéliumos tekercs és püspöki pásztorbot"
     },
     "therese-of-lisieux": {
       "name": "Lisieux-i Szent Teréz (Kis Szent Teréz)",
+      "era_and_role": "francia kármelita apáca és egyháztanító, „a Kis Virág”, 1873–1897",
       "recognition": "fehér fátyol, barna kármelita ruha, rózsaszín rózsacsokor, rózsákkal átfont kis feszület"
     },
     "boldizsar-marton-father-marcell": {
       "name": "Tiszteletreméltó Marton Boldizsár (Marcell atya)",
+      "era_and_role": "magyar mezítlábas kármelita szerzetes, Mindszenty bíboros gyóntatóatyja, 1887–1966",
       "recognition": "kerek drótkeretes szemüveg, sarutlan kármelita ruha, rózsafüzér, lelógó kis fakereszttel"
     },
     "damien-of-molokai": {
       "name": "Molokai Szent Damján",
+      "era_and_role": "belga pap, a hawaii Molokai leprtelep misszionáriusa, 1840–1889",
       "recognition": "kerek szemüveg, leprától megnagyobbodott orr és fül, kopott fekete reverenda, foltos szalmakalap, fapipa"
     },
     "ladislaus-i-of-hungary": {
       "name": "Szent László király",
+      "era_and_role": "magyar király, a lovagkirály, a magyar lovagság védőszentje, 1040–1095, 1192-ben szentté avatták",
       "recognition": "két ágra fésült szakáll, hermelinpalást páncél fölött, aranykorona, csatabárd a kezében"
     },
     "carlo-acutis": {
       "name": "Szent Carlo Acutis",
+      "era_and_role": "olasz tinédzser, az Eucharisztia híve, aki számítógépes tudását az eucharisztikus csodák online katalogizálására használta, 1991–2006, 2025-ben szentté avatták",
       "recognition": "borzas sötét haj, sötétkék iskolai blézer, fából faragott rózsafüzér, kis arany szentségmutató"
     },
     "lorenzo-ruiz": {
       "name": "Szent Lorenzo Ruiz",
+      "era_and_role": "filippínó laikus, kalligráfus, férj és apa, az első filippínó szent, Nagaszakiban vértanúhalált halt, 1594–1637, 1987-ben szentté avatták",
       "recognition": "fehér barong tagalog geometrikus mintás sávokkal, összekulcsolt kézre tekert rózsafüzér, zöld vértanúpálma"
     },
     "francis-xavier": {
       "name": "Xavéri Szent Ferenc",
+      "era_and_role": "navarrai jezsuita misszionárius, a Jézus Társasága társalapítója, India és Japán apostola, 1506–1552, 1622-ben szentté avatták",
       "recognition": "vékony, keskeny csíkokban hagyott szakáll, fekete jezsuita reverenda, magas gallérú fekete köpeny, mellére szorított feszület"
     },
     "ignatius-of-loyola": {
       "name": "Loyolai Szent Ignác",
+      "era_and_role": "baszk spanyol pap, a Jézus Társasága alapítója és első főgenerálisa, 1491–1556, 1622-ben szentté avatták",
       "recognition": "jellegzetesen hosszú orr, rövid ősz szakáll, fekete négyszögletű biretta, arany IHS-monogramos könyv"
     },
     "philip-neri": {
       "name": "Néri Szent Fülöp",
+      "era_and_role": "firenzei pap Rómában, az Oratórium Kongregáció alapítója, az öröm és a humor szentje, 1515–1595, 1622-ben szentté avatták",
       "recognition": "hosszú, teljes fehér szakáll, kopasz fejtető, fekete oratoriánus reverenda széles fehér gallérral, lángoló szív a kezében"
     },
     "maria-magdolna-bodi": {
       "name": "Boldog Bódi Mária Magdolna",
+      "era_and_role": "magyar gyári munkás és laikus apostol, szűz és vértanú, 1921–1945, 2025-ben boldoggá avatták",
       "recognition": "1940-es évekbeli magyar falusi ruha, kezét a biciklije kormányán nyugtatja, fehér liliom a mellén"
     },
     "john-paul-ii": {
       "name": "Szent II. János Pál pápa",
+      "era_and_role": "lengyel pápa, Karol Wojtyła, 1978–2005 között pápa, a család és a fiatalok pápája, 1920–2005, 2014-ben szentté avatták",
       "recognition": "fehér pápai reverenda és pileolus, magasan hátrahúzódó hajvonal, ezüst pásztorbot előredőlő Krisztus-alakkal"
     },
     "john-of-the-cross": {
       "name": "Keresztes Szent János",
+      "era_and_role": "spanyol mezítlábas kármelita szerzetes, misztikus költő és egyháztanító, Ávilai Szent Teréz társreformátora, 1542–1591, 1726-ban szentté avatták",
       "recognition": "tonzúra, alig látható borosta, barna ruha fehér kármelita vállköpeny alatt, kis könyv tollal"
     },
     "pedro-calungsod": {
       "name": "Szent Pedro Calungsod",
+      "era_and_role": "visayai filippínó tinédzser laikus katekéta és sekrestyés, jezsuita misszionárius segítője Guamon, 17 évesen vértanúhalált halt, 1654–1672, 2012-ben szentté avatták",
       "recognition": "egyszerű fehér camisa ing, kis feszület zsinóron a mellén, sárgaréz csengő, zöld vértanúpálma"
     },
     "erasmus-of-formia": {
       "name": "Formiai Szent Erazmus",
+      "era_and_role": "olasz püspök Formiában, Diocletianus alatt vértanú, Szent Elmo néven ismert, a tengerészek védőszentje, † kb. 303",
       "recognition": "mélyvörös, harang alakú kazula, egyszerű fehér püspöki mitra, kötéllel körbetekert fa csörlő"
     },
     "mary-star-of-the-sea": {
       "name": "Szűz Mária, a Tenger Csillaga",
+      "era_and_role": "Jézus Krisztus anyja, az ősi Stella Maris címen tisztelve, a tengerészek, hajósok és halászok védőszentje",
       "recognition": "tengerkék palást, mezítláb a hullámokon állva, fénylő nyolcágú csillag a feje fölött, kis fahajó a kezében"
     },
     "joseph-spouse-of-mary": {
       "name": "Szent József, Szűz Mária jegyese",
+      "era_and_role": "názáreti igaz férfi, Dávid házából, Szűz Mária jegyese és Jézus nevelőapja, az egyetemes Egyház és a jó halál védőszentje, 1. század",
       "recognition": "okker tunika barna köpennyel, rövidre nyírt, őszülő szakáll, liliomot hajtó magas bot"
     },
     "joseph-with-the-child-jesus": {
       "name": "Szent József a gyermek Jézussal",
+      "era_and_role": "názáreti igaz férfi, a gyermek Jézus gyöngéd nevelőapja, az Egyház és az apák védőszentje, 1. század",
       "recognition": "okker tunika krémszínű köpennyel, közepes hosszúságú szakáll, a karján ülő Gyermek Jézus a szakállát húzogatja"
     },
     "joseph-the-worker": {
       "name": "Munkás Szent József",
+      "era_and_role": "názáreti ács, Mária férje és Jézus nevelőapja, a munkások és a becsületes munka védőszentje, 1. század",
       "recognition": "nyers vászon munkásruha bőrkötény fölött, forgács a ruháján, fa gyalu, öve mögé dugott fűrész"
     },
     "brendan-the-navigator": {
       "name": "Hajós Szent Brendán",
+      "era_and_role": "ír szerzetes, clonferti apát, a Boldogok Szigetére tett legendás tengeri út hőse, a tengerészek és hajósok védőszentje, kb. 484–kb. 577",
       "recognition": "kelta tonzúra hosszú fehér hajjal hátul, hosszú fehér szakáll, barna csuklyás köpeny, kis bőrcsónak a kezében"
     },
     "kinga-of-poland": {
       "name": "Szent Kinga",
+      "era_and_role": "magyar királyi hercegnő, IV. Béla lánya, lengyel nagyhercegné, később klarissza apáca és apátnő, a sóbányászok védőszentje, 13. század, 1999-ben szentté avatták",
       "recognition": "szegényes klarissza ruha, kis arany hercegi koronácska a fátylán, durva sótömb arany gyűrűvel benne"
     },
     "john-vianney": {
       "name": "Arsi Szent János",
+      "era_and_role": "francia plébános Ars faluban, a Curé d'Ars, fáradhatatlan gyóntató, a plébánosok védőszentje, 1786–1859, 1925-ben szentté avatták",
       "recognition": "vállig érő, hullámos fehér haj, böjttől beesett, sovány arc, kopott fekete reverenda, lila gyóntatóstóla"
     },
     "mary-patroness-of-hungary": {
       "name": "Magyarok Nagyasszonya",
+      "era_and_role": "Jézus Krisztus anyja, a magyarok Nagyasszonya, Patrona Hungariae, akinek Szent István felajánlotta országát és koronáját",
       "recognition": "Magyar Szent Korona a fején, aranyhímzéses vörös koronázási palást, Gyermek Jézus az egyik, jogar a másik karján"
     },
     "ceferino-gimenez-malla": {
       "name": "Boldog Ceferino Giménez Malla",
+      "era_and_role": "spanyol cigány (roma) laikus, lókereskedő és katekéta, „El Pelé”, békeszerző és vértanú, az első boldoggá avatott roma, 1861–1936, 1997-ben boldoggá avatták",
       "recognition": "sűrű ősz bajusz, 1930-as évekbeli sötét öltöny piros övvel, széles karimájú fekete kalap, rózsafüzér"
     },
     "teresa-benedicta-of-the-cross-edith-stein": {
       "name": "Keresztről Nevezett Szent Terézia Benedikta (Edith Stein)",
+      "era_and_role": "német–zsidó származású filozófus és kármelita apáca, Auschwitzban vértanúhalált halt, Európa társvédőszentje, 1891–1942",
       "recognition": "barna kármelita ruha, sárga Dávid-csillag a mellén, hatalmas fakereszt öleli körül hátulról"
     }
   }

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Page not found</h1>
-<p>This CCSaints page does not exist. Browse the free Creative Commons CC0 collections of Catholic saint, blessed and venerable portraits from the home page.</p>
-<p><a href="{{ '' | url }}">Go to the home page</a> &middot; <a href="{{ '' | url }}#collections-section">Browse collections</a></p>
+<h1>{{ t("404.h1") }}</h1>
+<p>{{ t("seo.not_found.description") }}</p>
+<p><a href="{{ '' | url }}">{{ t("404.home_link") }}</a> &middot; <a href="{{ '' | url }}#collections-section">{{ t("404.collections_link") }}</a></p>
 {% endblock %}

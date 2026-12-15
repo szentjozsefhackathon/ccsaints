@@ -3,20 +3,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.description }}">
-<link rel="canonical" href="{{ page.path | absurl }}">
+<link rel="canonical" href="{{ page.canonical_url }}">
+{% for a in page.alternates %}
+<link rel="alternate" hreflang="{{ a.lang }}" href="{{ a.abs }}">
+{% endfor %}
+{% if page.alternates %}
+<link rel="alternate" hreflang="x-default" href="{{ page.x_default_url }}">
+{% endif %}
 <meta name="robots" content="{{ page.robots }}">
-<link rel="icon" href="{{ 'assets/favicon.svg' | url }}" type="image/svg+xml">
+<link rel="icon" href="{{ 'assets/favicon.svg' | asset }}" type="image/svg+xml">
 <meta property="og:type" content="{{ page.og.type }}">
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ page.description }}">
-<meta property="og:url" content="{{ page.path | absurl }}">
+<meta property="og:url" content="{{ page.canonical_url }}">
 <meta property="og:image" content="{{ page.og.image_path | absurl }}">
 <meta property="og:image:width" content="{{ page.og.width }}">
 <meta property="og:image:height" content="{{ page.og.height }}">
 <meta property="og:image:type" content="{{ page.og.mime }}">
 <meta property="og:image:alt" content="{{ page.og.alt }}">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="{{ page.og.locale }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ page.title }}">
 <meta name="twitter:description" content="{{ page.description }}">
@@ -24,8 +30,8 @@
 {% if site.google_site_verification %}
 <meta name="google-site-verification" content="{{ site.google_site_verification }}">
 {% endif %}
-<link rel="stylesheet" href="{{ 'assets/style.css' | url }}">
-<script src="{{ 'assets/app.js' | url }}" defer></script>
+<link rel="stylesheet" href="{{ 'assets/style.css' | asset }}">
+<script src="{{ 'assets/app.js' | asset }}" defer></script>
 {% for item in page.jsonld %}
 <script type="application/ld+json">{{ item | jsonld | safe }}</script>
 {% endfor %}

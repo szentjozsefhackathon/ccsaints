@@ -15,3 +15,4 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python3 -m unittest discover -s tests -v
       - run: python3 tools/build.py
+      - run: python3 tools/i18n_report.py >> "$GITHUB_STEP_SUMMARY"

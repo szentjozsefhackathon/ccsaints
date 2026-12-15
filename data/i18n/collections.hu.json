@@ -1,0 +1,24 @@
+{
+  "collections": {
+    "byzantine": {
+      "title": "Athoszi bizánci ikon",
+      "short_title": "Bizánci ikonok",
+      "description": "Szentek az athoszi bizánci ikonok stílusában: tojástempera hatás, rétegezett arcmodellálás és vékony, egyvonalas glória."
+    },
+    "cartoon": {
+      "title": "Egyszerű 2D nagyfejű rajzfilm",
+      "short_title": "Rajzfilm portrék",
+      "description": "Barátságos, lapos mesekönyv-stílusú szentportrék túlméretezett fejjel, tiszta körvonalakkal és egyszerű arany glóriával."
+    },
+    "stained_glass": {
+      "title": "Üvegablak",
+      "short_title": "Üvegablakok",
+      "description": "Szentek templomi ólomüveg-ablakokként: vastag fekete ólomvonalak, lapos, izzó színű üvegtáblák és sugárzó glória."
+    },
+    "engraving": {
+      "title": "19. századi rézmetszetű szentkép",
+      "short_title": "Rézmetszetek",
+      "description": "Szentek 19. századi acélmetszetű szentképekként: finom fekete keresztrovátkolás sima papíron, szín nélkül."
+    }
+  }
+}

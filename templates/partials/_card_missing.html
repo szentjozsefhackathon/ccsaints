@@ -3,7 +3,7 @@
 {% set dialog_href = saint_href ~ "#dlg-" ~ collection.key %}
 <div class="card card--missing">
   <a class="card__placeholder" aria-hidden="true" href="{{ dialog_href }}">+</a>
-  <h3><a href="{{ saint_href }}">{{ saint.name }}</a></h3>
-  <a class="btn" href="{{ dialog_href }}">Help create this portrait</a>
+  <h3><a href="{{ saint_href }}">{{ saint.display_name }}</a></h3>
+  <a class="btn" href="{{ dialog_href }}">{{ t("card.help") }}</a>
 </div>
 {% endmacro %}

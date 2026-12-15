@@ -1,0 +1,48 @@
+name: Translate a saint
+description: Add or improve the translation of a saint's name, origin and recognition texts
+title: "[Translation] "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Translations are stored in data/i18n. Anything you leave out falls back to
+        English. Do not translate the prompts: they stay English in every language.
+        Use the saint id from the URL of the saint's page (for example
+        teresa-of-calcutta).
+  - type: input
+    id: language
+    attributes:
+      label: Language code
+      description: A language code listed in data/i18n/languages.json, for example hu.
+      placeholder: hu
+    validations:
+      required: true
+  - type: input
+    id: saint_id
+    attributes:
+      label: Saint id
+      placeholder: teresa-of-calcutta
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Translated name with the status word
+      description: Keep the status word in the translated language, for example Boldog or Szent.
+    validations:
+      required: true
+  - type: input
+    id: era_and_role
+    attributes:
+      label: Origin, role and years (translated)
+      description: One short line.
+    validations:
+      required: true
+  - type: textarea
+    id: recognition
+    attributes:
+      label: How to recognise the saint in a picture (translated), optional
+      description: 3-5 short items, comma separated. Only if the English version has a recognition line.
+    validations:
+      required: false

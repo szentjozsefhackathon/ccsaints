@@ -7,17 +7,17 @@
 {% set webp480 = png_path | replace(".png", "-480.webp") %}
 {% set webp960 = png_path | replace(".png", "-960.webp") %}
 <div class="card">
-  {{ picture(png_path | url, webp480 | url, webp960 | url, section.render.width, section.render.height, saint.name ~ ", " ~ collection.short_title ~ " portrait", section.lazy, has_webp) }}
+  {{ picture(png_path | asset, webp480 | asset, webp960 | asset, section.render.width, section.render.height, t("image.alt", name=saint.display_name, collection=collection.short_title), section.lazy, has_webp) }}
   <h3><a href="{{ collection_href }}">{{ collection.title }}</a></h3>
   <div class="card__actions">
-    <a class="btn" href="{{ png_path | url }}" download>Download free PNG (CC0)</a>
+    <a class="btn" href="{{ png_path | asset }}" download>{{ t("card.download") }}</a>
   </div>
 </div>
 {% else %}
 <div class="card card--missing">
   <div class="card__placeholder" aria-hidden="true" data-open="dlg-{{ collection.key }}">+</div>
   <h3><a href="{{ collection_href }}">{{ collection.title }}</a></h3>
-  <button type="button" class="btn" data-open="dlg-{{ collection.key }}">Help create this portrait</button>
+  <button type="button" class="btn" data-open="dlg-{{ collection.key }}">{{ t("card.help") }}</button>
 </div>
 {% endif %}
 {% endmacro %}

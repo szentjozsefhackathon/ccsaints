@@ -19,6 +19,14 @@ body:
       placeholder: Saint Teresa of Calcutta
     validations:
       required: true
+  - type: input
+    id: native_name
+    attributes:
+      label: Name in the saint's own language or time, optional
+      description: Shown in brackets after the name. Leave empty when there is nothing to add.
+      placeholder: Mária Terézia Teodora Kalkuttai
+    validations:
+      required: false
   - type: dropdown
     id: status
     attributes:
@@ -84,6 +92,14 @@ body:
       description: Each line a short noun phrase.
     validations:
       required: true
+  - type: textarea
+    id: recognition
+    attributes:
+      label: How to recognise the saint in a picture, optional
+      description: 3-5 short items, comma separated. Leave empty to skip.
+      placeholder: white habit, blue-bordered sari, rosary in hand
+    validations:
+      required: false
   - type: textarea
     id: references
     attributes:
